@@ -526,11 +526,15 @@ if (draft) {
   });
   markService(serviceSelect.value);
   requestAnimationFrame(() => document.getElementById('cotizacion').scrollIntoView({ block: 'start' }));
-} else {
-  // Sin nada pendiente: siempre arriba, y sin el #sección en la dirección.
+} else if (performance.getEntriesByType('navigation')[0]?.type === 'reload' || !location.hash) {
+  // Al recargar sin nada pendiente: siempre arriba y sin el #sección en la dirección.
+  // Un enlace compartido a una sección (p. ej. /#cotizacion) sí abre en esa sección.
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   window.scrollTo(0, 0);
   window.addEventListener('load', () => window.scrollTo(0, 0));
+} else {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) window.addEventListener('load', () => target.scrollIntoView({ block: 'start' }));
 }
 
 /* ---------- Entrada suave (respeta prefers-reduced-motion) ---------- */
