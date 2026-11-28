@@ -17,6 +17,8 @@
     <meta property="og:image" content="/brand/icon-512.png" />
     <meta property="og:locale" content="es_PE" />
     <script>
+      // Al recargar, la página vuelve al inicio (el navegador no restaura el scroll).
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       // Aplica el tema antes de pintar para evitar parpadeos.
       (function () {
         var pref = 'system';

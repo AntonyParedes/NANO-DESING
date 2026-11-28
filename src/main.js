@@ -409,6 +409,53 @@ if (pieMarca) {
   signature.addEventListener('click', () => pieMarca.play());
 }
 
+/* ---------- Al recargar: volver al inicio, salvo que haya una cotización a medias ---------- */
+
+const DRAFT_KEY = 'nano-cotizacion';
+const draftFields = ['negocio', 'servicio', 'promocion', 'locales'];
+
+function saveDraft() {
+  const data = Object.fromEntries(draftFields.map((id) => [id, document.getElementById(id).value]));
+  const filled = draftFields.some((id) => id !== 'servicio' && data[id].trim());
+  try {
+    if (filled) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    /* sin almacenamiento: solo se vuelve al inicio */
+  }
+}
+form.addEventListener('input', saveDraft);
+form.addEventListener('change', saveDraft);
+// Una vez enviado a WhatsApp ya no queda nada pendiente.
+document.getElementById('wa-send').addEventListener('click', () => {
+  try {
+    sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    /* nada */
+  }
+});
+
+let draft = null;
+try {
+  draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+} catch {
+  draft = null;
+}
+
+if (draft) {
+  // Hay datos importantes escritos: se recuperan y se vuelve al formulario.
+  draftFields.forEach((id) => {
+    if (draft[id] != null) document.getElementById(id).value = draft[id];
+  });
+  markService(serviceSelect.value);
+  requestAnimationFrame(() => document.getElementById('cotizacion').scrollIntoView({ block: 'start' }));
+} else {
+  // Sin nada pendiente: siempre arriba, y sin el #sección en la dirección.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+}
+
 /* ---------- Entrada suave (respeta prefers-reduced-motion) ---------- */
 
 requestAnimationFrame(() => root.classList.add('is-ready'));
