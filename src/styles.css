@@ -423,9 +423,18 @@ video {
   gap: 4px;
 }
 
-.appearance-desktop {
-  display: none;
+.appearance-control {
+  display: flex;
+  gap: 2px;
   position: relative;
+}
+.appearance-control .btn-chip {
+  padding-inline: 8px;
+}
+@media (max-width: 479px) {
+  .appearance-control__label {
+    display: none;
+  }
 }
 
 .menu-toggle .icon-close {
@@ -448,9 +457,6 @@ video {
   }
   .site-header__inner {
     position: relative;
-  }
-  .appearance-desktop {
-    display: block;
   }
   .menu-toggle {
     display: none;
@@ -538,27 +544,6 @@ video {
   font-weight: 400;
   letter-spacing: -0.01em;
   text-decoration: none;
-}
-.appearance--segmented legend {
-  padding: 0 0 8px;
-}
-.segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-}
-.segmented label {
-  justify-content: center;
-  padding: 0 4px;
-  font-weight: 500;
-  font-size: 0.875rem;
-}
-.segmented label:has(input:checked) {
-  background: var(--inverse-bg);
-  color: var(--inverse-fg);
 }
 body.menu-open {
   overflow: hidden;

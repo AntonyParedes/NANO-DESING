@@ -21,6 +21,7 @@ document.querySelectorAll('[data-wa="greeting"]').forEach((a) => {
 
 const THEME_KEY = 'nano-theme';
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const appearanceToggle = document.getElementById('appearance-toggle');
 const themeColor = document.querySelector('meta[name="theme-color"]');
 
 function readPref() {
@@ -36,6 +37,7 @@ function applyTheme(pref) {
   const dark = pref === 'dark' || (pref === 'system' && darkQuery.matches);
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
   root.setAttribute('data-theme-pref', pref);
+  appearanceToggle.setAttribute('aria-label', dark ? 'Apariencia · cambiar a Día' : 'Apariencia · cambiar a Noche');
   if (themeColor) themeColor.setAttribute('content', dark ? '#000000' : '#ffffff');
   document.querySelectorAll('[data-appearance] input[type="radio"]').forEach((input) => {
     input.checked = input.value === pref;
@@ -54,7 +56,7 @@ function setPref(pref) {
 
 applyTheme(readPref());
 darkQuery.addEventListener('change', () => {
-  if (readPref() === 'system') applyTheme('system');
+  if (root.dataset.themePref === 'system') applyTheme('system');
 });
 document.querySelectorAll('[data-appearance]').forEach((group) => {
   group.addEventListener('change', (e) => {
@@ -68,6 +70,7 @@ const menuToggle = document.getElementById('menu-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
 
 function setMenu(open) {
+  if (open) setPopover(false);
   menuToggle.setAttribute('aria-expanded', String(open));
   menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   mobileMenu.hidden = !open;
@@ -81,25 +84,30 @@ window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
   if (e.matches) setMenu(false);
 });
 
-/* ---------- Apariencia en escritorio (popover) ---------- */
+/* ---------- Cambio rápido y opciones de apariencia ---------- */
 
-const appearanceToggle = document.getElementById('appearance-toggle');
+const appearanceOptions = document.getElementById('appearance-options');
 const appearancePopover = document.getElementById('appearance-popover');
 
 function setPopover(open) {
-  appearanceToggle.setAttribute('aria-expanded', String(open));
+  if (open && !mobileMenu.hidden) setMenu(false);
+  appearanceOptions.setAttribute('aria-expanded', String(open));
   appearancePopover.hidden = !open;
 }
 
-appearanceToggle.addEventListener('click', () => setPopover(appearancePopover.hidden));
+appearanceToggle.addEventListener('click', () => {
+  setPref(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  setPopover(false);
+});
+appearanceOptions.addEventListener('click', () => setPopover(appearancePopover.hidden));
 document.addEventListener('click', (e) => {
-  if (!appearancePopover.hidden && !e.target.closest('.appearance-desktop')) setPopover(false);
+  if (!appearancePopover.hidden && !e.target.closest('.appearance-control')) setPopover(false);
 });
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
   if (!appearancePopover.hidden) {
     setPopover(false);
-    appearanceToggle.focus();
+    appearanceOptions.focus();
   }
   if (!mobileMenu.hidden) {
     setMenu(false);

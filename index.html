@@ -54,24 +54,32 @@
         </nav>
 
         <div class="header-actions">
-          <div class="appearance-desktop">
+          <div class="appearance-control">
             <button
               class="btn-chip"
               type="button"
               id="appearance-toggle"
+              aria-label="Apariencia · cambiar entre Día y Noche"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+              <span class="appearance-control__label">Apariencia</span>
+            </button>
+            <button
+              class="btn-chip appearance-control__options"
+              type="button"
+              id="appearance-options"
+              aria-label="Opciones de apariencia"
               aria-expanded="false"
               aria-controls="appearance-popover"
             >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
-              <span>Apariencia</span>
               <svg class="icon icon--sm chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <div class="popover" id="appearance-popover" hidden>
               <fieldset class="appearance" data-appearance>
                 <legend>Apariencia</legend>
-                <label><input type="radio" name="theme-desktop" value="system" /><span>Sistema</span></label>
-                <label><input type="radio" name="theme-desktop" value="light" /><span>Día</span></label>
-                <label><input type="radio" name="theme-desktop" value="dark" /><span>Noche</span></label>
+                <label><input type="radio" name="theme" value="system" /><span>Sistema</span></label>
+                <label><input type="radio" name="theme" value="light" /><span>Día</span></label>
+                <label><input type="radio" name="theme" value="dark" /><span>Noche</span></label>
               </fieldset>
             </div>
           </div>
@@ -98,14 +106,6 @@
             <a href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
             <a href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cotización</span></a>
           </nav>
-          <fieldset class="appearance appearance--segmented" data-appearance>
-            <legend>Apariencia</legend>
-            <div class="segmented">
-              <label><input type="radio" name="theme-mobile" value="system" /><span>Sistema</span></label>
-              <label><input type="radio" name="theme-mobile" value="light" /><span>Día</span></label>
-              <label><input type="radio" name="theme-mobile" value="dark" /><span>Noche</span></label>
-            </div>
-          </fieldset>
           <a class="btn btn-primary btn-block" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             Hablemos por WhatsApp
