@@ -110,7 +110,7 @@ export const CLIENTS = [
  * «nombre.webp» (1080 px, para verlo en grande) y «nombre-480.webp» (miniatura).
  * `rubro` agrupa los filtros; el orden de RUBROS es el de los botones.
  */
-export const RUBROS = ['Telecomunicaciones', 'Gastronomía', 'Sector público', 'Eventos'];
+export const RUBROS = ['Telecomunicaciones', 'Gastronomía', 'Educación', 'Sector público', 'Eventos'];
 
 const flyer = (file, client, title, rubro, w, h) => ({ file, client, title, rubro, w, h });
 
@@ -128,6 +128,9 @@ export const FLYERS = [
   flyer('san-pedro-garden-desayunos', 'San Pedro Garden', 'Membresía de desayunos', 'Gastronomía', 1080, 1350),
   flyer('sazon-grill-combinados', 'Sazón Grill & Restaurant', 'Combinados a S/10', 'Gastronomía', 1080, 1350),
   flyer('qiao-xing-pollo-a-la-brasa', 'Qiao Xing', 'Pollo a la brasa con chaufa', 'Gastronomía', 1125, 2000),
+  flyer('san-pedro-garden-dia-de-la-mujer', 'San Pedro Garden', 'Menú por el Día de la Mujer', 'Gastronomía', 1080, 1350),
+  flyer('moomba-restobar-3x2', 'Moomba Restobar', 'Promoción 3x2 en cócteles', 'Gastronomía', 1080, 1920),
+  flyer('hipatia-reforzamiento-matematico', 'Hipatia Educación', 'Reforzamiento de matemática', 'Educación', 1600, 2000),
   flyer('san-pedro-garden-alitas-bbq', 'San Pedro Garden', 'Promoción de alitas BBQ', 'Gastronomía', 1080, 1350),
   flyer('unsch-bautizo-cachimbos', 'Administración de Empresas UNSCH', 'Bautizo de cachimbos', 'Eventos', 1080, 1920),
 ];
