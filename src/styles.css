@@ -1640,7 +1640,7 @@ html {
 }
 .lightbox img {
   max-width: min(100%, 720px);
-  max-height: 100%;
+  max-height: calc(100dvh - 120px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1661,5 +1661,14 @@ html {
   .flyer__frame img,
   .chip {
     transition: none;
+  }
+}
+.flyers__more {
+  display: flex;
+  margin: var(--space-md) auto 0;
+}
+@media (min-width: 1024px) {
+  .flyers {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }

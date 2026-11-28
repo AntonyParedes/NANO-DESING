@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 
@@ -435,16 +435,37 @@ if (FLYERS.length) {
     filters.innerHTML = ['Todos', ...rubros]
       .map((r, i) => `<button type="button" class="chip" data-rubro="${r}" aria-pressed="${i === 0}">${r}</button>`)
       .join('');
-    filters.addEventListener('click', (e) => {
-      const chip = e.target.closest('.chip');
-      if (!chip) return;
-      filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      const r = chip.dataset.rubro;
-      list.querySelectorAll('.flyer').forEach((li) => {
-        li.hidden = r !== 'Todos' && li.dataset.rubro !== r;
-      });
-    });
   } else filters.hidden = true;
+
+  // En «Todos» se ven los primeros y un botón muestra el resto; un rubro muestra todos los suyos.
+  const more = document.getElementById('flyer-more');
+  let rubro = 'Todos';
+  let expanded = false;
+  function applyFilter() {
+    let shown = 0;
+    let total = 0;
+    list.querySelectorAll('.flyer').forEach((li) => {
+      const match = rubro === 'Todos' || li.dataset.rubro === rubro;
+      if (match) total++;
+      const visible = match && (rubro !== 'Todos' || expanded || total <= FLYERS_PREVIEW);
+      li.hidden = !visible;
+      if (visible) shown++;
+    });
+    more.hidden = shown >= total;
+    more.textContent = `Ver los ${total} flyers`;
+  }
+  filters.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    rubro = chip.dataset.rubro;
+    applyFilter();
+  });
+  more.addEventListener('click', () => {
+    expanded = true;
+    applyFilter();
+  });
+  applyFilter();
 
   list.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-flyer]');

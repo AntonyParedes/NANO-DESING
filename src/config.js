@@ -107,30 +107,38 @@ export const CLIENTS = [
 
 /**
  * Flyers realizados (sección #flyers). Archivos en /public/flyers:
- * «nombre.webp» (1080 px, para verlo en grande) y «nombre-480.webp» (miniatura).
- * `rubro` agrupa los filtros; el orden de RUBROS es el de los botones.
+ * «nombre.webp» (1080 px, vista ampliada) y «nombre-480.webp» (miniatura).
+ * El orden de FLYERS es el de la galería: primero los sectores prioritarios.
+ * En «Todos» se muestran los primeros FLYERS_PREVIEW y un botón para ver el resto.
+ * Guardados sin publicar (falta autorización): santiago-familia-torpoco
+ * (evento familiar privado) y barboza-parlamento-andino (propaganda electoral).
  */
-export const RUBROS = ['Telecomunicaciones', 'Gastronomía', 'Educación', 'Sector público', 'Eventos'];
+export const RUBROS = ['Telecomunicaciones', 'Agro', 'Educación', 'Sector público', 'Gastronomía', 'Eventos'];
+export const FLYERS_PREVIEW = 6;
 
 const flyer = (file, client, title, rubro, w, h) => ({ file, client, title, rubro, w, h });
 
 export const FLYERS = [
   flyer('novus-huaraz-planes', 'Novus Fibra Óptica', 'Planes de internet y TV en Huaraz', 'Telecomunicaciones', 1080, 1080),
-  flyer('novus-instalacion-gratis', 'Novus Fibra Óptica', 'Instalación sin costo', 'Telecomunicaciones', 1054, 1492),
-  flyer('qiao-xing-menu-chifa', 'Qiao Xing', 'Menú de chifa con precios', 'Gastronomía', 1125, 2000),
+  flyer('semsac-maiz-inia-619', 'SEMSAC', 'Semilla de maíz INIA 619', 'Agro', 1493, 2000),
+  flyer('hipatia-reforzamiento-matematico', 'Hipatia Educación', 'Reforzamiento de matemática', 'Educación', 1600, 2000),
   flyer('quichuay-concurso-gastronomico', 'Municipalidad de Quichuay', 'Concurso gastronómico de aniversario', 'Sector público', 1600, 2000),
-  flyer('el-mero-de-mexico-mariachi', 'El Mero de México', 'Paquetes de mariachi', 'Eventos', 1493, 2000),
+  flyer('qiao-xing-menu-chifa', 'Qiao Xing', 'Menú de chifa con precios', 'Gastronomía', 1125, 2000),
+  flyer('misturas-al-fuego-apertura', 'Misturas al Fuego', 'Precios de apertura', 'Gastronomía', 1080, 1920),
   flyer('novus-500-mbps', 'Novus Fibra Óptica', 'Promoción de 500 Mbps', 'Telecomunicaciones', 1080, 1080),
+  flyer('novus-instalacion-gratis', 'Novus Fibra Óptica', 'Instalación sin costo', 'Telecomunicaciones', 1054, 1492),
   flyer('novus-dia-de-la-madre', 'Novus Fibra Óptica', 'Saludo por el Día de la Madre', 'Telecomunicaciones', 1080, 1080),
   flyer('novus-dia-del-trabajador', 'Novus Fibra Óptica', 'Saludo por el Día del Trabajador', 'Telecomunicaciones', 1080, 1080),
-  flyer('misturas-al-fuego-apertura', 'Misturas al Fuego', 'Precios de apertura', 'Gastronomía', 1080, 1920),
+  flyer('congreso-bancada-ayacucho', 'Congreso del Perú', 'Encuentro regional de la bancada Ayacucho', 'Sector público', 1080, 1080),
+  flyer('la-sazon-de-esther-carta-criolla', 'La Sazón de Esther', 'Carta criolla de fin de semana', 'Gastronomía', 2000, 1414),
+  flyer('la-sazon-de-esther-carta-marina', 'La Sazón de Esther', 'Carta marina', 'Gastronomía', 2000, 1414),
+  flyer('qiao-xing-pollo-a-la-brasa', 'Qiao Xing', 'Pollo a la brasa con chaufa', 'Gastronomía', 1125, 2000),
   flyer('casa-fusion-nuevos-ingresos', 'Casa Fusión Lounge Café', 'Nuevos productos en carta', 'Gastronomía', 1000, 1500),
   flyer('san-pedro-garden-desayunos', 'San Pedro Garden', 'Membresía de desayunos', 'Gastronomía', 1080, 1350),
-  flyer('sazon-grill-combinados', 'Sazón Grill & Restaurant', 'Combinados a S/10', 'Gastronomía', 1080, 1350),
-  flyer('qiao-xing-pollo-a-la-brasa', 'Qiao Xing', 'Pollo a la brasa con chaufa', 'Gastronomía', 1125, 2000),
-  flyer('san-pedro-garden-dia-de-la-mujer', 'San Pedro Garden', 'Menú por el Día de la Mujer', 'Gastronomía', 1080, 1350),
-  flyer('moomba-restobar-3x2', 'Moomba Restobar', 'Promoción 3x2 en cócteles', 'Gastronomía', 1080, 1920),
-  flyer('hipatia-reforzamiento-matematico', 'Hipatia Educación', 'Reforzamiento de matemática', 'Educación', 1600, 2000),
   flyer('san-pedro-garden-alitas-bbq', 'San Pedro Garden', 'Promoción de alitas BBQ', 'Gastronomía', 1080, 1350),
+  flyer('san-pedro-garden-dia-de-la-mujer', 'San Pedro Garden', 'Menú por el Día de la Mujer', 'Gastronomía', 1080, 1350),
+  flyer('sazon-grill-combinados', 'Sazón Grill & Restaurant', 'Combinados a S/10', 'Gastronomía', 1080, 1350),
+  flyer('moomba-restobar-3x2', 'Moomba Restobar', 'Promoción 3x2 en cócteles', 'Gastronomía', 1080, 1920),
+  flyer('el-mero-de-mexico-mariachi', 'El Mero de México', 'Paquetes de mariachi', 'Eventos', 1493, 2000),
   flyer('unsch-bautizo-cachimbos', 'Administración de Empresas UNSCH', 'Bautizo de cachimbos', 'Eventos', 1080, 1920),
 ];
