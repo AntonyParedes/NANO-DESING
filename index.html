@@ -189,45 +189,73 @@
               <ul class="goals__list" role="list">
                 <li>
                   <label class="goal">
-                    <input class="goal__input" type="checkbox" name="goal" value="Una oferta o un producto" />
+                    <input class="goal__input" type="checkbox" name="goal" value="Una oferta o un producto" data-phrase="promocionar una oferta o un producto" />
                     <span class="goal__box" aria-hidden="true"></span>
                     <span class="goal__text"><strong>Una oferta o un producto</strong><span>Quiero mostrar qué vendo y cómo comprarlo.</span></span>
                   </label>
                 </li>
                 <li>
                   <label class="goal">
-                    <input class="goal__input" type="checkbox" name="goal" value="Una apertura o un evento" />
+                    <input class="goal__input" type="checkbox" name="goal" value="Una apertura o un evento" data-phrase="anunciar una apertura o un evento" />
                     <span class="goal__box" aria-hidden="true"></span>
                     <span class="goal__text"><strong>Una apertura o un evento</strong><span>Quiero que la gente se entere y sepa dónde ir.</span></span>
                   </label>
                 </li>
                 <li>
                   <label class="goal">
-                    <input class="goal__input" type="checkbox" name="goal" value="Mi negocio o mis servicios" />
+                    <input class="goal__input" type="checkbox" name="goal" value="Mi negocio o mis servicios" data-phrase="dar a conocer nuestro negocio o nuestros servicios" />
                     <span class="goal__box" aria-hidden="true"></span>
                     <span class="goal__text"><strong>Mi negocio o mis servicios</strong><span>Quiero que más personas conozcan lo que hago.</span></span>
                   </label>
                 </li>
                 <li>
                   <label class="goal">
-                    <input class="goal__input" type="checkbox" name="goal" value="Una actividad o un comunicado" />
+                    <input class="goal__input" type="checkbox" name="goal" value="Una actividad o un comunicado" data-phrase="difundir una actividad o un comunicado" />
                     <span class="goal__box" aria-hidden="true"></span>
                     <span class="goal__text"><strong>Una actividad o un comunicado</strong><span>Necesito difundir información para mi comunidad.</span></span>
                   </label>
                 </li>
                 <li>
                   <label class="goal">
-                    <input class="goal__input" type="checkbox" name="goal" value="Una campaña de Meta Ads" />
+                    <input class="goal__input" type="checkbox" name="goal" value="Una campaña de Meta Ads" data-phrase="crear piezas para una campaña de Meta Ads" />
                     <span class="goal__box" aria-hidden="true"></span>
                     <span class="goal__text"><strong>Una campaña de Meta Ads</strong><span>Ya invierto en publicidad y necesito nuevos videos o diseños.</span></span>
                   </label>
                 </li>
               </ul>
             </fieldset>
-            <button class="btn btn-primary btn-block-mobile goals__submit" type="submit">
+            <!-- Despliega el panel aquí mismo (no salta a #cotizacion) -->
+            <button class="btn btn-primary btn-block-mobile goals__submit" type="button" id="goals-toggle"
+                    aria-expanded="false" aria-controls="goals-panel">
               Cotizar mi proyecto
-              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="icon icon--sm goals__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
+
+            <div class="card goals__panel" id="goals-panel" role="group" aria-labelledby="goals-panel-title" hidden>
+              <h3 class="goals__panel-title" id="goals-panel-title">Cuéntanos de tu proyecto</h3>
+              <div class="field">
+                <label for="goals-negocio">Nombre de tu negocio o institución <span aria-hidden="true">*</span></label>
+                <input id="goals-negocio" name="goals-negocio" type="text" autocomplete="organization" maxlength="80"
+                       required aria-describedby="goals-negocio-error" />
+                <p class="field__error" id="goals-negocio-error" hidden>Escribe el nombre de tu negocio o institución.</p>
+              </div>
+              <div class="field">
+                <label for="goals-rubro">¿A qué se dedica? <span aria-hidden="true">*</span></label>
+                <p class="field__help" id="goals-rubro-help">Cuéntanos en una frase.</p>
+                <input id="goals-rubro" name="goals-rubro" type="text" maxlength="140" required
+                       placeholder="Ej. Atención dental" aria-describedby="goals-rubro-help goals-rubro-error" />
+                <p class="field__error" id="goals-rubro-error" hidden>Cuéntanos en una frase a qué se dedica.</p>
+              </div>
+              <div class="goals__recap" aria-live="polite">
+                <p class="goals__recap-title">Lo que marcaste</p>
+                <p class="goals__recap-text" id="goals-recap"></p>
+              </div>
+              <a class="btn btn-primary btn-block-mobile" id="goals-wa" href="https://wa.me/51931696786" target="_blank" rel="noopener">
+                Continuar en WhatsApp
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <p class="form__hint"><span aria-hidden="true">*</span> Campos obligatorios. Revisas el mensaje y lo envías desde WhatsApp.</p>
+            </div>
           </form>
         </div>
       </section>

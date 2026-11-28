@@ -876,6 +876,63 @@ body.menu-open {
   }
 }
 
+/* Panel «Cotizar mi proyecto», desplegado bajo el botón */
+.goals__chevron {
+  transition: transform 0.25s var(--ease);
+}
+.goals__submit[aria-expanded='true'] .goals__chevron {
+  transform: rotate(180deg);
+}
+.goals__panel {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 44rem;
+  margin-top: 12px;
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.goals__panel[hidden] {
+  display: none;
+}
+.goals__panel-title {
+  font-size: 1.125rem;
+}
+.field__help {
+  margin-top: -4px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.goals__recap {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.goals__recap-title {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.goals__recap-text {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.goals__panel .form__hint {
+  margin: 0;
+}
+@media (min-width: 640px) {
+  .goals__panel {
+    padding: var(--space-md);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .goals__chevron {
+    transition: none;
+  }
+}
+
 /* Resumen en la cotización */
 .goals-summary {
   display: grid;

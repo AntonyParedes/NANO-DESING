@@ -311,17 +311,89 @@ goalsForm.addEventListener('change', () => {
   saveDraft();
 });
 
-goalsForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  renderGoalsSummary();
-  // Vuelve al formulario (si estaba la vista previa) sin borrar nada de lo escrito.
-  preview.hidden = true;
-  form.hidden = false;
-  // Directo al formulario de #cotizacion (en celular los pasos del proceso van antes).
-  form.closest('.quote__card').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-  const firstEmpty = ['negocio', 'servicio', 'promocion'].map((id) => document.getElementById(id)).find((el) => !el.value.trim());
-  const target = firstEmpty || form.querySelector('[type="submit"]');
-  setTimeout(() => target.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 450);
+/* Panel «Cotizar mi proyecto»: se despliega bajo el botón, en la misma sección */
+const goalsToggle = document.getElementById('goals-toggle');
+const goalsPanel = document.getElementById('goals-panel');
+const goalsRecap = document.getElementById('goals-recap');
+const goalsWa = document.getElementById('goals-wa');
+const goalsNegocio = document.getElementById('goals-negocio');
+const goalsRubro = document.getElementById('goals-rubro');
+
+// «Nos dedicamos a …» conservando lo que escribió; si ya empieza con un verbo, se usa tal cual.
+export function rubroSentence(rubro) {
+  const text = rubro.trim().replace(/\s+/g, ' ');
+  if (/^(nos dedicamos|me dedico|somos|soy|vendemos|ofrecemos|hacemos|brindamos|damos|tenemos|trabajamos|atendemos|producimos|fabricamos|organizamos)\b/i.test(text)) {
+    return withPeriod(text.charAt(0).toUpperCase() + text.slice(1));
+  }
+  // Minúscula inicial solo si no es una sigla (UNSCH, SEMSAC…)
+  const body = /^\p{Lu}\p{Ll}/u.test(text) ? lowerFirst(text) : text;
+  const joined = /^el\s/i.test(body) ? `al ${body.slice(3)}` : `a ${body}`;
+  return withPeriod(`Nos dedicamos ${joined}`);
+}
+
+export function buildGoalsMessage({ negocio, rubro, phrases = [] }) {
+  const unique = [...new Set(phrases)];
+  return [
+    `Hola, NANO DESIGN. Soy de ${withPeriod(negocio.trim().replace(/\s+/g, ' '))}`,
+    rubroSentence(rubro),
+    unique.length ? `Quisiera ${joinList(unique)}.` : 'Quisiera cotizar un proyecto.',
+  ].join('\n');
+}
+
+function selectedPhrases() {
+  return [...goalsForm.querySelectorAll('input[name="goal"]:checked')].map((input) => input.dataset.phrase);
+}
+
+function goalsMessage() {
+  return buildGoalsMessage({ negocio: goalsNegocio.value, rubro: goalsRubro.value, phrases: selectedPhrases() });
+}
+
+function renderGoalsRecap() {
+  const goals = selectedGoals();
+  // «Una apertura o un evento y una campaña de Meta Ads.»: solo la primera con mayúscula
+  const text = joinList(goals.map((g, i) => (i ? lowerFirst(g) : g)));
+  goalsRecap.textContent = goals.length ? `${text}.` : 'Ninguna opción por ahora. Igual puedes cotizar.';
+  goalsWa.href = waLink(goalsMessage());
+}
+
+function setGoalsPanel(open) {
+  goalsPanel.hidden = !open;
+  goalsToggle.setAttribute('aria-expanded', String(open));
+  if (!open) return;
+  renderGoalsRecap();
+  goalsPanel.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+  const firstEmpty = [goalsNegocio, goalsRubro].find((el) => !el.value.trim());
+  (firstEmpty || goalsWa).focus({ preventScroll: true });
+}
+
+function validateGoalsField(input) {
+  const ok = input.value.trim().length > 0;
+  input.setAttribute('aria-invalid', String(!ok));
+  document.getElementById(`${input.id}-error`).hidden = ok;
+  return ok;
+}
+
+goalsToggle.addEventListener('click', () => setGoalsPanel(goalsPanel.hidden));
+goalsForm.addEventListener('submit', (e) => e.preventDefault());
+goalsForm.addEventListener('change', renderGoalsRecap);
+[goalsNegocio, goalsRubro].forEach((input) =>
+  input.addEventListener('input', () => {
+    if (input.getAttribute('aria-invalid') === 'true') validateGoalsField(input);
+    goalsWa.href = waLink(goalsMessage());
+  }),
+);
+// Valida y arma el mensaje con la selección del momento; si falta algo, no abre WhatsApp.
+goalsWa.addEventListener('click', (e) => {
+  const fields = [goalsNegocio, goalsRubro];
+  // Se validan los dos (se muestran todos los errores) y se enfoca el primero que falte.
+  const results = fields.map(validateGoalsField);
+  const firstBad = fields[results.indexOf(false)];
+  if (firstBad) {
+    e.preventDefault();
+    firstBad.focus();
+    return;
+  }
+  goalsWa.href = waLink(goalsMessage());
 });
 
 form.addEventListener('submit', (e) => {
