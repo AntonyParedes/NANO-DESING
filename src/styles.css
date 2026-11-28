@@ -1341,50 +1341,25 @@ body.menu-open {
   cursor: pointer;
 }
 .signature__iso {
-  width: 34px;
+  width: 52px;
   aspect-ratio: 900 / 973;
-  background: url('/brand/isotipo-degradado-negro-160.png') center / contain no-repeat;
+  background: url('/brand/isotipo-degradado-negro-480.png') center / contain no-repeat;
 }
 :root[data-theme='dark'] .signature__iso {
-  background-image: url('/brand/isotipo-degradado-blanco-160.png');
+  background-image: url('/brand/isotipo-degradado-blanco-480.png');
 }
 
+/* Puntillismo (src/puntillismo.js): la marca espera oculta hasta formarse con puntos */
+.logotipo,
+.signature__iso {
+  position: relative;
+}
 @media (prefers-reduced-motion: no-preference) {
-  /* Cabecera: barrido diagonal del logotipo al cargar (600–1000 ms) */
-  .js .site-header .logotipo {
-    clip-path: polygon(0 0, 0 0, 0 0);
-    animation: sweep 0.8s var(--ease) 0.1s forwards;
+  .js [data-dots]:not([data-dots-done]) {
+    background-image: none !important;
   }
-  /* Pie: isotipo con barrido diagonal y logotipo después (secuencia 0 → 1300 ms) */
-  .js .signature .signature__iso,
-  .js .signature .logotipo {
-    opacity: 0;
-  }
-  .signature.is-playing .signature__iso {
-    animation: sweep 0.9s var(--ease) forwards;
-  }
-  .signature.is-playing .logotipo {
-    animation: text-in 0.35s var(--ease) 0.9s forwards;
-  }
-  @keyframes sweep {
-    from {
-      opacity: 1;
-      clip-path: polygon(0 0, 0 0, 0 0);
-    }
-    to {
-      opacity: 1;
-      clip-path: polygon(0 0, 200% 0, 0 200%);
-    }
-  }
-  @keyframes text-in {
-    from {
-      opacity: 0;
-      transform: translateX(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+  .js [data-dots]:not([data-dots-done]) > img {
+    visibility: hidden;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1412,32 +1387,30 @@ body.menu-open {
    En celular y con «Reducir movimiento» se muestra la composición estática.
    ===================================================================== */
 
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.hero__fondo {
-  position: absolute;
+.fondo {
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
   pointer-events: none;
 }
-.hero__grid {
+.preview-bar,
+main,
+.site-footer {
   position: relative;
   z-index: 1;
 }
+/* Celular: la N va arriba del titular (no debajo de los botones);
+   el contenedor visual se disuelve para ordenar sus piezas en la portada. */
 .hero__visual {
-  display: grid;
-  gap: var(--space-md);
-  align-content: center;
-  min-width: 0;
+  display: contents;
 }
 .hero__mark {
   position: relative;
-  width: 88px;
+  order: -1;
+  width: 56px;
+  margin-bottom: calc(-1 * var(--space-md));
   justify-self: start;
   pointer-events: none;
 }
@@ -1459,11 +1432,35 @@ body.menu-open {
 }
 @media (min-width: 1024px) {
   .hero__visual {
+    display: grid;
     gap: var(--space-lg);
+    align-content: center;
+    min-width: 0;
   }
   .hero__mark {
+    order: 0;
+    margin-bottom: 0;
     width: clamp(168px, 14vw, 216px);
     justify-self: end;
     margin-right: var(--space-md);
+  }
+}
+
+/* Firma del pie: cierre de página a mayor tamaño para que se lea el puntillismo */
+.logotipo--sm {
+  width: 180px;
+}
+.signature {
+  gap: 18px;
+}
+@media (min-width: 1024px) {
+  .signature__iso {
+    width: 76px;
+  }
+  .logotipo--sm {
+    width: 260px;
+  }
+  .signature {
+    gap: 24px;
   }
 }

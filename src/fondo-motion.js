@@ -1,25 +1,43 @@
 /**
- * Fondo vivo de la portada: constelación acromática en Canvas 2D.
+ * Fondo vivo de toda la página: constelación acromática en Canvas 2D.
  *
- * Adaptado del comportamiento observado en Santa IA (canvas «constelacion»):
+ * Adaptado del comportamiento observado en Santa IA (canvas «constelacion»,
+ * fijo detrás de todo el sitio):
  * - Puntos individuales que derivan lento y se unen con líneas finas.
+ * - Al hacer scroll, la constelación se desplaza un poco más lento que el
+ *   contenido (paralaje) y aparece en todas las secciones.
  * - Alrededor del cursor, los puntos se apartan y las líneas se iluminan;
  *   al quedarse quieto o salir, el desplazamiento y la luz decaen suavemente.
- * - Sobre el titular, el texto y los botones el fondo se calma para no
- *   restar legibilidad.
+ * - Sobre titulares, textos y botones el fondo se calma para no restar
+ *   legibilidad; las tarjetas y el pie lo tapan con su propia superficie.
  * Solo usa el color de texto del tema (negro en Día, blanco en Noche).
- * En celular o con «Reducir movimiento» se dibuja una sola vez, estático.
+ * Con «Reducir movimiento» queda estático (sin deriva, paralaje ni interacción).
  */
 import { isOverMark } from './isotipo-motion.js';
 
-const MOTION_QUERY =
-  '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+// La constelación se mueve en cualquier pantalla salvo con «Reducir movimiento».
+// En escritorio responde al cursor; en celular, al dedo (como en Santa IA).
+const MOTION_QUERY = '(prefers-reduced-motion: no-preference)';
+
+const CALM_SELECTOR = [
+  'main h1',
+  'main h2',
+  'main h3',
+  'main p',
+  'main label',
+  'main .btn',
+  'main .link-btn',
+  'main .hero__media',
+  'main .hero__mark',
+].join(',');
 
 const CFG = {
-  density: 1 / 9500, // puntos por píxel² de portada
+  density: 1 / 9500, // puntos por píxel² de pantalla (escritorio)
+  densityMobile: 1 / 4500, // en pantallas angostas hacen falta más puntos para formar líneas
   minNodes: 40,
   maxNodes: 150,
   drift: [1.8, 4.5], // velocidad de deriva en px/s
+  parallax: 0.1, // fracción del scroll que recorre la constelación
   link: 140, // distancia máxima para unir dos puntos
   push: 160, // radio en el que el cursor aparta los puntos
   pushForce: 280,
@@ -33,12 +51,12 @@ const CFG = {
   calmPad: 12, // margen alrededor del texto donde el fondo se calma
   calmFade: 48, // transición entre zona calmada y fondo libre
   calmFloor: 0.08, // intensidad mínima del fondo sobre el texto
+  mobile: { link: 120, calmFade: 28, calmFloor: 0.16 }, // celular: más texto en poco espacio
   alpha: { dot: 0.5, line: 0.2, lit: 4.5, halo: 0.55 },
 };
 
 export function mountFondoMotion(canvas, mark) {
   if (!canvas) return;
-  const section = canvas.parentElement;
   const root = document.documentElement;
   const motion = window.matchMedia(MOTION_QUERY);
   const ctx = canvas.getContext('2d');
@@ -48,24 +66,25 @@ export function mountFondoMotion(canvas, mark) {
   let H = 0;
   let dpr = 1;
   let nodes = [];
-  let calm = []; // rectángulos de texto y botones, relativos a la portada
+  let calm = []; // rectángulos de texto en coordenadas del documento
+  let calmView = []; // los que caen en pantalla en este cuadro
   let color = '#000';
+  let halo = null;
   let raf = 0;
   let last = 0;
-  let visible = true;
+  let scrollY = window.scrollY;
+  let P = { link: CFG.link, calmFade: CFG.calmFade, calmFloor: CFG.calmFloor };
 
-  // Estado del cursor
+  // Estado del cursor (coordenadas de pantalla)
   let px = 0;
   let py = 0;
-  let pointerIn = false; // cursor en la portada y fuera de la N
+  let pointerIn = false; // cursor en la página y fuera de la N
   let lx = 0; // luz suavizada
   let ly = 0;
   let lit = 0; // intensidad de la luz (0–1)
   let lastMove = 0;
 
   /* ---------- Medidas ---------- */
-
-  let halo = null; // brillo suave alrededor de los puntos iluminados
 
   function readColor() {
     color = getComputedStyle(root).getPropertyValue('--fg').trim() || '#000';
@@ -82,30 +101,38 @@ export function mountFondoMotion(canvas, mark) {
   }
 
   function measureCalm() {
-    const base = section.getBoundingClientRect();
-    calm = [...section.querySelectorAll('.hero__copy > *, .hero__media')]
+    const sy = window.scrollY;
+    calm = [...document.querySelectorAll(CALM_SELECTOR)]
       .map((el) => el.getBoundingClientRect())
       .filter((r) => r.width && r.height)
       .map((r) => ({
-        l: r.left - base.left - CFG.calmPad,
-        t: r.top - base.top - CFG.calmPad,
-        r: r.right - base.left + CFG.calmPad,
-        b: r.bottom - base.top + CFG.calmPad,
+        l: r.left - CFG.calmPad,
+        t: r.top + sy - CFG.calmPad,
+        r: r.right + CFG.calmPad,
+        b: r.bottom + sy + CFG.calmPad,
       }));
+  }
+
+  function selectCalmInView() {
+    const top = scrollY - CFG.calmFade;
+    const bottom = scrollY + H + CFG.calmFade;
+    calmView = calm
+      .filter((r) => r.b > top && r.t < bottom)
+      .map((r) => ({ l: r.l, r: r.r, t: r.t - scrollY, b: r.b - scrollY }));
   }
 
   // 1 = fondo libre; CFG.calmFloor = encima del texto.
   function calmAt(x, y) {
     let d = Infinity;
-    for (const r of calm) {
+    for (const r of calmView) {
       const dx = Math.max(r.l - x, 0, x - r.r);
       const dy = Math.max(r.t - y, 0, y - r.b);
       d = Math.min(d, Math.hypot(dx, dy));
       if (d === 0) break;
     }
-    const k = Math.min(1, d / CFG.calmFade);
+    const k = Math.min(1, d / P.calmFade);
     const s = k * k * (3 - 2 * k);
-    return CFG.calmFloor + (1 - CFG.calmFloor) * s;
+    return P.calmFloor + (1 - P.calmFloor) * s;
   }
 
   function makeNode() {
@@ -127,9 +154,8 @@ export function mountFondoMotion(canvas, mark) {
   }
 
   function resize() {
-    const rect = section.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
@@ -142,7 +168,9 @@ export function mountFondoMotion(canvas, mark) {
     }
     W = w;
     H = h;
-    const count = Math.round(Math.min(CFG.maxNodes, Math.max(CFG.minNodes, W * H * CFG.density)));
+    P = W < 640 ? { ...CFG.mobile } : { link: CFG.link, calmFade: CFG.calmFade, calmFloor: CFG.calmFloor };
+    const density = W < 640 ? CFG.densityMobile : CFG.density;
+    const count = Math.round(Math.min(CFG.maxNodes, Math.max(CFG.minNodes, W * H * density)));
     while (nodes.length < count) nodes.push(makeNode());
     nodes.length = count;
     measureCalm();
@@ -151,19 +179,21 @@ export function mountFondoMotion(canvas, mark) {
 
   /* ---------- Simulación ---------- */
 
+  function wrap(v, size) {
+    const span = size + 20;
+    return ((((v + 10) % span) + span) % span) - 10;
+  }
+
   function step(dt, now) {
     const decay = Math.exp(-CFG.release * dt);
     const push2 = CFG.push * CFG.push;
+    const shift = scrollY * CFG.parallax;
     for (const n of nodes) {
-      n.x += n.vx * dt;
-      n.y += n.vy * dt;
-      if (n.x < -10) n.x = W + 10;
-      else if (n.x > W + 10) n.x = -10;
-      if (n.y < -10) n.y = H + 10;
-      else if (n.y > H + 10) n.y = -10;
+      n.x = wrap(n.x + n.vx * dt, W);
+      n.y = wrap(n.y + n.vy * dt, H);
       if (pointerIn) {
         const dx = n.x + n.ox - px;
-        const dy = n.y + n.oy - py;
+        const dy = wrap(n.y - shift, H) + n.oy - py;
         const d2 = dx * dx + dy * dy;
         if (d2 < push2 && d2 > 0.01) {
           const d = Math.sqrt(d2);
@@ -190,14 +220,16 @@ export function mountFondoMotion(canvas, mark) {
   }
 
   function draw() {
+    selectCalmInView();
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = color;
     ctx.strokeStyle = color;
     ctx.lineWidth = dpr >= 2 ? 0.75 : 1;
+    const shift = motion.matches ? scrollY * CFG.parallax : 0;
     const L2 = CFG.light * CFG.light;
     for (const n of nodes) {
       n.sx = n.x + n.ox;
-      n.sy = n.y + n.oy;
+      n.sy = wrap(n.y - shift, H) + n.oy;
       n.c = calmAt(n.sx, n.sy);
       n.luz = 0;
       if (lit > 0) {
@@ -207,7 +239,7 @@ export function mountFondoMotion(canvas, mark) {
         if (d2 < L2) n.luz = (1 - Math.sqrt(d2) / CFG.light) * lit;
       }
     }
-    const link2 = CFG.link * CFG.link;
+    const link2 = P.link * P.link;
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
       for (let j = i + 1; j < nodes.length; j++) {
@@ -216,7 +248,7 @@ export function mountFondoMotion(canvas, mark) {
         const dy = a.sy - b.sy;
         const d2 = dx * dx + dy * dy;
         if (d2 >= link2) continue;
-        const near = 1 - Math.sqrt(d2) / CFG.link;
+        const near = 1 - Math.sqrt(d2) / P.link;
         const c = Math.min(a.c, b.c);
         const glow = 1 + CFG.alpha.lit * (a.luz + b.luz) * 0.5;
         ctx.globalAlpha = Math.min(1, CFG.alpha.line * near * c * glow);
@@ -240,7 +272,7 @@ export function mountFondoMotion(canvas, mark) {
     ctx.globalAlpha = 1;
   }
 
-  /* ---------- Bucle (solo con movimiento permitido y portada visible) ---------- */
+  /* ---------- Bucle (solo con movimiento permitido) ---------- */
 
   function frame(now) {
     raf = 0;
@@ -248,11 +280,11 @@ export function mountFondoMotion(canvas, mark) {
     last = now;
     step(dt, now);
     draw();
-    if (motion.matches && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    if (motion.matches && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
   function play() {
-    if (!raf && motion.matches && visible && !document.hidden) {
+    if (!raf && motion.matches && !document.hidden) {
       last = 0;
       raf = requestAnimationFrame(frame);
     }
@@ -263,7 +295,7 @@ export function mountFondoMotion(canvas, mark) {
     raf = 0;
   }
 
-  // Composición estática: un solo dibujo, sin cursor ni deriva.
+  // Composición estática: sin deriva, cursor ni paralaje.
   function still() {
     pause();
     pointerIn = false;
@@ -281,17 +313,21 @@ export function mountFondoMotion(canvas, mark) {
     else still();
   }
 
+  function redrawIfStill() {
+    measureCalm();
+    if (!raf) draw();
+  }
+
   /* ---------- Eventos ---------- */
 
-  section.addEventListener(
+  window.addEventListener(
     'pointermove',
     (e) => {
       if (!motion.matches || e.pointerType !== 'mouse') return;
-      const r = section.getBoundingClientRect();
-      // Sobre la N manda su propio efecto: el fondo no reacciona ahí.
+      // Sobre la N manda su propia onda: el fondo no reacciona ahí.
       pointerIn = !isOverMark(mark, e.clientX, e.clientY);
-      px = e.clientX - r.left;
-      py = e.clientY - r.top;
+      px = e.clientX;
+      py = e.clientY;
       if (pointerIn) {
         if (!lit) {
           lx = px;
@@ -302,15 +338,45 @@ export function mountFondoMotion(canvas, mark) {
     },
     { passive: true },
   );
-  section.addEventListener('pointerleave', () => {
+  root.addEventListener('pointerleave', () => {
     pointerIn = false;
   });
 
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible) play();
-    else pause();
-  }).observe(section);
+  // Celular: el dedo aparta los puntos y enciende la zona; al soltar, se calma.
+  const onTouch = (e) => {
+    const t = e.touches[0];
+    if (!motion.matches || !t) return;
+    pointerIn = !isOverMark(mark, t.clientX, t.clientY);
+    px = t.clientX;
+    py = t.clientY;
+    if (!lit) {
+      lx = px;
+      ly = py;
+    }
+    lastMove = performance.now();
+  };
+  window.addEventListener('touchstart', onTouch, { passive: true });
+  window.addEventListener('touchmove', onTouch, { passive: true });
+  window.addEventListener('touchend', (e) => {
+    if (!e.touches.length) pointerIn = false;
+  });
+
+  // En modo estático se vuelve a dibujar al hacer scroll para que el fondo
+  // siga calmado bajo el texto que pasa por encima.
+  let scrollQueued = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      scrollY = window.scrollY;
+      if (raf || scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(() => {
+        scrollQueued = false;
+        if (!raf) draw();
+      });
+    },
+    { passive: true },
+  );
 
   new MutationObserver(() => {
     readColor();
@@ -322,15 +388,15 @@ export function mountFondoMotion(canvas, mark) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(refresh, 150);
   });
+  // Cambios de contenido (fuentes, formulario, menú) mueven el texto.
+  let calmTimer = 0;
+  new ResizeObserver(() => {
+    clearTimeout(calmTimer);
+    calmTimer = setTimeout(redrawIfStill, 200);
+  }).observe(document.body);
   motion.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
-  // Las fuentes y la entrada de la portada cambian las medidas del texto.
-  const remeasure = () => {
-    measureCalm();
-    if (!raf) draw();
-  };
-  document.fonts?.ready.then(remeasure);
-  setTimeout(remeasure, 1200);
+  setTimeout(redrawIfStill, 1200);
 
   refresh();
 }

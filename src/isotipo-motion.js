@@ -224,6 +224,7 @@ export function mountIsotipoMotion(mark) {
     'pointermove',
     (e) => {
       if (!motion.matches || e.pointerType !== 'mouse') return;
+      if (!mark.hasAttribute('data-dots-done')) return; // aún se está formando con puntos
       const r = canvasRect();
       if (!r.width) return;
       const inside =

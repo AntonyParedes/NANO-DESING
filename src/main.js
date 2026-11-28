@@ -3,6 +3,7 @@ import './styles.css';
 import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICES, CLIENTS } from './config.js';
 import { mountIsotipoMotion } from './isotipo-motion.js';
 import { mountFondoMotion } from './fondo-motion.js';
+import { assemble, revealAll } from './puntillismo.js';
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -174,7 +175,7 @@ function renderMedia(el) {
 
 document.querySelectorAll('[data-video]').forEach(renderMedia);
 mountIsotipoMotion(document.getElementById('hero-mark'));
-mountFondoMotion(document.getElementById('hero-fondo'), document.getElementById('hero-mark'));
+mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero-mark'));
 
 /* ---------- Servicios y cotización ---------- */
 
@@ -403,24 +404,32 @@ document.addEventListener('focusout', () => {
 });
 updateDock();
 
-/* ---------- Entrada del logo (Brand Kit: barrido diagonal y entrada de texto) ---------- */
+/* ---------- Puntillismo: la marca se reconstruye con puntos al inicio y al final ---------- */
 
-const signature = document.getElementById('signature');
-function playSignature() {
-  signature.classList.remove('is-playing');
-  void signature.offsetWidth; // reinicia la animación
-  signature.classList.add('is-playing');
+try {
+  // Inicio: logotipo de la cabecera e isotipo de la portada.
+  assemble(document.querySelector('.site-header .logotipo'), { align: 'left', duration: 1100 });
+  assemble(document.getElementById('hero-mark'), { delay: 250, duration: 1400 });
+
+  // Final: isotipo y logotipo del pie, al llegar al final de la página.
+  const signature = document.getElementById('signature');
+  const playSignature = () => {
+    assemble(signature.querySelector('.signature__iso'), { duration: 1100 });
+    assemble(signature.querySelector('.logotipo'), { delay: 450, duration: 1100, align: 'left' });
+  };
+  new IntersectionObserver(
+    ([e], obs) => {
+      if (e.isIntersecting) {
+        playSignature();
+        obs.disconnect();
+      }
+    },
+    { threshold: 0.6 },
+  ).observe(signature);
+  signature.addEventListener('click', playSignature);
+} catch {
+  revealAll();
 }
-new IntersectionObserver(
-  ([e], obs) => {
-    if (e.isIntersecting) {
-      playSignature();
-      obs.disconnect();
-    }
-  },
-  { threshold: 0.6 },
-).observe(signature);
-signature.addEventListener('click', playSignature);
 
 /* ---------- Entrada suave (respeta prefers-reduced-motion) ---------- */
 
