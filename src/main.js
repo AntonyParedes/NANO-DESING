@@ -298,7 +298,7 @@ if (!WHATSAPP_NUMBER) {
   document.querySelectorAll('[data-pending="whatsapp"]').forEach((el) => (el.hidden = false));
 }
 
-/* ---------- Empresas con las que he trabajado (solo logos autorizados) ---------- */
+/* ---------- Empresas e instituciones con las que trabajamos (solo logos autorizados) ---------- */
 
 if (CLIENTS.length) {
   const list = document.getElementById('proof-logos');

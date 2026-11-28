@@ -1188,7 +1188,7 @@ body.menu-open {
 }
 
 /* ---------- Prueba comercial ---------- */
-/* Empresas con las que he trabajado */
+/* Empresas e instituciones con las que trabajamos */
 .proof {
   padding-block: var(--space-lg) var(--space-md);
   text-align: center;
@@ -1207,6 +1207,13 @@ body.menu-open {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+.proof__sectors {
+  margin-top: var(--space-md);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: balance;
 }
 .proof__item {
   --ratio: 2;
@@ -1255,18 +1262,20 @@ body.menu-open {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    gap: clamp(24px, 3.2vw, 56px);
+    gap: clamp(12px, 1.6vw, 32px);
   }
+  /* Nueve logos en una fila: cada uno ocupa una parte igual y nunca se deforma */
   .proof__item {
-    flex: 0 1 auto;
+    flex: 1 1 0;
+    min-width: 0;
     height: 88px;
-    padding: 0 8px;
+    padding: 0 4px;
     background: none;
   }
   .proof__img {
-    height: calc(50px / sqrt(var(--ratio) / 2.4));
-    max-height: 72px;
-    max-width: 180px;
+    height: calc(40px / sqrt(var(--ratio) / 2.4));
+    max-height: 64px;
+    max-width: 100%;
     opacity: 0.62;
     filter: grayscale(0.55) contrast(0.92);
     transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);

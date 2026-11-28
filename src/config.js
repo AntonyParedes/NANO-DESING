@@ -78,7 +78,7 @@ export const SERVICE_GROUPS = [
 ];
 
 /**
- * Empresas con las que he trabajado (sección #prueba, después de la portada).
+ * Empresas e instituciones con las que trabajamos (sección #prueba, después de la portada).
  * Archivos autorizados en /public/clientes. Si la lista queda vacía, la sección se oculta.
  * - logo: versión para Día (fondo claro)
  * - logoDark: versión para Noche (opcional; si falta se usa `logo`)
@@ -87,7 +87,15 @@ export const SERVICE_GROUPS = [
 export const CLIENTS = [
   { name: 'Tiendas de Productos Naturales Sosa', logo: '/clientes/sosa.webp' },
   { name: 'Novus Fibra Óptica', logo: '/clientes/novus-claro.webp', logoDark: '/clientes/novus-oscuro.webp' },
-  { name: 'SEMSAC', logo: '/clientes/semsac-claro.webp', logoDark: '/clientes/semsac-oscuro.webp' },
   { name: 'Plaza Móvil', logo: '/clientes/plaza-movil.webp' },
+  { name: 'Moomba Wings', logo: '/clientes/moomba-wings.webp' },
+  { name: 'SEMSAC', logo: '/clientes/semsac.webp' },
+  {
+    name: 'Granja Barrientos',
+    logo: '/clientes/granja-barrientos-claro.webp',
+    logoDark: '/clientes/granja-barrientos-oscuro.webp',
+  },
+  { name: 'Templo del Masaje y Quiropraxia', logo: '/clientes/templo-del-masaje.webp', plate: true },
   { name: 'Municipalidad Distrital de Quichuay', logo: '/clientes/quichuay.webp', plate: true },
+  { name: 'Municipalidad Provincial de La Mar', logo: '/clientes/la-mar.webp', plate: true },
 ];
