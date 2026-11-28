@@ -1113,3 +1113,291 @@ body.menu-open {
     }
   }
 }
+
+/* =====================================================================
+   Ajustes tomados de la referencia Santa IA, adaptados al Brand Kit V2.0:
+   navegación por íconos, sección activa, acceso fijo a WhatsApp,
+   entrada del logo y respuesta al puntero o al toque. Sin sombras,
+   sin colores de acento: solo contraste #000/#FFF y superficies.
+   ===================================================================== */
+
+:root {
+  --dock-h: 64px;
+}
+
+/* Menú móvil con íconos funcionales */
+.mobile-menu nav a {
+  gap: 14px;
+  border-radius: var(--radius);
+}
+.mobile-menu nav a .icon {
+  width: 22px;
+  height: 22px;
+  opacity: 0.7;
+}
+.mobile-menu nav a[aria-current] {
+  font-weight: 500;
+}
+.mobile-menu nav a[aria-current] .icon {
+  opacity: 1;
+}
+.mobile-menu nav a[aria-current]::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+/* Navegación de escritorio: sección activa */
+.nav-desktop a[aria-current] {
+  opacity: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+
+/* ---------- Dock de accesos rápidos ---------- */
+.dock {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: min(calc(100% - 2 * var(--margin)), 420px);
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transform: translate(-50%, 0);
+  transition: transform 0.35s var(--ease), opacity 0.25s var(--ease), visibility 0s;
+}
+.dock[data-visible='false'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(100% + 24px));
+  transition: transform 0.3s var(--ease), opacity 0.2s var(--ease), visibility 0s 0.3s;
+}
+.dock__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 52px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.dock__item .icon {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.2s var(--ease);
+}
+.dock__item[aria-current] {
+  background: var(--bg);
+}
+.dock__item--wa {
+  background: var(--inverse-bg);
+  color: var(--inverse-fg);
+}
+.dock__item:active {
+  transform: scale(0.94);
+}
+@media (hover: hover) {
+  .dock__item:not(.dock__item--wa):hover {
+    background: var(--bg);
+  }
+  .dock__item:hover .icon {
+    transform: scale(1.15);
+  }
+}
+/* Espacio para que el dock no tape el pie de página */
+@media (max-width: 1023px) {
+  .site-footer {
+    padding-bottom: calc(var(--space-lg) + var(--dock-h) + 24px);
+  }
+}
+/* Escritorio: la navegación vive en la cabecera; queda solo WhatsApp flotante */
+@media (min-width: 1024px) {
+  .dock {
+    left: auto;
+    right: var(--margin);
+    bottom: var(--margin);
+    width: auto;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: none;
+  }
+  .dock[data-visible='false'] {
+    transform: translateY(calc(100% + 32px));
+  }
+  .dock__item:not(.dock__item--wa) {
+    display: none;
+  }
+  .dock__item--wa {
+    flex-direction: row;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 22px;
+    font-size: 0.9375rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ---------- Respuesta al puntero y al toque ---------- */
+.btn-primary {
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.btn-primary:active,
+.media__play:active,
+.link-btn:active {
+  transform: scale(0.97);
+}
+.work,
+.service {
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+.work:active,
+.service:active {
+  transform: scale(0.99);
+}
+.media__mark {
+  transition: transform 0.6s var(--ease);
+}
+@media (hover: hover) {
+  .btn-primary:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  /* Contorno de contraste (no es sombra proyectada) */
+  .work:hover,
+  .service:hover {
+    box-shadow: inset 0 0 0 1px var(--fg);
+    transform: translateY(-3px);
+  }
+  .work:hover .media__mark {
+    transform: translate(-4px, -4px) scale(1.08);
+  }
+  .media__play:hover {
+    opacity: 1;
+    background: #000;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px #fff;
+  }
+}
+
+/* ---------- Prueba comercial ---------- */
+.proof {
+  padding-block: var(--space-md);
+  text-align: center;
+}
+.proof__title {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.proof__logos {
+  list-style: none;
+  margin: var(--space-sm) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+}
+.proof__logos img {
+  height: 28px;
+  width: auto;
+  filter: grayscale(1);
+}
+
+/* ---------- Firma del pie y entrada del logo ---------- */
+.signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  justify-self: start;
+  padding: 4px;
+  margin: -4px;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
+.signature__iso {
+  width: 34px;
+  aspect-ratio: 900 / 973;
+  background: url('/brand/isotipo-degradado-negro-160.png') center / contain no-repeat;
+}
+:root[data-theme='dark'] .signature__iso {
+  background-image: url('/brand/isotipo-degradado-blanco-160.png');
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cabecera: barrido diagonal del logotipo al cargar (600–1000 ms) */
+  .js .site-header .logotipo {
+    clip-path: polygon(0 0, 0 0, 0 0);
+    animation: sweep 0.8s var(--ease) 0.1s forwards;
+  }
+  /* Pie: isotipo con barrido diagonal y logotipo después (secuencia 0 → 1300 ms) */
+  .js .signature .signature__iso,
+  .js .signature .logotipo {
+    opacity: 0;
+  }
+  .signature.is-playing .signature__iso {
+    animation: sweep 0.9s var(--ease) forwards;
+  }
+  .signature.is-playing .logotipo {
+    animation: text-in 0.35s var(--ease) 0.9s forwards;
+  }
+  @keyframes sweep {
+    from {
+      opacity: 1;
+      clip-path: polygon(0 0, 0 0, 0 0);
+    }
+    to {
+      opacity: 1;
+      clip-path: polygon(0 0, 200% 0, 0 200%);
+    }
+  }
+  @keyframes text-in {
+    from {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dock,
+  .dock[data-visible='false'],
+  .work,
+  .service,
+  .btn-primary {
+    transition: none;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1023px) {
+  .dock[data-visible='false'] {
+    transform: translate(-50%, 0);
+  }
+}

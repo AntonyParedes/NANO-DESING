@@ -48,9 +48,9 @@
         </a>
 
         <nav class="nav-desktop" aria-label="Principal">
-          <a href="#trabajos">Trabajos</a>
-          <a href="#servicios">Servicios</a>
-          <a href="#cotizacion">Cotización</a>
+          <a href="#videos" data-spy="videos">Videos</a>
+          <a href="#servicios" data-spy="servicios">Servicios</a>
+          <a href="#cotizacion" data-spy="cotizacion">Cotización</a>
         </nav>
 
         <div class="header-actions">
@@ -93,10 +93,10 @@
       <div class="mobile-menu" id="mobile-menu" hidden>
         <div class="container mobile-menu__inner">
           <nav aria-label="Menú móvil">
-            <a href="#inicio">Inicio</a>
-            <a href="#trabajos">Trabajos</a>
-            <a href="#servicios">Servicios</a>
-            <a href="#cotizacion">Cotización</a>
+            <a href="#inicio" data-spy="inicio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Inicio</span></a>
+            <a href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
+            <a href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
+            <a href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cotización</span></a>
           </nav>
           <fieldset class="appearance appearance--segmented" data-appearance>
             <legend>Apariencia</legend>
@@ -107,6 +107,7 @@
             </div>
           </fieldset>
           <a class="btn btn-primary btn-block" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             Hablemos por WhatsApp
           </a>
         </div>
@@ -128,8 +129,8 @@
                 Hablemos por WhatsApp
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <a class="btn btn-secondary" href="#trabajos">
-                Ver ejemplos
+              <a class="btn btn-secondary" href="#videos">
+                Ver videos
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -144,11 +145,19 @@
         </div>
       </section>
 
-      <section class="section" id="trabajos" aria-labelledby="trabajos-title">
+      <!-- Prueba comercial: logos de clientes autorizados (se muestra solo si hay datos en config.js) -->
+      <section class="proof" id="prueba" aria-labelledby="prueba-title" hidden>
+        <div class="container">
+          <h2 class="proof__title" id="prueba-title">Marcas que ya anuncian con nosotros</h2>
+          <ul class="proof__logos" id="proof-logos" role="list"></ul>
+        </div>
+      </section>
+
+      <section class="section" id="videos" aria-labelledby="videos-title">
         <div class="container">
           <header class="section-head">
-            <p class="eyebrow">Trabajos</p>
-            <h2 id="trabajos-title">Ejemplos pensados para pauta y punto de venta</h2>
+            <p class="eyebrow">Videos</p>
+            <h2 id="videos-title">Ejemplos pensados para pauta y punto de venta</h2>
           </header>
           <div class="works">
             <article class="card work">
@@ -242,10 +251,20 @@
       </section>
     </main>
 
+    <nav class="dock" id="dock" aria-label="Accesos rápidos" data-visible="false">
+      <a class="dock__item" href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
+      <a class="dock__item" href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
+      <a class="dock__item" href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cotizar</span></a>
+      <a class="dock__item dock__item--wa" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
+    </nav>
+
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <div class="site-footer__brand">
-          <span class="logotipo logotipo--sm" role="img" aria-label="NANO DESIGN"></span>
+          <button class="signature" type="button" id="signature" aria-label="NANO DESIGN. Repetir la animación del logo">
+            <span class="signature__iso" aria-hidden="true"></span>
+            <span class="logotipo logotipo--sm" aria-hidden="true"></span>
+          </button>
           <p class="muted">Videos con IA para marcas y franquicias.</p>
         </div>
         <ul class="site-footer__links" id="footer-links" role="list">

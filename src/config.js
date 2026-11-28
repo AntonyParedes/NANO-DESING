@@ -71,3 +71,10 @@ export const SERVICES = [
     text: 'Estrategia, segmentación por zonas y optimización de pauta para varias sedes.',
   },
 ];
+
+/**
+ * Prueba comercial después de la portada: logos de clientes con autorización.
+ * Mientras la lista esté vacía, la franja no se muestra (no se inventan clientes).
+ * Ej.: { name: 'Café Central', logo: '/clientes/cafe-central.svg' }
+ */
+export const CLIENTS = [];

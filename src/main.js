@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICES } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICES, CLIENTS } from './config.js';
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -72,6 +72,7 @@ function setMenu(open) {
   menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   mobileMenu.hidden = !open;
   document.body.classList.toggle('menu-open', open);
+  updateDock();
 }
 
 menuToggle.addEventListener('click', () => setMenu(mobileMenu.hidden));
@@ -320,6 +321,101 @@ if (pending.length) {
 if (!WHATSAPP_NUMBER) {
   document.querySelectorAll('[data-pending="whatsapp"]').forEach((el) => (el.hidden = false));
 }
+
+/* ---------- Prueba comercial (solo con logos autorizados) ---------- */
+
+if (CLIENTS.length) {
+  const list = document.getElementById('proof-logos');
+  CLIENTS.forEach((c) => {
+    const li = document.createElement('li');
+    const img = document.createElement('img');
+    img.src = c.logo;
+    img.alt = c.name;
+    img.loading = 'lazy';
+    li.appendChild(img);
+    list.appendChild(li);
+  });
+  document.getElementById('prueba').hidden = false;
+}
+
+/* ---------- Sección activa en menú, navegación y dock ---------- */
+
+const spyLinks = [...document.querySelectorAll('[data-spy]')];
+const spySections = ['inicio', 'videos', 'servicios', 'cotizacion'].map((id) => document.getElementById(id));
+let currentSpy = '';
+// La sección activa es la que cruza una línea al 40 % de la altura de la pantalla.
+function updateSpy() {
+  const line = window.innerHeight * 0.4;
+  let current = 'inicio';
+  spySections.forEach((sec) => {
+    if (sec && sec.getBoundingClientRect().top <= line) current = sec.id;
+  });
+  if (current === currentSpy) return;
+  currentSpy = current;
+  spyLinks.forEach((a) => {
+    if (a.dataset.spy === current) a.setAttribute('aria-current', 'location');
+    else a.removeAttribute('aria-current');
+  });
+}
+let spyTicking = false;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (spyTicking) return;
+    spyTicking = true;
+    requestAnimationFrame(() => {
+      spyTicking = false;
+      updateSpy();
+    });
+  },
+  { passive: true },
+);
+window.addEventListener('resize', updateSpy);
+updateSpy();
+
+/* ---------- Dock: aparece cuando el botón de WhatsApp del inicio sale de la vista ---------- */
+
+const dock = document.getElementById('dock');
+let heroCtaVisible = true;
+let typing = false;
+function updateDock() {
+  const show = !heroCtaVisible && !typing && mobileMenu.hidden;
+  dock.dataset.visible = String(show);
+  dock.inert = !show;
+}
+new IntersectionObserver(([e]) => {
+  heroCtaVisible = e.isIntersecting;
+  updateDock();
+}).observe(document.querySelector('.hero .cta-row'));
+// En móvil, el teclado tapa el dock: se oculta mientras se escribe.
+document.addEventListener('focusin', (e) => {
+  typing = e.target.matches('input, textarea, select');
+  updateDock();
+});
+document.addEventListener('focusout', () => {
+  typing = false;
+  updateDock();
+});
+updateDock();
+
+/* ---------- Entrada del logo (Brand Kit: barrido diagonal y entrada de texto) ---------- */
+
+const signature = document.getElementById('signature');
+function playSignature() {
+  signature.classList.remove('is-playing');
+  void signature.offsetWidth; // reinicia la animación
+  signature.classList.add('is-playing');
+}
+new IntersectionObserver(
+  ([e], obs) => {
+    if (e.isIntersecting) {
+      playSignature();
+      obs.disconnect();
+    }
+  },
+  { threshold: 0.6 },
+).observe(signature);
+signature.addEventListener('click', playSignature);
 
 /* ---------- Entrada suave (respeta prefers-reduced-motion) ---------- */
 
