@@ -679,9 +679,16 @@ body.menu-open {
   background: var(--fg);
   color: var(--bg);
 }
-.work__result {
-  justify-self: start;
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
   margin-top: var(--space-xs);
+}
+.hero__result {
+  justify-content: center;
+  margin-top: var(--space-sm);
 }
 .work__network {
   font-size: 0.8125rem;
@@ -1103,9 +1110,9 @@ body.menu-open {
   left: 50%;
   bottom: calc(12px + env(safe-area-inset-bottom));
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
-  width: min(calc(100% - 2 * var(--margin)), 420px);
+  width: min(calc(100% - 2 * var(--margin)), 360px);
   padding: 6px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -1144,15 +1151,11 @@ body.menu-open {
 .dock__item[aria-current] {
   background: var(--bg);
 }
-.dock__item--wa {
-  background: var(--inverse-bg);
-  color: var(--inverse-fg);
-}
 .dock__item:active {
   transform: scale(0.94);
 }
 @media (hover: hover) {
-  .dock__item:not(.dock__item--wa):hover {
+  .dock__item:hover {
     background: var(--bg);
   }
   .dock__item:hover .icon {
@@ -1181,16 +1184,61 @@ body.menu-open {
   .dock[data-visible='false'] {
     transform: translateY(calc(100% + 32px));
   }
-  .dock__item:not(.dock__item--wa) {
+  .dock__item {
     display: none;
   }
-  .dock__item--wa {
-    flex-direction: row;
-    gap: 10px;
-    min-height: 52px;
-    padding: 0 22px;
-    font-size: 0.9375rem;
-    border-radius: var(--radius-lg);
+}
+
+/* ---------- WhatsApp flotante: solo el logo ---------- */
+.wa-float {
+  position: fixed;
+  z-index: 41;
+  right: var(--margin);
+  /* En móvil, encima del dock */
+  bottom: calc(12px + env(safe-area-inset-bottom) + var(--dock-h) + 12px);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  /* El fondo rellena el trazo del logo (transparente en el archivo) */
+  background: var(--bg);
+  box-shadow: 0 0 0 2px var(--bg);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s var(--ease), opacity 0.2s var(--ease), visibility 0s;
+}
+.wa-float img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+:root[data-theme='dark'] .wa-float img {
+  filter: invert(1);
+}
+.wa-float[data-visible='false'] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(100% + 24px));
+  transition: transform 0.3s var(--ease), opacity 0.2s var(--ease), visibility 0s 0.3s;
+}
+.wa-float:active {
+  transform: scale(0.92);
+}
+@media (hover: hover) {
+  .wa-float:hover {
+    transform: scale(1.06);
+  }
+}
+@media (min-width: 1024px) {
+  .wa-float {
+    bottom: var(--margin);
+    width: 60px;
+    height: 60px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float,
+  .wa-float[data-visible='false'] {
+    transition: none;
+    transform: none;
   }
 }
 

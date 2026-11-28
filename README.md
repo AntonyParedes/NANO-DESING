@@ -16,7 +16,7 @@ npm run preview  # sirve dist/ en http://localhost:4173
 | Dato | Dónde | Estado |
 |---|---|---|
 | Número comercial de WhatsApp (+51 931 696 786) | `VITE_WHATSAPP_NUMBER=51931696786` en Vercel; respaldo en `src/config.js` | Confirmado |
-| Extracto de portada y videos del portafolio (9:16) | `HERO_VIDEO` y `VIDEOS` → archivos en `public/videos/` | Confirmados |
+| Video de portada (SEMSAC) y videos del portafolio (9:16) | `HERO_VIDEO` y `VIDEOS` → archivos en `public/videos/` | Confirmados |
 | TikTok y Facebook | `SOCIAL` | Confirmados |
 
 Los videos pendientes se marcan como «Video pendiente». El pie solo muestra redes con enlace configurado.

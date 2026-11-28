@@ -270,8 +270,13 @@
       <a class="dock__item" href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
       <a class="dock__item" href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
       <a class="dock__item" href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cotizar</span></a>
-      <a class="dock__item dock__item--wa" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>WhatsApp</span></a>
     </nav>
+
+    <!-- WhatsApp flotante: solo el logo. Aparece con el dock (src/main.js). -->
+    <a class="wa-float" id="wa-float" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener"
+       aria-label="Escribir por WhatsApp" title="WhatsApp" data-visible="false">
+      <img src="/brand/redes/whatsapp.webp" alt="" width="56" height="56" decoding="async" />
+    </a>
 
     <footer class="site-footer">
       <div class="container site-footer__inner">

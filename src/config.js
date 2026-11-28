@@ -28,11 +28,13 @@ export const WHATSAPP_VIDEO =
  * `result` es la publicación original que abre el botón «Ver resultado».
  */
 export const HERO_VIDEO = {
-  title: 'Extracto: tendencia de TikTok para Plaza Móvil',
-  src: '/videos/extracto-portada.mp4',
-  poster: '/videos/extracto-portada.webp',
-  duration: '0:10',
+  client: 'SEMSAC',
+  title: 'Video de SEMSAC: semilla de maíz INIA 619',
+  src: '/videos/semsac-maiz-inia-619.mp4',
+  poster: '/videos/semsac-maiz-inia-619.webp',
+  duration: '0:45',
   aspect: '9:16',
+  result: { network: 'Facebook', url: 'https://www.facebook.com/reel/971902435723094' },
 };
 
 export const VIDEOS = [
@@ -70,7 +72,7 @@ export const VIDEOS = [
 
 /** Redes sociales. Solo se muestran los enlaces configurados; el ícono es /brand/redes/<nombre en minúsculas>.webp. */
 export const SOCIAL = {
-  TikTok: 'https://www.tiktok.com/@nano.ai0?lang=es-419',
+  TikTok: 'https://www.tiktok.com/@nano.design26?lang=es-419',
   Facebook: 'https://www.facebook.com/Nanosia13',
 };
 

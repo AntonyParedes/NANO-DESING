@@ -146,7 +146,23 @@ function renderMedia(el, video) {
   });
 }
 
-renderMedia(document.querySelector('[data-video="portada"]'), HERO_VIDEO);
+const heroMedia = document.querySelector('[data-video="portada"]');
+if (heroMedia) heroMedia.dataset.tag = HERO_VIDEO.client || '';
+renderMedia(heroMedia, HERO_VIDEO);
+if (heroMedia && HERO_VIDEO.result?.url) heroMedia.after(resultLink(HERO_VIDEO, 'hero__result'));
+
+/* Botón «Ver resultado»: abre la publicación original en otra pestaña */
+function resultLink(video, extraClass = '') {
+  const wrap = document.createElement('div');
+  wrap.className = `result ${extraClass}`.trim();
+  wrap.innerHTML = `
+    <a class="btn btn-outline work__result" href="${esc(video.result.url)}" target="_blank" rel="noopener"
+       aria-label="Ver resultado: publicación original en ${esc(video.result.network)} (se abre en otra pestaña)">
+       Ver resultado${ICON_EXTERNAL}
+    </a>
+    <span class="work__network">Publicado en ${esc(video.result.network)}</span>`;
+  return wrap;
+}
 
 /* Trabajos: una tarjeta por video, con «Ver resultado» hacia la publicación original */
 const worksList = document.getElementById('works-list');
@@ -159,17 +175,9 @@ if (worksList && VIDEOS.length) {
       <div class="card__body">
         <h3>${esc(video.title)}</h3>
         <p>${esc(video.text)}</p>
-        ${
-          video.result?.url
-            ? `<a class="btn btn-outline work__result" href="${esc(video.result.url)}" target="_blank" rel="noopener"
-                 aria-label="Ver resultado: publicación original en ${esc(video.result.network)} (se abre en otra pestaña)">
-                 Ver resultado${ICON_EXTERNAL}
-               </a>
-               <span class="work__network">Publicado en ${esc(video.result.network)}</span>`
-            : ''
-        }
       </div>`;
     renderMedia(card.querySelector('.media'), video);
+    if (video.result?.url) card.querySelector('.card__body').append(resultLink(video));
     worksList.append(card);
   });
 }
@@ -388,12 +396,15 @@ updateSpy();
 /* ---------- Dock: aparece cuando el botón de WhatsApp del inicio sale de la vista ---------- */
 
 const dock = document.getElementById('dock');
+const waFloat = document.getElementById('wa-float');
 let heroCtaVisible = true;
 let typing = false;
 function updateDock() {
   const show = !heroCtaVisible && !typing && mobileMenu.hidden;
   dock.dataset.visible = String(show);
   dock.inert = !show;
+  waFloat.dataset.visible = String(show);
+  waFloat.inert = !show;
 }
 new IntersectionObserver(([e]) => {
   heroCtaVisible = e.isIntersecting;
