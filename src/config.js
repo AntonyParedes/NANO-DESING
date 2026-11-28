@@ -108,8 +108,8 @@ export const CLIENTS = [
 /**
  * Flyers realizados (sección #flyers). Archivos en /public/flyers:
  * «nombre.webp» (1080 px, vista ampliada) y «nombre-480.webp» (miniatura).
- * El orden de FLYERS es el de la galería: primero los sectores prioritarios.
- * En «Todos» se muestran los primeros FLYERS_PREVIEW y un botón para ver el resto.
+ * El orden de FLYERS es el de la galería. Los primeros FLYERS_PREVIEW forman la muestra
+ * de «Todos» (un rubro distinto cada uno); el botón «Ver los N flyers» muestra el resto.
  * Guardados sin publicar (falta autorización): santiago-familia-torpoco
  * (evento familiar privado), barboza-parlamento-andino y humberto-morales-exitosa
  * (propaganda electoral).
@@ -134,25 +134,26 @@ export const FLYERS = [
   flyer('novus-huaraz-planes', 'Novus Fibra Óptica', 'Planes de internet y TV en Huaraz', 'Telecomunicaciones', 1080, 1080),
   flyer('semsac-maiz-inia-619', 'SEMSAC', 'Semilla de maíz INIA 619', 'Agro', 1493, 2000),
   flyer('hipatia-reforzamiento-matematico', 'Hipatia Educación', 'Reforzamiento de matemática', 'Educación', 1600, 2000),
-  flyer('quichuay-concurso-gastronomico', 'Municipalidad de Quichuay', 'Concurso gastronómico de aniversario', 'Sector público', 1600, 2000),
-  flyer('yemi-limpieza-campanas', 'Servicios Generales YEMI', 'Limpieza de campanas industriales', 'Servicios', 2000, 2000),
   flyer('ross-merys-botox-capilar', "Ross Mery's", 'Promoción de apertura en botox capilar', 'Belleza', 1600, 2000),
-  flyer('georgina-libreria-apertura', 'Georgina Librería Bazar', 'Gran apertura', 'Comercio', 1125, 2000),
+  flyer('quichuay-concurso-gastronomico', 'Municipalidad de Quichuay', 'Concurso gastronómico de aniversario', 'Sector público', 1600, 2000),
   flyer('qiao-xing-menu-chifa', 'Qiao Xing', 'Menú de chifa con precios', 'Gastronomía', 1125, 2000),
-  flyer('misturas-al-fuego-apertura', 'Misturas al Fuego', 'Precios de apertura', 'Gastronomía', 1080, 1920),
-  flyer('novus-juega-sin-interrupciones', 'Novus Fibra Óptica', 'Planes para jugar sin cortes', 'Telecomunicaciones', 1080, 1080),
   flyer('bakan-focus-group', 'Bakan', 'Convocatoria a focus group de la app', 'Tecnología', 1080, 1080),
+  flyer('yemi-limpieza-campanas', 'Servicios Generales YEMI', 'Limpieza de campanas industriales', 'Servicios', 2000, 2000),
+  flyer('georgina-libreria-apertura', 'Georgina Librería Bazar', 'Gran apertura', 'Comercio', 1125, 2000),
+  flyer('geminis-producciones-fiestas', 'Géminis Producciones', 'Shows para fiestas y quinceañeros', 'Eventos', 1080, 1080),
+  flyer('misturas-al-fuego-apertura', 'Misturas al Fuego', 'Precios de apertura', 'Gastronomía', 1080, 1920),
   flyer('semsac-maiz-inia-619-cuadrado', 'SEMSAC', 'Semilla de maíz INIA 619, formato cuadrado', 'Agro', 1080, 1080),
-  flyer('novus-vuelta-a-clases', 'Novus Fibra Óptica', 'Campaña de vuelta a clases', 'Telecomunicaciones', 1410, 2000),
   flyer('novus-500-mbps', 'Novus Fibra Óptica', 'Promoción de 500 Mbps', 'Telecomunicaciones', 1080, 1080),
+  flyer('novus-vuelta-a-clases', 'Novus Fibra Óptica', 'Campaña de vuelta a clases', 'Telecomunicaciones', 1410, 2000),
   flyer('novus-instalacion-gratis', 'Novus Fibra Óptica', 'Instalación sin costo', 'Telecomunicaciones', 1054, 1492),
+  flyer('novus-juega-sin-interrupciones', 'Novus Fibra Óptica', 'Planes para jugar sin cortes', 'Telecomunicaciones', 1080, 1080),
   flyer('novus-dia-de-la-madre', 'Novus Fibra Óptica', 'Saludo por el Día de la Madre', 'Telecomunicaciones', 1080, 1080),
   flyer('novus-dia-del-trabajador', 'Novus Fibra Óptica', 'Saludo por el Día del Trabajador', 'Telecomunicaciones', 1080, 1080),
   flyer('congreso-bancada-ayacucho', 'Congreso del Perú', 'Encuentro regional de la bancada Ayacucho', 'Sector público', 1080, 1080),
-  flyer('la-sazon-de-esther-carta-criolla', 'La Sazón de Esther', 'Carta criolla de fin de semana', 'Gastronomía', 2000, 1414),
-  flyer('la-sazon-de-esther-carta-marina', 'La Sazón de Esther', 'Carta marina', 'Gastronomía', 2000, 1414),
   flyer('fox-chicken-super-promo', 'Fox Chicken', 'Promoción familiar de pollo a la brasa', 'Gastronomía', 1410, 2000),
   flyer('el-burro-manoso-platos-tipicos', 'El Burro Mañoso', 'Platos típicos de Ica', 'Gastronomía', 1080, 1920),
+  flyer('la-sazon-de-esther-carta-criolla', 'La Sazón de Esther', 'Carta criolla de fin de semana', 'Gastronomía', 2000, 1414),
+  flyer('la-sazon-de-esther-carta-marina', 'La Sazón de Esther', 'Carta marina', 'Gastronomía', 2000, 1414),
   flyer('qiao-xing-pollo-a-la-brasa', 'Qiao Xing', 'Pollo a la brasa con chaufa', 'Gastronomía', 1125, 2000),
   flyer('casa-fusion-nuevos-ingresos', 'Casa Fusión Lounge Café', 'Nuevos productos en carta', 'Gastronomía', 1000, 1500),
   flyer('san-pedro-garden-desayunos', 'San Pedro Garden', 'Membresía de desayunos', 'Gastronomía', 1080, 1350),
@@ -162,8 +163,7 @@ export const FLYERS = [
   flyer('moomba-restobar-3x2', 'Moomba Restobar', 'Promoción 3x2 en cócteles', 'Gastronomía', 1080, 1920),
   flyer('la-favorita-market-combo', 'La Favorita Market', 'Combo con delivery', 'Comercio', 1080, 1350),
   flyer('el-mero-de-mexico-mariachi', 'El Mero de México', 'Paquetes de mariachi', 'Eventos', 1493, 2000),
-  flyer('geminis-producciones-fiestas', 'Géminis Producciones', 'Shows para fiestas y quinceañeros', 'Eventos', 1080, 1080),
-  flyer('serenata-dia-de-la-madre-venezuela', 'Serenatas en Venezuela', 'Serenata por el Día de la Madre', 'Eventos', 1080, 1350),
   flyer('julcamarca-festival-deportivo', 'Centro Social Julcamarca', 'Festival deportivo', 'Eventos', 1080, 1920),
+  flyer('serenata-dia-de-la-madre-venezuela', 'Serenatas en Venezuela', 'Serenata por el Día de la Madre', 'Eventos', 1080, 1350),
   flyer('unsch-bautizo-cachimbos', 'Administración de Empresas UNSCH', 'Bautizo de cachimbos', 'Eventos', 1080, 1920),
 ];
