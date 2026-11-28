@@ -1,0 +1,336 @@
+/**
+ * Fondo vivo de la portada: constelación acromática en Canvas 2D.
+ *
+ * Adaptado del comportamiento observado en Santa IA (canvas «constelacion»):
+ * - Puntos individuales que derivan lento y se unen con líneas finas.
+ * - Alrededor del cursor, los puntos se apartan y las líneas se iluminan;
+ *   al quedarse quieto o salir, el desplazamiento y la luz decaen suavemente.
+ * - Sobre el titular, el texto y los botones el fondo se calma para no
+ *   restar legibilidad.
+ * Solo usa el color de texto del tema (negro en Día, blanco en Noche).
+ * En celular o con «Reducir movimiento» se dibuja una sola vez, estático.
+ */
+import { isOverMark } from './isotipo-motion.js';
+
+const MOTION_QUERY =
+  '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+
+const CFG = {
+  density: 1 / 9500, // puntos por píxel² de portada
+  minNodes: 40,
+  maxNodes: 150,
+  drift: [1.8, 4.5], // velocidad de deriva en px/s
+  link: 140, // distancia máxima para unir dos puntos
+  push: 160, // radio en el que el cursor aparta los puntos
+  pushForce: 280,
+  pushMax: 90, // desplazamiento máximo de un punto
+  release: 2.5, // velocidad con la que vuelven a su sitio
+  light: 230, // radio de la luz alrededor del cursor
+  lightFollow: 12, // suavizado de la luz (más alto = sigue más pegada)
+  lightIn: 5, // aparición de la luz
+  lightOut: 1.4, // desvanecimiento de la luz
+  idle: 1400, // ms sin moverse antes de apagar la luz
+  calmPad: 12, // margen alrededor del texto donde el fondo se calma
+  calmFade: 48, // transición entre zona calmada y fondo libre
+  calmFloor: 0.08, // intensidad mínima del fondo sobre el texto
+  alpha: { dot: 0.5, line: 0.2, lit: 4.5, halo: 0.55 },
+};
+
+export function mountFondoMotion(canvas, mark) {
+  if (!canvas) return;
+  const section = canvas.parentElement;
+  const root = document.documentElement;
+  const motion = window.matchMedia(MOTION_QUERY);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let W = 0;
+  let H = 0;
+  let dpr = 1;
+  let nodes = [];
+  let calm = []; // rectángulos de texto y botones, relativos a la portada
+  let color = '#000';
+  let raf = 0;
+  let last = 0;
+  let visible = true;
+
+  // Estado del cursor
+  let px = 0;
+  let py = 0;
+  let pointerIn = false; // cursor en la portada y fuera de la N
+  let lx = 0; // luz suavizada
+  let ly = 0;
+  let lit = 0; // intensidad de la luz (0–1)
+  let lastMove = 0;
+
+  /* ---------- Medidas ---------- */
+
+  let halo = null; // brillo suave alrededor de los puntos iluminados
+
+  function readColor() {
+    color = getComputedStyle(root).getPropertyValue('--fg').trim() || '#000';
+    halo = document.createElement('canvas');
+    halo.width = halo.height = 64;
+    const h = halo.getContext('2d');
+    h.fillStyle = color;
+    h.globalAlpha = 0.07;
+    for (let r = 16; r >= 1; r--) {
+      h.beginPath();
+      h.arc(32, 32, r * 2, 0, Math.PI * 2);
+      h.fill();
+    }
+  }
+
+  function measureCalm() {
+    const base = section.getBoundingClientRect();
+    calm = [...section.querySelectorAll('.hero__copy > *, .hero__media')]
+      .map((el) => el.getBoundingClientRect())
+      .filter((r) => r.width && r.height)
+      .map((r) => ({
+        l: r.left - base.left - CFG.calmPad,
+        t: r.top - base.top - CFG.calmPad,
+        r: r.right - base.left + CFG.calmPad,
+        b: r.bottom - base.top + CFG.calmPad,
+      }));
+  }
+
+  // 1 = fondo libre; CFG.calmFloor = encima del texto.
+  function calmAt(x, y) {
+    let d = Infinity;
+    for (const r of calm) {
+      const dx = Math.max(r.l - x, 0, x - r.r);
+      const dy = Math.max(r.t - y, 0, y - r.b);
+      d = Math.min(d, Math.hypot(dx, dy));
+      if (d === 0) break;
+    }
+    const k = Math.min(1, d / CFG.calmFade);
+    const s = k * k * (3 - 2 * k);
+    return CFG.calmFloor + (1 - CFG.calmFloor) * s;
+  }
+
+  function makeNode() {
+    const a = Math.random() * Math.PI * 2;
+    const v = CFG.drift[0] + Math.random() * (CFG.drift[1] - CFG.drift[0]);
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: Math.cos(a) * v,
+      vy: Math.sin(a) * v,
+      r: 0.8 + Math.random() * 0.9,
+      ox: 0,
+      oy: 0,
+      sx: 0,
+      sy: 0,
+      c: 1,
+      luz: 0,
+    };
+  }
+
+  function resize() {
+    const rect = section.getBoundingClientRect();
+    const w = rect.width;
+    const h = rect.height;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (nodes.length && W && H) {
+      for (const n of nodes) {
+        n.x *= w / W;
+        n.y *= h / H;
+      }
+    }
+    W = w;
+    H = h;
+    const count = Math.round(Math.min(CFG.maxNodes, Math.max(CFG.minNodes, W * H * CFG.density)));
+    while (nodes.length < count) nodes.push(makeNode());
+    nodes.length = count;
+    measureCalm();
+    readColor();
+  }
+
+  /* ---------- Simulación ---------- */
+
+  function step(dt, now) {
+    const decay = Math.exp(-CFG.release * dt);
+    const push2 = CFG.push * CFG.push;
+    for (const n of nodes) {
+      n.x += n.vx * dt;
+      n.y += n.vy * dt;
+      if (n.x < -10) n.x = W + 10;
+      else if (n.x > W + 10) n.x = -10;
+      if (n.y < -10) n.y = H + 10;
+      else if (n.y > H + 10) n.y = -10;
+      if (pointerIn) {
+        const dx = n.x + n.ox - px;
+        const dy = n.y + n.oy - py;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < push2 && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const f = (CFG.pushForce * (1 - d / CFG.push) * dt) / d;
+          n.ox += dx * f;
+          n.oy += dy * f;
+        }
+      }
+      n.ox *= decay;
+      n.oy *= decay;
+      const o2 = n.ox * n.ox + n.oy * n.oy;
+      if (o2 > CFG.pushMax * CFG.pushMax) {
+        const k = CFG.pushMax / Math.sqrt(o2);
+        n.ox *= k;
+        n.oy *= k;
+      }
+    }
+    // La luz sigue al cursor con retraso y se apaga si deja de moverse.
+    const f = Math.min(1, CFG.lightFollow * dt);
+    lx += (px - lx) * f;
+    ly += (py - ly) * f;
+    const idle = !pointerIn || now - lastMove > CFG.idle;
+    lit = idle ? Math.max(0, lit - CFG.lightOut * dt) : Math.min(1, lit + CFG.lightIn * dt);
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = dpr >= 2 ? 0.75 : 1;
+    const L2 = CFG.light * CFG.light;
+    for (const n of nodes) {
+      n.sx = n.x + n.ox;
+      n.sy = n.y + n.oy;
+      n.c = calmAt(n.sx, n.sy);
+      n.luz = 0;
+      if (lit > 0) {
+        const dx = n.sx - lx;
+        const dy = n.sy - ly;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < L2) n.luz = (1 - Math.sqrt(d2) / CFG.light) * lit;
+      }
+    }
+    const link2 = CFG.link * CFG.link;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.sx - b.sx;
+        const dy = a.sy - b.sy;
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= link2) continue;
+        const near = 1 - Math.sqrt(d2) / CFG.link;
+        const c = Math.min(a.c, b.c);
+        const glow = 1 + CFG.alpha.lit * (a.luz + b.luz) * 0.5;
+        ctx.globalAlpha = Math.min(1, CFG.alpha.line * near * c * glow);
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+      }
+    }
+    for (const n of nodes) {
+      if (n.luz > 0 && halo) {
+        const m = n.r * 7;
+        ctx.globalAlpha = Math.min(1, CFG.alpha.halo * n.luz * n.c);
+        ctx.drawImage(halo, n.sx - m, n.sy - m, m * 2, m * 2);
+      }
+      ctx.globalAlpha = Math.min(1, CFG.alpha.dot * n.c * (1 + 1.4 * n.luz));
+      ctx.beginPath();
+      ctx.arc(n.sx, n.sy, n.r * (1 + 0.35 * n.luz), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- Bucle (solo con movimiento permitido y portada visible) ---------- */
+
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(0.05, (now - (last || now)) / 1000);
+    last = now;
+    step(dt, now);
+    draw();
+    if (motion.matches && visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+
+  function play() {
+    if (!raf && motion.matches && visible && !document.hidden) {
+      last = 0;
+      raf = requestAnimationFrame(frame);
+    }
+  }
+
+  function pause() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  // Composición estática: un solo dibujo, sin cursor ni deriva.
+  function still() {
+    pause();
+    pointerIn = false;
+    lit = 0;
+    for (const n of nodes) {
+      n.ox = 0;
+      n.oy = 0;
+    }
+    draw();
+  }
+
+  function refresh() {
+    resize();
+    if (motion.matches) play();
+    else still();
+  }
+
+  /* ---------- Eventos ---------- */
+
+  section.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!motion.matches || e.pointerType !== 'mouse') return;
+      const r = section.getBoundingClientRect();
+      // Sobre la N manda su propio efecto: el fondo no reacciona ahí.
+      pointerIn = !isOverMark(mark, e.clientX, e.clientY);
+      px = e.clientX - r.left;
+      py = e.clientY - r.top;
+      if (pointerIn) {
+        if (!lit) {
+          lx = px;
+          ly = py;
+        }
+        lastMove = performance.now();
+      }
+    },
+    { passive: true },
+  );
+  section.addEventListener('pointerleave', () => {
+    pointerIn = false;
+  });
+
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) play();
+    else pause();
+  }).observe(section);
+
+  new MutationObserver(() => {
+    readColor();
+    if (!raf) draw();
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(refresh, 150);
+  });
+  motion.addEventListener('change', refresh);
+  document.addEventListener('visibilitychange', () => (document.hidden ? pause() : play()));
+  // Las fuentes y la entrada de la portada cambian las medidas del texto.
+  const remeasure = () => {
+    measureCalm();
+    if (!raf) draw();
+  };
+  document.fonts?.ready.then(remeasure);
+  setTimeout(remeasure, 1200);
+
+  refresh();
+}

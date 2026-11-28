@@ -117,6 +117,8 @@
     <main id="contenido">
       <!-- Inicio: oferta y WhatsApp primero, showreel después -->
       <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <!-- Fondo de constelación que responde al cursor (src/fondo-motion.js) -->
+        <canvas class="hero__fondo" id="hero-fondo" aria-hidden="true"></canvas>
         <div class="container hero__grid">
           <div class="hero__copy reveal">
             <p class="eyebrow">Producción audiovisual con IA</p>
@@ -139,13 +141,16 @@
             </p>
           </div>
 
-          <figure class="hero__media reveal reveal--diagonal">
-            <div class="media" data-video="showreel"></div>
-            <span class="hero__isotipo" aria-hidden="true">
-              <img src="/brand/isotipo-degradado-blanco-160.png" width="160" height="173" alt="" />
+          <div class="hero__visual">
+            <!-- Isotipo original del Brand Kit: se ondula con el cursor en escritorio (src/isotipo-motion.js) -->
+            <div class="hero__mark reveal" id="hero-mark" aria-hidden="true">
+              <img src="/brand/isotipo-degradado-negro-480.png" data-src-light="/brand/isotipo-degradado-negro-480.png" data-src-dark="/brand/isotipo-degradado-blanco-480.png" width="480" height="501" alt="" />
               <canvas hidden></canvas>
-            </span>
-          </figure>
+            </div>
+            <figure class="hero__media reveal reveal--diagonal">
+              <div class="media" data-video="showreel"></div>
+            </figure>
+          </div>
         </div>
       </section>
 

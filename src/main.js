@@ -2,6 +2,7 @@ import '@fontsource-variable/manrope';
 import './styles.css';
 import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICES, CLIENTS } from './config.js';
 import { mountIsotipoMotion } from './isotipo-motion.js';
+import { mountFondoMotion } from './fondo-motion.js';
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -119,7 +120,7 @@ function renderMedia(el) {
   const key = el.dataset.video;
   const video = VIDEOS[key];
   if (!video) return;
-  const mark = key === 'showreel' ? '' : '<span class="media__mark" aria-hidden="true"></span>';
+  const mark = '<span class="media__mark" aria-hidden="true"></span>';
   const aspect = video.aspect === '9:16' ? 'portrait' : 'landscape';
   el.classList.add(`media--${aspect}`);
   const tag = el.dataset.tag ? `<span class="media__tag">${el.dataset.tag}</span>` : '';
@@ -172,7 +173,8 @@ function renderMedia(el) {
 }
 
 document.querySelectorAll('[data-video]').forEach(renderMedia);
-mountIsotipoMotion(document.querySelector('.hero__isotipo'));
+mountIsotipoMotion(document.getElementById('hero-mark'));
+mountFondoMotion(document.getElementById('hero-fondo'), document.getElementById('hero-mark'));
 
 /* ---------- Servicios y cotización ---------- */
 

@@ -621,33 +621,6 @@ body.menu-open {
   position: relative;
   margin: 0;
 }
-.hero__isotipo {
-  position: absolute;
-  right: 16px;
-  bottom: 64px;
-  width: 28px;
-  aspect-ratio: 160 / 173;
-  pointer-events: none;
-}
-.hero__isotipo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.hero__isotipo canvas {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 135%;
-  height: auto;
-  transform: translate(-50%, -50%);
-}
-.hero__isotipo:has(canvas:not([hidden])) img {
-  visibility: hidden;
-}
-.media--playing + .hero__isotipo {
-  display: none;
-}
 @media (max-width: 639px) {
   .hero__copy .cta-row .btn-primary {
     width: 100%;
@@ -664,11 +637,6 @@ body.menu-open {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: var(--space-lg);
     align-items: center;
-  }
-  .hero__isotipo {
-    right: 28px;
-    bottom: 58px;
-    width: 88px;
   }
 }
 
@@ -1433,5 +1401,69 @@ body.menu-open {
   .dock,
   .dock[data-visible='false'] {
     transform: translateX(-50%);
+  }
+}
+
+/* =====================================================================
+   Portada viva (2.ª versión de efectos, referencia de movimiento: Santa IA)
+   - Fondo: constelación acromática en Canvas 2D que reacciona alrededor
+     del cursor y se calma sobre el titular y los botones.
+   - Isotipo: N original del Brand Kit que se ondula como agua bajo el cursor.
+   En celular y con «Reducir movimiento» se muestra la composición estática.
+   ===================================================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero__fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero__grid {
+  position: relative;
+  z-index: 1;
+}
+.hero__visual {
+  display: grid;
+  gap: var(--space-md);
+  align-content: center;
+  min-width: 0;
+}
+.hero__mark {
+  position: relative;
+  width: 88px;
+  justify-self: start;
+  pointer-events: none;
+}
+.hero__mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* El canvas es más grande que la N para que la onda no se recorte en el borde */
+.hero__mark canvas {
+  position: absolute;
+  left: -14%;
+  top: -14%;
+  width: 128%;
+  height: 128%;
+}
+.hero__mark.is-live img {
+  visibility: hidden;
+}
+@media (min-width: 1024px) {
+  .hero__visual {
+    gap: var(--space-lg);
+  }
+  .hero__mark {
+    width: clamp(168px, 14vw, 216px);
+    justify-self: end;
+    margin-right: var(--space-md);
   }
 }
