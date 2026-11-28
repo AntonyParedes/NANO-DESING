@@ -1397,7 +1397,8 @@ body.menu-open {
   }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 1023px) {
+  .dock,
   .dock[data-visible='false'] {
-    transform: translate(-50%, 0);
+    transform: translateX(-50%);
   }
 }
