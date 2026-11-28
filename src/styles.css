@@ -1496,11 +1496,8 @@ html {
   }
 }
 
-/* Celulares angostos (320–359 px): botón en una línea y portada más compacta */
+/* Celulares angostos (320–359 px): portada más compacta */
 @media (max-width: 359px) {
-  .hide-xs {
-    display: none;
-  }
   .hero {
     padding-top: 12px;
   }

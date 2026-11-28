@@ -60,6 +60,7 @@ export const SERVICE_GROUPS = [
     services: [
       { id: 'video-publicitario-ia', name: 'Videos publicitarios con IA' },
       { id: 'video-publicitario', name: 'Videos publicitarios' },
+      { id: 'flyers-disenos', name: 'Flyers y diseños para anuncios' },
     ],
   },
   {
