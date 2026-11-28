@@ -978,7 +978,7 @@ body.menu-open {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 4px var(--space-md);
+  gap: var(--space-sm);
 }
 .site-footer__links a {
   display: inline-flex;
@@ -986,6 +986,27 @@ body.menu-open {
   min-height: 44px;
   font-weight: 500;
   text-underline-offset: 4px;
+}
+/* Redes: logos circulares (negros en Día, blancos en Noche) */
+.site-footer__links .social-link {
+  justify-content: center;
+  min-width: 44px;
+  border-radius: 50%;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.site-footer__links .social-link:hover {
+  opacity: 0.72;
+}
+.site-footer__links .social-link:active {
+  transform: scale(0.94);
+}
+.social-icon {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+:root[data-theme='dark'] .social-icon {
+  filter: invert(1);
 }
 .site-footer__legal {
   font-size: 0.8125rem;

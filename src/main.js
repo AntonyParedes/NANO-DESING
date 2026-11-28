@@ -303,7 +303,10 @@ const footerLinks = document.getElementById('footer-links');
 Object.entries(SOCIAL).forEach(([name, url]) => {
   if (!url) return;
   const li = document.createElement('li');
-  li.innerHTML = `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
+  const icon = name.toLowerCase();
+  li.innerHTML = `<a class="social-link" href="${url}" target="_blank" rel="noopener" aria-label="${name}" title="${name}">
+    <img class="social-icon" src="/brand/redes/${icon}.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+  </a>`;
   footerLinks.appendChild(li);
 });
 document.getElementById('year').textContent = String(new Date().getFullYear());

@@ -68,7 +68,7 @@ export const VIDEOS = [
   },
 ];
 
-/** Redes sociales. Solo se muestran los enlaces configurados. */
+/** Redes sociales. Solo se muestran los enlaces configurados; el ícono es /brand/redes/<nombre en minúsculas>.webp. */
 export const SOCIAL = {
   TikTok: 'https://www.tiktok.com/@nano.ai0?lang=es-419',
   Facebook: 'https://www.facebook.com/Nanosia13',
