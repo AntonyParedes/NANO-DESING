@@ -319,7 +319,7 @@ if (CLIENTS.length) {
   };
   CLIENTS.forEach((c) => {
     const li = document.createElement('li');
-    li.className = 'proof__item' + (c.plate ? ' proof__item--plate' : '');
+    li.className = 'proof__item';
     if (c.logoDark) {
       // Solo se muestra (y se lee) la versión del tema activo.
       li.append(logoImg(c.logo, c.name, 'light'), logoImg(c.logoDark, c.name, 'dark'));

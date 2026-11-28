@@ -1219,19 +1219,32 @@ body.menu-open {
   --ratio: 2;
   display: grid;
   place-items: center;
-  height: 96px;
-  padding: 14px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
+  height: 80px;
+  padding: 8px;
 }
+/* Todos en gris medio, sin recuadros ni bases; se iluminan al pasar el cursor o al tocarlos */
 .proof__img {
   display: block;
-  /* área visual parecida para logos anchos y cuadrados, sin deformarlos */
-  height: calc(46px / sqrt(var(--ratio) / 2.4));
-  max-height: 64px;
+  height: calc(42px / sqrt(var(--ratio) / 2.4));
+  max-height: 60px;
   max-width: 100%;
   width: auto;
   object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.62;
+  transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);
+}
+:root[data-theme='dark'] .proof__img {
+  opacity: 0.7;
+}
+.proof__item:hover .proof__img,
+.proof__item:active .proof__img {
+  opacity: 1;
+  filter: grayscale(1) contrast(1.15) drop-shadow(0 0 12px rgba(128, 128, 128, 0.35));
+}
+:root[data-theme='dark'] .proof__item:hover .proof__img,
+:root[data-theme='dark'] .proof__item:active .proof__img {
+  filter: grayscale(1) brightness(1.25) drop-shadow(0 0 14px rgba(255, 255, 255, 0.22));
 }
 .proof__img--dark,
 :root[data-theme='dark'] .proof__img--light {
@@ -1240,22 +1253,13 @@ body.menu-open {
 :root[data-theme='dark'] .proof__img--dark {
   display: block;
 }
-/* Logos con texto oscuro: base clara solo en Noche para que se lean */
-:root[data-theme='dark'] .proof__item--plate .proof__img {
-  padding: 6px;
-  border-radius: 6px;
-  background: #f2f2f2;
-  box-sizing: content-box;
-  height: calc(46px / sqrt(var(--ratio) / 2.4));
-  max-height: 52px;
-}
 @media (min-width: 640px) {
   .proof__logos {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-/* Escritorio: una sola fila; cada logo atenuado y se ilumina solo el que está bajo el cursor */
+/* Escritorio: una sola fila */
 @media (min-width: 1024px) {
   .proof__logos {
     display: flex;
@@ -1264,32 +1268,18 @@ body.menu-open {
     align-items: center;
     gap: clamp(12px, 1.6vw, 32px);
   }
-  /* Nueve logos en una fila: cada uno ocupa una parte igual y nunca se deforma */
   .proof__item {
     flex: 1 1 0;
     min-width: 0;
     height: 88px;
     padding: 0 4px;
-    background: none;
   }
   .proof__img {
     height: calc(40px / sqrt(var(--ratio) / 2.4));
     max-height: 64px;
-    max-width: 100%;
-    opacity: 0.62;
-    filter: grayscale(0.55) contrast(0.92);
-    transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);
-  }
-  .proof__item:hover .proof__img {
-    opacity: 1;
-    /* halo neutro sutil y más contraste, sin mover ni escalar el logo */
-    filter: grayscale(0) contrast(1.06) drop-shadow(0 0 14px rgba(128, 128, 128, 0.32));
-  }
-  :root[data-theme='dark'] .proof__item:hover .proof__img {
-    filter: grayscale(0) contrast(1.06) drop-shadow(0 0 16px rgba(255, 255, 255, 0.22));
   }
 }
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .proof__img {
     transition: none;
   }

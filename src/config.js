@@ -80,22 +80,25 @@ export const SERVICE_GROUPS = [
 /**
  * Empresas e instituciones con las que trabajamos (sección #prueba, después de la portada).
  * Archivos autorizados en /public/clientes. Si la lista queda vacía, la sección se oculta.
- * - logo: versión para Día (fondo claro)
- * - logoDark: versión para Noche (opcional; si falta se usa `logo`)
- * - plate: true si el logo tiene texto oscuro y en Noche necesita una base clara
+ * Cada logo tiene dos versiones monocromas (gris parejo, sin fondos ni bases):
+ * - logo: «-dia», grises oscuros para fondo claro
+ * - logoDark: «-noche», grises claros para fondo oscuro
+ * Los originales en color también están en /public/clientes.
  */
+const client = (name, file) => ({
+  name,
+  logo: `/clientes/${file}-dia.webp`,
+  logoDark: `/clientes/${file}-noche.webp`,
+});
+
 export const CLIENTS = [
-  { name: 'Tiendas de Productos Naturales Sosa', logo: '/clientes/sosa.webp' },
-  { name: 'Novus Fibra Óptica', logo: '/clientes/novus-claro.webp', logoDark: '/clientes/novus-oscuro.webp' },
-  { name: 'Plaza Móvil', logo: '/clientes/plaza-movil.webp' },
-  { name: 'Moomba Wings', logo: '/clientes/moomba-wings.webp' },
-  { name: 'SEMSAC', logo: '/clientes/semsac.webp' },
-  {
-    name: 'Granja Barrientos',
-    logo: '/clientes/granja-barrientos-claro.webp',
-    logoDark: '/clientes/granja-barrientos-oscuro.webp',
-  },
-  { name: 'Templo del Masaje y Quiropraxia', logo: '/clientes/templo-del-masaje.webp', plate: true },
-  { name: 'Municipalidad Distrital de Quichuay', logo: '/clientes/quichuay.webp', plate: true },
-  { name: 'Municipalidad Provincial de La Mar', logo: '/clientes/la-mar.webp', plate: true },
+  client('Tiendas de Productos Naturales Sosa', 'sosa'),
+  client('Novus Fibra Óptica', 'novus'),
+  client('Plaza Móvil', 'plaza-movil'),
+  client('Moomba Wings', 'moomba-wings'),
+  client('SEMSAC', 'semsac'),
+  client('Granja Barrientos', 'granja-barrientos'),
+  client('Templo del Masaje y Quiropraxia', 'templo-del-masaje'),
+  client('Municipalidad Distrital de Quichuay', 'quichuay'),
+  client('Municipalidad Provincial de La Mar', 'la-mar'),
 ];
