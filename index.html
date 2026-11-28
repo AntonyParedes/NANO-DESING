@@ -47,6 +47,7 @@
 
         <nav class="nav-desktop" aria-label="Principal">
           <a href="#videos" data-spy="videos">Videos</a>
+          <a href="#flyers" data-spy="flyers">Flyers</a>
           <a href="#servicios" data-spy="servicios">Servicios</a>
           <a href="#cotizacion" data-spy="cotizacion">Cotización</a>
         </nav>
@@ -77,6 +78,7 @@
           <nav aria-label="Menú móvil">
             <a href="#inicio" data-spy="inicio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Inicio</span></a>
             <a href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
+            <a href="#flyers" data-spy="flyers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Flyers</span></a>
             <a href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
             <a href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cotización</span></a>
           </nav>
@@ -159,6 +161,26 @@
           </div>
         </div>
       </section>
+
+      <section class="section" id="flyers" aria-labelledby="flyers-title" hidden>
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Flyers</p>
+            <h2 id="flyers-title">Flyers que ya hicimos para otros negocios</h2>
+            <p class="lead">Precios, planes y fechas claros para anunciar en redes y en el local. Toca uno para verlo completo.</p>
+          </header>
+          <div class="chips" id="flyer-filters" role="group" aria-label="Filtrar flyers por rubro"></div>
+          <ul class="flyers" id="flyer-list" role="list"></ul>
+        </div>
+      </section>
+
+      <dialog class="lightbox" id="flyer-viewer" aria-label="Flyer en tamaño completo">
+        <button class="icon-btn lightbox__close" type="button" id="flyer-close" aria-label="Cerrar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <img id="flyer-big" alt="" />
+        <p class="lightbox__caption" id="flyer-caption"></p>
+      </dialog>
 
       <section class="section" id="servicios" aria-labelledby="servicios-title">
         <div class="container">

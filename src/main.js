@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 
@@ -334,7 +334,7 @@ if (CLIENTS.length) {
 /* ---------- Sección activa en menú, navegación y dock ---------- */
 
 const spyLinks = [...document.querySelectorAll('[data-spy]')];
-const spySections = ['inicio', 'videos', 'servicios', 'cotizacion'].map((id) => document.getElementById(id));
+const spySections = ['inicio', 'videos', 'flyers', 'servicios', 'cotizacion'].map((id) => document.getElementById(id));
 let currentSpy = '';
 // La sección activa es la que cruza una línea al 40 % de la altura de la pantalla.
 function updateSpy() {
@@ -407,6 +407,62 @@ if (pieMarca) {
     { threshold: 0.5 },
   ).observe(signature);
   signature.addEventListener('click', () => pieMarca.play());
+}
+
+/* ---------- Flyers por rubro, con vista ampliada ---------- */
+
+if (FLYERS.length) {
+  const list = document.getElementById('flyer-list');
+  const filters = document.getElementById('flyer-filters');
+  const viewer = document.getElementById('flyer-viewer');
+  const big = document.getElementById('flyer-big');
+  const caption = document.getElementById('flyer-caption');
+  const rubros = RUBROS.filter((r) => FLYERS.some((f) => f.rubro === r));
+
+  list.innerHTML = FLYERS.map(
+    (f, i) => `
+    <li class="flyer" data-rubro="${f.rubro}">
+      <button type="button" class="flyer__btn" data-flyer="${i}" aria-label="Ver flyer: ${f.title}, ${f.client}">
+        <span class="flyer__frame">
+          <img src="/flyers/${f.file}-480.webp" alt="Flyer de ${f.client}: ${f.title}" loading="lazy" decoding="async" width="${f.w}" height="${f.h}" />
+        </span>
+        <span class="flyer__meta"><strong>${f.client}</strong><span>${f.rubro}</span></span>
+      </button>
+    </li>`,
+  ).join('');
+
+  if (rubros.length > 1) {
+    filters.innerHTML = ['Todos', ...rubros]
+      .map((r, i) => `<button type="button" class="chip" data-rubro="${r}" aria-pressed="${i === 0}">${r}</button>`)
+      .join('');
+    filters.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      filters.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const r = chip.dataset.rubro;
+      list.querySelectorAll('.flyer').forEach((li) => {
+        li.hidden = r !== 'Todos' && li.dataset.rubro !== r;
+      });
+    });
+  } else filters.hidden = true;
+
+  list.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-flyer]');
+    if (!btn) return;
+    const f = FLYERS[+btn.dataset.flyer];
+    big.src = `/flyers/${f.file}.webp`;
+    big.alt = `Flyer de ${f.client}: ${f.title}`;
+    big.width = f.w;
+    big.height = f.h;
+    caption.textContent = `${f.client} · ${f.title}`;
+    if (typeof viewer.showModal === 'function') viewer.showModal();
+    else window.open(big.src, '_blank', 'noopener');
+  });
+  document.getElementById('flyer-close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (e) => {
+    if (e.target === viewer) viewer.close();
+  });
+  document.getElementById('flyers').hidden = false;
 }
 
 /* ---------- Al recargar: volver al inicio, salvo que haya una cotización a medias ---------- */

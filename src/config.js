@@ -104,3 +104,20 @@ export const CLIENTS = [
   client('Municipalidad Distrital de Quichuay', 'quichuay'),
   client('Municipalidad Provincial de La Mar', 'la-mar'),
 ];
+
+/**
+ * Flyers realizados (sección #flyers). Archivos en /public/flyers:
+ * «nombre.webp» (1080 px, para verlo en grande) y «nombre-480.webp» (miniatura).
+ * `rubro` agrupa los filtros; el orden de RUBROS es el de los botones.
+ */
+export const RUBROS = ['Telecomunicaciones', 'Gastronomía', 'Sector público', 'Eventos'];
+
+const flyer = (file, client, title, rubro, w, h) => ({ file, client, title, rubro, w, h });
+
+export const FLYERS = [
+  flyer('novus-huaraz-planes', 'Novus Fibra Óptica', 'Planes de internet y TV en Huaraz', 'Telecomunicaciones', 1080, 1080),
+  flyer('novus-instalacion-gratis', 'Novus Fibra Óptica', 'Instalación sin costo', 'Telecomunicaciones', 1054, 1492),
+  flyer('qiao-xing-menu-chifa', 'Qiao Xing', 'Menú de chifa con precios', 'Gastronomía', 1125, 2000),
+  flyer('quichuay-concurso-gastronomico', 'Municipalidad de Quichuay', 'Concurso gastronómico de aniversario', 'Sector público', 1600, 2000),
+  flyer('el-mero-de-mexico-mariachi', 'El Mero de México', 'Paquetes de mariachi', 'Eventos', 1493, 2000),
+];
