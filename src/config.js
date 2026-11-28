@@ -111,8 +111,7 @@ export const CLIENTS = [
  * El orden de FLYERS es el de la galería. Los primeros FLYERS_PREVIEW forman la muestra
  * de «Todos» (un rubro distinto cada uno); el botón «Ver los N flyers» muestra el resto.
  * Guardados sin publicar (falta autorización): santiago-familia-torpoco
- * (evento familiar privado), barboza-parlamento-andino y humberto-morales-exitosa
- * (propaganda electoral).
+ * (evento familiar privado) y barboza-parlamento-andino (propaganda electoral).
  */
 export const RUBROS = [
   'Telecomunicaciones',
@@ -149,6 +148,8 @@ export const FLYERS = [
   flyer('novus-juega-sin-interrupciones', 'Novus Fibra Óptica', 'Planes para jugar sin cortes', 'Telecomunicaciones', 1080, 1080),
   flyer('novus-dia-de-la-madre', 'Novus Fibra Óptica', 'Saludo por el Día de la Madre', 'Telecomunicaciones', 1080, 1080),
   flyer('novus-dia-del-trabajador', 'Novus Fibra Óptica', 'Saludo por el Día del Trabajador', 'Telecomunicaciones', 1080, 1080),
+  flyer('humberto-morales-informe-representacion', 'Senado de la República', 'Portada de informe de semana de representación', 'Sector público', 1414, 2000),
+  flyer('humberto-morales-exitosa', 'Senador Humberto Morales', 'Anuncio de entrevista en Exitosa', 'Sector público', 1080, 1080),
   flyer('congreso-bancada-ayacucho', 'Congreso del Perú', 'Encuentro regional de la bancada Ayacucho', 'Sector público', 1080, 1080),
   flyer('fox-chicken-super-promo', 'Fox Chicken', 'Promoción familiar de pollo a la brasa', 'Gastronomía', 1410, 2000),
   flyer('el-burro-manoso-platos-tipicos', 'El Burro Mañoso', 'Platos típicos de Ica', 'Gastronomía', 1080, 1920),
