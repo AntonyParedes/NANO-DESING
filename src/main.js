@@ -19,11 +19,12 @@ document.querySelectorAll('[data-wa="greeting"]').forEach((a) => {
   a.href = waLink(WHATSAPP_GREETING);
 });
 
-/* ---------- Apariencia: Sistema, Día, Noche ---------- */
+/* ---------- Apariencia: botón Día / Noche (por defecto, el del sistema) ---------- */
 
 const THEME_KEY = 'nano-theme';
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 const themeColor = document.querySelector('meta[name="theme-color"]');
+const themeToggle = document.getElementById('theme-toggle');
 
 function readPref() {
   try {
@@ -39,12 +40,15 @@ function applyTheme(pref) {
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
   root.setAttribute('data-theme-pref', pref);
   if (themeColor) themeColor.setAttribute('content', dark ? '#000000' : '#ffffff');
-  document.querySelectorAll('[data-appearance] input[type="radio"]').forEach((input) => {
-    input.checked = input.value === pref;
-  });
+  // El ícono muestra el modo al que se cambia: luna en Día, sol en Noche.
+  themeToggle.setAttribute('aria-label', dark ? 'Cambiar a modo Día' : 'Cambiar a modo Noche');
+  themeToggle.title = dark ? 'Modo Día' : 'Modo Noche';
 }
 
-function setPref(pref) {
+// Si la elección coincide con la del sistema, se vuelve a seguir al sistema.
+function toggleTheme() {
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  const pref = next === (darkQuery.matches ? 'dark' : 'light') ? 'system' : next;
   try {
     if (pref === 'system') localStorage.removeItem(THEME_KEY);
     else localStorage.setItem(THEME_KEY, pref);
@@ -58,11 +62,7 @@ applyTheme(readPref());
 darkQuery.addEventListener('change', () => {
   if (readPref() === 'system') applyTheme('system');
 });
-document.querySelectorAll('[data-appearance]').forEach((group) => {
-  group.addEventListener('change', (e) => {
-    if (e.target.matches('input[type="radio"]')) setPref(e.target.value);
-  });
-});
+themeToggle.addEventListener('click', toggleTheme);
 
 /* ---------- Menú móvil ---------- */
 
@@ -83,26 +83,10 @@ window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
   if (e.matches) setMenu(false);
 });
 
-/* ---------- Apariencia en escritorio (popover) ---------- */
+/* ---------- Escape cierra el menú ---------- */
 
-const appearanceToggle = document.getElementById('appearance-toggle');
-const appearancePopover = document.getElementById('appearance-popover');
-
-function setPopover(open) {
-  appearanceToggle.setAttribute('aria-expanded', String(open));
-  appearancePopover.hidden = !open;
-}
-
-appearanceToggle.addEventListener('click', () => setPopover(appearancePopover.hidden));
-document.addEventListener('click', (e) => {
-  if (!appearancePopover.hidden && !e.target.closest('.appearance-desktop')) setPopover(false);
-});
 document.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (!appearancePopover.hidden) {
-    setPopover(false);
-    appearanceToggle.focus();
-  }
   if (!mobileMenu.hidden) {
     setMenu(false);
     menuToggle.focus();

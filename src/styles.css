@@ -402,10 +402,7 @@ video {
   gap: 4px;
 }
 
-.appearance-desktop {
-  display: none;
-  position: relative;
-}
+
 
 .menu-toggle .icon-close {
   display: none;
@@ -428,67 +425,21 @@ video {
   .site-header__inner {
     position: relative;
   }
-  .appearance-desktop {
-    display: block;
-  }
+
   .menu-toggle {
     display: none;
   }
 }
 
-.popover {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  min-width: 200px;
-  padding: 8px;
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-}
 
-/* Selector de apariencia */
-.appearance {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-.appearance legend {
-  padding: 4px 8px 8px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-.appearance label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--radius);
-  font-size: 0.9375rem;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.appearance input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  cursor: pointer;
-}
-.popover .appearance label:hover {
-  background: var(--bg);
-}
-.popover .appearance label:has(input:checked) {
-  background: var(--inverse-bg);
-  color: var(--inverse-fg);
-}
-.appearance label:has(input:focus-visible) {
-  outline: 2px solid var(--fg);
-  outline-offset: 2px;
-}
+
+
+
+
+
+
+
+
 
 /* Menú móvil */
 .mobile-menu {
@@ -518,27 +469,10 @@ video {
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.appearance--segmented legend {
-  padding: 0 0 8px;
-}
-.segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-}
-.segmented label {
-  justify-content: center;
-  padding: 0 4px;
-  font-weight: 500;
-  font-size: 0.875rem;
-}
-.segmented label:has(input:checked) {
-  background: var(--inverse-bg);
-  color: var(--inverse-fg);
-}
+
+
+
+
 body.menu-open {
   overflow: hidden;
 }
@@ -1411,4 +1345,23 @@ main,
 .hero,
 .site-footer {
   overflow-x: clip;
+}
+
+/* Botón Día / Noche: muestra el ícono del modo al que cambia */
+.theme-toggle .icon-sun {
+  display: none;
+}
+:root[data-theme='dark'] .theme-toggle .icon-sun {
+  display: block;
+}
+:root[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+.theme-toggle .icon {
+  transition: transform 0.35s var(--ease);
+}
+@media (hover: hover) {
+  .theme-toggle:hover .icon {
+    transform: rotate(-18deg);
+  }
 }

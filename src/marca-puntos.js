@@ -26,16 +26,17 @@ const SRC = {
   dark: { iso: '/brand/isotipo-degradado-blanco-480.png', logo: '/brand/logotipo-blanco.png' },
 };
 
+// Onda suave: poco desplazamiento, crestas amplias y lentas, entrada y salida graduales.
 const WAVE = {
-  radius: 0.2, // alcance de la onda (fracción del ancho de la marca)
-  amplitude: 0.018, // desplazamiento máximo (fracción del ancho)
-  wavelength: 0.07, // distancia entre crestas
-  speed: 2.4, // ciclos por segundo
-  follow: 7, // seguimiento del cursor (más alto = menos retraso)
-  rise: 5,
-  fall: 3,
+  radius: 0.17, // alcance de la onda (fracción del ancho de la marca)
+  amplitude: 0.0065, // desplazamiento máximo (fracción del ancho)
+  wavelength: 0.1, // distancia entre crestas
+  speed: 1.2, // ciclos por segundo
+  follow: 4, // seguimiento del cursor (más bajo = más retraso y suavidad)
+  rise: 2.2,
+  fall: 1.8,
 };
-const RING = { speed: 0.9, width: 0.05, amplitude: 0.02, life: 1.3 }; // en fracciones del ancho
+const RING = { speed: 0.55, width: 0.09, amplitude: 0.007, life: 1.6 }; // en fracciones del ancho
 
 // Aproximación de cubic-bezier(0.65, 0, 0.35, 1).
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -137,18 +138,19 @@ export function mountMarcaPuntos(host, { delay = 0, duration = 1500, autoplay = 
     width = total;
 
     // Puntos en una retícula con algo de azar (aspecto de punteado, no de cuadrícula).
-    const step = Math.max(2, Math.round(Math.max(2.1, rect.width / 190) * dpr));
-    const size = step * 0.58;
+    // Puntos finos y densos para que se lean los trazos delgados de «DESIGN».
+    const step = Math.max(2, Math.round(Math.min(2.2, Math.max(1.4, rect.width / 280)) * dpr));
+    const size = step * 0.62;
     const next = [];
     for (let y = step / 2; y < off.height; y += step) {
       for (let x = step / 2; x < off.width; x += step) {
-        const jx = x + (Math.random() - 0.5) * step * 0.8;
-        const jy = y + (Math.random() - 0.5) * step * 0.8;
+        const jx = x + (Math.random() - 0.5) * step * 0.45;
+        const jy = y + (Math.random() - 0.5) * step * 0.45;
         const ix = Math.min(off.width - 1, Math.max(0, jx | 0));
         const iy = Math.min(off.height - 1, Math.max(0, jy | 0));
         const i = (iy * off.width + ix) * 4;
         const a = data[i + 3];
-        if (a < 60) continue;
+        if (a < 45) continue;
         const hx = jx + M;
         const hy = jy + M;
         const dist = (0.35 + Math.random() * 0.65) * M * 2.2;
@@ -236,7 +238,7 @@ export function mountMarcaPuntos(host, { delay = 0, duration = 1500, autoplay = 
     cx += (tx - cx) * f;
     cy += (ty - cy) * f;
     amp += (target - amp) * (1 - Math.exp(-(target > amp ? WAVE.rise : WAVE.fall) * dt));
-    if (!target && amp < 0.005) amp = 0;
+    if (!target && amp < 0.02) amp = 0; // por debajo de esto el movimiento ya es subpíxel
     for (let i = rings.length - 1; i >= 0; i--) if ((now - rings[i].t0) / 1000 > RING.life) rings.splice(i, 1);
     if (!introDone && now - introStart >= duration) introDone = true;
     draw(now);

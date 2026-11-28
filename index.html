@@ -50,27 +50,11 @@
         </nav>
 
         <div class="header-actions">
-          <div class="appearance-desktop">
-            <button
-              class="btn-chip"
-              type="button"
-              id="appearance-toggle"
-              aria-expanded="false"
-              aria-controls="appearance-popover"
-            >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
-              <span>Apariencia</span>
-              <svg class="icon icon--sm chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-            <div class="popover" id="appearance-popover" hidden>
-              <fieldset class="appearance" data-appearance>
-                <legend>Apariencia</legend>
-                <label><input type="radio" name="theme-desktop" value="system" /><span>Sistema</span></label>
-                <label><input type="radio" name="theme-desktop" value="light" /><span>Día</span></label>
-                <label><input type="radio" name="theme-desktop" value="dark" /><span>Noche</span></label>
-              </fieldset>
-            </div>
-          </div>
+          <!-- Día / Noche: un solo botón de ícono. Por defecto sigue al sistema. -->
+          <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar a modo Noche">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
 
           <button
             class="icon-btn menu-toggle"
@@ -94,14 +78,6 @@
             <a href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
             <a href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cotización</span></a>
           </nav>
-          <fieldset class="appearance appearance--segmented" data-appearance>
-            <legend>Apariencia</legend>
-            <div class="segmented">
-              <label><input type="radio" name="theme-mobile" value="system" /><span>Sistema</span></label>
-              <label><input type="radio" name="theme-mobile" value="light" /><span>Día</span></label>
-              <label><input type="radio" name="theme-mobile" value="dark" /><span>Noche</span></label>
-            </div>
-          </fieldset>
           <a class="btn btn-primary btn-block" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             Hablemos por WhatsApp
