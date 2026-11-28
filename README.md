@@ -16,11 +16,22 @@ npm run preview  # sirve dist/ en http://localhost:4173
 | Dato | Dónde | Estado |
 |---|---|---|
 | Número comercial de WhatsApp (+51 931 696 786) | `VITE_WHATSAPP_NUMBER=51931696786` en Vercel; respaldo en `src/config.js` | Confirmado |
-| Showreel, demo apertura (16:9), demo temporada (9:16) | `VIDEOS[...].src` → archivo en `public/videos/` | Pendiente |
+| Extracto de portada y videos del portafolio (9:16) | `HERO_VIDEO` y `VIDEOS` → archivos en `public/videos/` | Confirmados |
 | TikTok y Facebook | `SOCIAL` | Confirmados |
 | Instagram | `SOCIAL` | Opcional |
 
 Los videos pendientes se marcan como «Video pendiente». El pie solo muestra redes con enlace configurado.
+
+## Videos
+
+Cada video va en `public/videos/` como `nombre.mp4` y `nombre.webp` (portada), y se registra en `VIDEOS`
+(`src/config.js`) con su publicación original en `result`, que abre el botón «Ver resultado».
+Al abrir la página no se descarga ningún video: el `<video>` se crea solo al tocar «Reproducir».
+
+- MP4: H.264, 720x1280, 30 fps, ~1,5 Mbps (en CapCut: 720P, VBR, 1500 Kbps), AAC; menos de 25 MB.
+- Índice al inicio, sin recomprimir: `ffmpeg -i entrada.mp4 -map 0 -c copy -movflags +faststart nombre.mp4`
+- Portada: `ffmpeg -ss 1.5 -i nombre.mp4 -frames:v 1 -vf scale=540:960 -c:v libwebp -quality 70 nombre.webp` (≤ 45 KB).
+- Solo videos autorizados: todo lo que está en `public/` queda accesible por URL.
 Todos los botones de WhatsApp y la cotización usan `https://wa.me/51931696786?text=…`.
 
 ## Apariencia

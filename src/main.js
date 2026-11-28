@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 
@@ -100,10 +100,14 @@ const ICON_PLAY =
 
 const players = [];
 
-function renderMedia(el) {
-  const key = el.dataset.video;
-  const video = VIDEOS[key];
-  if (!video) return;
+const ICON_EXTERNAL =
+  '<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+/* Portada y botón «Reproducir». El <video> (y la descarga) se crean solo al tocar. */
+function renderMedia(el, video) {
+  if (!el || !video) return;
   const mark = '<span class="media__mark" aria-hidden="true"></span>';
   const aspect = video.aspect === '9:16' ? 'portrait' : 'landscape';
   el.classList.add(`media--${aspect}`);
@@ -126,10 +130,10 @@ function renderMedia(el) {
 
   el.innerHTML = `
     <div class="media__frame">
-      ${video.poster ? `<img class="media__poster" src="${video.poster}" alt="" loading="lazy" />` : mark}
+      ${video.poster ? `<img class="media__poster" src="${video.poster}" alt="" width="540" height="960" loading="lazy" decoding="async" />` : mark}
       ${tag}
       <div class="media__bar">
-        <button class="media__play" type="button" aria-label="Reproducir ${video.title}">
+        <button class="media__play" type="button" aria-label="Reproducir ${esc(video.title)}">
           ${ICON_PLAY}<span>Reproducir</span>
         </button>
         ${duration}
@@ -156,7 +160,33 @@ function renderMedia(el) {
   });
 }
 
-document.querySelectorAll('[data-video]').forEach(renderMedia);
+renderMedia(document.querySelector('[data-video="portada"]'), HERO_VIDEO);
+
+/* Trabajos: una tarjeta por video, con «Ver resultado» hacia la publicación original */
+const worksList = document.getElementById('works-list');
+if (worksList && VIDEOS.length) {
+  VIDEOS.forEach((video) => {
+    const card = document.createElement('article');
+    card.className = 'card work';
+    card.innerHTML = `
+      <div class="media" data-tag="${esc(video.client)}"></div>
+      <div class="card__body">
+        <h3>${esc(video.title)}</h3>
+        <p>${esc(video.text)}</p>
+        ${
+          video.result?.url
+            ? `<a class="btn btn-outline work__result" href="${esc(video.result.url)}" target="_blank" rel="noopener"
+                 aria-label="Ver resultado: publicación original en ${esc(video.result.network)} (se abre en otra pestaña)">
+                 Ver resultado${ICON_EXTERNAL}
+               </a>
+               <span class="work__network">Publicado en ${esc(video.result.network)}</span>`
+            : ''
+        }
+      </div>`;
+    renderMedia(card.querySelector('.media'), video);
+    worksList.append(card);
+  });
+}
 mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero-marca'));
 
 /* ---------- Servicios y cotización ---------- */

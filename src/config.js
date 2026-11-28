@@ -17,33 +17,52 @@ export const WHATSAPP_GREETING =
   'Hola NANO DESIGN, quiero cotizar piezas para mi próxima campaña.';
 
 /**
- * Videos. Deja `src` vacío hasta tener el archivo autorizado.
- * Coloca los archivos en /public/videos y escribe la ruta, ej.: '/videos/showreel.mp4'.
- * `poster` es opcional (imagen fija antes de reproducir).
+ * Videos. Archivos en /public/videos: «nombre.mp4» (H.264 720x1280, ~1,5 Mbps, faststart)
+ * y «nombre.webp» (portada 540x960). Ninguno se descarga al abrir la página: el <video>
+ * se crea solo al tocar «Reproducir». Solo van en /public/videos los videos autorizados,
+ * porque todo lo que está en /public queda accesible por URL.
+ * `result` es la publicación original que abre el botón «Ver resultado».
  */
-export const VIDEOS = {
-  showreel: {
-    title: 'Showreel',
-    src: '',
-    poster: '',
-    duration: '',
-    aspect: '16:9',
-  },
-  apertura: {
-    title: 'Anuncio para una apertura',
-    src: '',
-    poster: '',
-    duration: '',
-    aspect: '16:9',
-  },
-  temporada: {
-    title: 'Video para una oferta de temporada',
-    src: '',
-    poster: '',
-    duration: '',
-    aspect: '9:16',
-  },
+export const HERO_VIDEO = {
+  title: 'Extracto: tendencia de TikTok para Plaza Móvil',
+  src: '/videos/extracto-portada.mp4',
+  poster: '/videos/extracto-portada.webp',
+  duration: '0:10',
+  aspect: '9:16',
 };
+
+export const VIDEOS = [
+  {
+    client: 'SEMSAC',
+    title: 'Semilla de maíz INIA 619',
+    text: 'Reel que muestra la semilla en el campo y cierra con el WhatsApp para pedidos con envío a todo el Perú.',
+    src: '/videos/semsac-maiz-inia-619.mp4',
+    poster: '/videos/semsac-maiz-inia-619.webp',
+    duration: '0:45',
+    aspect: '9:16',
+    result: { network: 'Facebook', url: 'https://www.facebook.com/reel/971902435723094' },
+  },
+  {
+    client: 'Plaza Móvil',
+    title: 'Tendencia de TikTok en la tienda',
+    text: 'Una tendencia de TikTok adaptada al local: recorre los stands y termina con la marca Plaza Móvil.',
+    src: '/videos/plaza-movil-trend-ruso.mp4',
+    poster: '/videos/plaza-movil-trend-ruso.webp',
+    duration: '0:43',
+    aspect: '9:16',
+    result: { network: 'TikTok', url: 'https://www.tiktok.com/@plazamovil.peru/video/7686942548920634632' },
+  },
+  {
+    client: 'Municipalidad Provincial de La Mar',
+    title: 'Campaña de impuesto predial',
+    text: 'Video institucional que invita a ponerse al día con el impuesto predial y anuncia la campaña de la municipalidad.',
+    src: '/videos/la-mar-impuesto-predial.mp4',
+    poster: '/videos/la-mar-impuesto-predial.webp',
+    duration: '1:32',
+    aspect: '9:16',
+    result: { network: 'Facebook', url: 'https://www.facebook.com/reel/1464132809144888' },
+  },
+];
 
 /** Redes sociales. Solo se muestran los enlaces configurados. */
 export const SOCIAL = {

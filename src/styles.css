@@ -669,28 +669,39 @@ body.menu-open {
   line-height: 1.6;
   color: var(--muted);
 }
+/* «Ver resultado»: abre la publicación original del cliente */
+.btn-outline {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--fg);
+}
+.btn-outline:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+.work__result {
+  justify-self: start;
+  margin-top: var(--space-xs);
+}
+.work__network {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
 @media (min-width: 640px) {
   .works {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gutter);
   }
   .card__body {
     padding-inline: var(--space-md);
   }
-  /* En dos columnas, la pieza vertical se muestra dentro de un marco 16:9 */
-  .works .media--portrait .media__frame {
-    aspect-ratio: 16 / 9;
-    max-height: none;
+}
+/* Tres piezas verticales en fila; cada una conserva su encuadre 9:16 */
+@media (min-width: 900px) {
+  .works {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .works .media--portrait.media--pending .media__frame::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    width: calc(100% * 9 / 16 * 9 / 16);
-    transform: translateX(-50%);
-    border-inline: 1px dashed rgba(255, 255, 255, 0.22);
+  .works .media--portrait .media__frame {
+    max-height: none;
   }
 }
 
@@ -1489,7 +1500,7 @@ html {
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
-/* Celular: el video vertical de ejemplo no ocupa toda la pantalla mientras está pendiente */
+/* Celular: cada video vertical deja ver parte de la siguiente tarjeta */
 @media (max-width: 639px) {
   .works .media--portrait .media__frame {
     max-height: 62svh;

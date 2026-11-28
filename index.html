@@ -122,7 +122,7 @@
             <!-- Isotipo + logotipo en puntillismo; onda con el cursor y anillo al tocar (src/marca-puntos.js) -->
             <div class="marca-puntos hero__lockup" id="hero-marca" role="img" aria-label="NANO DESIGN"></div>
             <figure class="hero__media reveal reveal--diagonal">
-              <div class="media" data-video="showreel"></div>
+              <div class="media" data-video="portada"></div>
             </figure>
           </div>
         </div>
@@ -141,24 +141,11 @@
         <div class="container">
           <header class="section-head">
             <p class="eyebrow">Videos</p>
-            <h2 id="videos-title">Así se presenta una oferta en tus anuncios</h2>
+            <h2 id="videos-title">Videos que ya publicaron nuestros clientes</h2>
+            <p class="lead">Toca «Reproducir» para verlo aquí o «Ver resultado» para abrir la publicación original.</p>
           </header>
-          <div class="works">
-            <article class="card work">
-              <div class="media" data-video="apertura" data-tag="Demo"></div>
-              <div class="card__body">
-                <h3>Anuncio para una apertura</h3>
-                <p>Video horizontal para anunciar una nueva sede en Facebook, YouTube y las pantallas del local.</p>
-              </div>
-            </article>
-            <article class="card work">
-              <div class="media" data-video="temporada" data-tag="Demo"></div>
-              <div class="card__body">
-                <h3>Video para una oferta de temporada</h3>
-                <p>Video vertical para historias y reels: el precio y la fecha de la promoción en los primeros segundos.</p>
-              </div>
-            </article>
-          </div>
+          <!-- Tarjetas generadas desde VIDEOS (src/config.js) -->
+          <div class="works" id="works-list"></div>
         </div>
       </section>
 
