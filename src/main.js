@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICES, CLIENTS } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 
@@ -60,7 +60,7 @@ function toggleTheme() {
 
 applyTheme(readPref());
 darkQuery.addEventListener('change', () => {
-  if (readPref() === 'system') applyTheme('system');
+  if (root.dataset.themePref === 'system') applyTheme('system');
 });
 themeToggle.addEventListener('click', toggleTheme);
 
@@ -164,26 +164,29 @@ mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero
 const servicesList = document.getElementById('services-list');
 const serviceSelect = document.getElementById('servicio');
 
-servicesList.innerHTML = SERVICES.map(
-  (s) => `
-  <li class="card service" data-service="${s.id}">
-    <h3>${s.name}</h3>
-    <p>${s.text}</p>
-    <button class="link-btn" type="button" data-select-service="${s.id}" aria-pressed="false">
-      <span class="link-btn__default">Cotizar este servicio</span>
-      <span class="link-btn__selected">Seleccionado</span>
-      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
+const services = SERVICE_GROUPS.flatMap((group) => group.services);
+
+servicesList.innerHTML = SERVICE_GROUPS.map(
+  (group) => `
+  <li class="card service">
+    <h3>${group.name}</h3>
+    <p>${group.text}</p>
+    ${group.services.map((service) => `
+      <button class="link-btn" type="button" data-select-service="${service.id}" aria-pressed="false">
+        ${service.name}
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>`).join('')}
   </li>`,
 ).join('');
 
-SERVICES.forEach((s) => serviceSelect.add(new Option(s.name, s.id)));
+services.forEach((service) => serviceSelect.add(new Option(service.name, service.id)));
 
 function markService(id) {
-  servicesList.querySelectorAll('.service').forEach((li) => {
-    const on = li.dataset.service === id;
-    li.classList.toggle('is-selected', on);
-    li.querySelector('button').setAttribute('aria-pressed', String(on));
+  servicesList.querySelectorAll('[data-select-service]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.selectService === id));
+  });
+  servicesList.querySelectorAll('.service').forEach((card) => {
+    card.classList.toggle('is-selected', Boolean(card.querySelector('[aria-pressed="true"]')));
   });
 }
 
@@ -257,7 +260,7 @@ form.addEventListener('submit', (e) => {
     document.getElementById(firstBad).focus();
     return;
   }
-  const service = SERVICES.find((s) => s.id === serviceSelect.value);
+  const service = services.find((s) => s.id === serviceSelect.value);
   waMessage.value = buildMessage({
     negocio: form.negocio.value.trim(),
     servicio: service ? service.name : serviceSelect.value,
@@ -282,12 +285,9 @@ document.getElementById('wa-edit').addEventListener('click', () => {
 
 const footerLinks = document.getElementById('footer-links');
 Object.entries(SOCIAL).forEach(([name, url]) => {
+  if (!url) return;
   const li = document.createElement('li');
-  if (url) {
-    li.innerHTML = `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
-  } else {
-    li.innerHTML = `<span class="footer-pending">${name} <span class="badge-pending">Pendiente</span></span>`;
-  }
+  li.innerHTML = `<a href="${url}" target="_blank" rel="noopener">${name}</a>`;
   footerLinks.appendChild(li);
 });
 document.getElementById('year').textContent = String(new Date().getFullYear());
@@ -298,17 +298,34 @@ if (!WHATSAPP_NUMBER) {
   document.querySelectorAll('[data-pending="whatsapp"]').forEach((el) => (el.hidden = false));
 }
 
-/* ---------- Prueba comercial (solo con logos autorizados) ---------- */
+/* ---------- Empresas con las que he trabajado (solo logos autorizados) ---------- */
 
 if (CLIENTS.length) {
   const list = document.getElementById('proof-logos');
+  const logoImg = (src, name, variant) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = name;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    if (variant) img.className = `proof__img proof__img--${variant}`;
+    else img.className = 'proof__img';
+    // Mismo peso visual para logos anchos y cuadrados, sin deformarlos.
+    img.addEventListener('load', () => {
+      const ratio = img.naturalWidth / img.naturalHeight || 1;
+      img.parentElement.style.setProperty('--ratio', ratio.toFixed(3));
+    });
+    return img;
+  };
   CLIENTS.forEach((c) => {
     const li = document.createElement('li');
-    const img = document.createElement('img');
-    img.src = c.logo;
-    img.alt = c.name;
-    img.loading = 'lazy';
-    li.appendChild(img);
+    li.className = 'proof__item' + (c.plate ? ' proof__item--plate' : '');
+    if (c.logoDark) {
+      // Solo se muestra (y se lee) la versión del tema activo.
+      li.append(logoImg(c.logo, c.name, 'light'), logoImg(c.logoDark, c.name, 'dark'));
+    } else {
+      li.append(logoImg(c.logo, c.name));
+    }
     list.appendChild(li);
   });
   document.getElementById('prueba').hidden = false;

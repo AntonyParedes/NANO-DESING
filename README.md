@@ -15,13 +15,13 @@ npm run preview  # sirve dist/ en http://localhost:4173
 
 | Dato | Dónde | Estado |
 |---|---|---|
-| Número comercial de WhatsApp | variable `VITE_WHATSAPP_NUMBER` (`.env.local` o Vercel → Environment Variables) | Pendiente |
+| Número comercial de WhatsApp (+51 931 696 786) | `VITE_WHATSAPP_NUMBER=51931696786` en Vercel; respaldo en `src/config.js` | Confirmado |
 | Showreel, demo apertura (16:9), demo temporada (9:16) | `VIDEOS[...].src` → archivo en `public/videos/` | Pendiente |
 | TikTok y Facebook | `SOCIAL` | Confirmados |
-| Instagram | `SOCIAL` | Pendiente |
+| Instagram | `SOCIAL` | Opcional |
 
-Mientras falte un dato, la página muestra la barra «Vista previa» y marcas «Pendiente».
-Sin número, los botones abren WhatsApp y piden elegir el chat (`https://wa.me/?text=…`).
+Los videos pendientes se marcan como «Video pendiente». El pie solo muestra redes con enlace configurado.
+Todos los botones de WhatsApp y la cotización usan `https://wa.me/51931696786?text=…`.
 
 ## Apariencia
 
@@ -41,3 +41,7 @@ Sistema (predeterminado, sigue al dispositivo), Día o Noche. La elección manua
 
 - `main`: producción. Solo recibe cambios cuando se confirman número, videos y plan de Vercel.
 - `claude/nano-design-landing-v2x9gf`: rama de revisión; cada push genera una vista previa en Vercel.
+
+## Empresas con las que he trabajado
+
+Logos autorizados en `public/clientes/`, registrados en `CLIENTS` (`src/config.js`) con nombre, versión para Día (`logo`) y, si existe, para Noche (`logoDark`). Sin logos, la sección se oculta.

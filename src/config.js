@@ -1,17 +1,16 @@
 /**
  * Configuración comercial de la landing de NANO DESIGN.
  *
- * Todo lo que falta confirmar vive aquí. Mientras un dato esté vacío,
- * la página lo marca como «Pendiente» y muestra el aviso de vista previa.
+ * La página muestra el aviso de vista previa si faltan el número comercial o videos.
  */
 
 /**
  * Número comercial de WhatsApp Business: un único valor para toda la página.
  * Formato internacional sin «+», espacios ni guiones. Ej.: 51987654321
- * Se define en la variable de entorno VITE_WHATSAPP_NUMBER (archivo .env.local
- * en tu equipo, o Settings → Environment Variables en Vercel).
+ * Número comercial confirmado: +51 931 696 786. La variable de entorno
+ * VITE_WHATSAPP_NUMBER (Vercel → Environment Variables, o .env.local) tiene prioridad.
  */
-export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '51931696786').replace(/\D/g, '');
 
 /** Mensaje del botón «Hablemos por WhatsApp». */
 export const WHATSAPP_GREETING =
@@ -46,35 +45,49 @@ export const VIDEOS = {
   },
 };
 
-/** Redes sociales. Un enlace vacío se muestra como pendiente. */
+/** Redes sociales. Solo se muestran los enlaces configurados. */
 export const SOCIAL = {
   TikTok: 'https://www.tiktok.com/@nano.ai0?lang=es-419',
   Facebook: 'https://www.facebook.com/Nanosia13',
   Instagram: '',
 };
 
-/** Servicios: el valor de `id` se usa en el formulario de cotización. */
-export const SERVICES = [
+/** Objetivos de la landing y servicios disponibles en la cotización. */
+export const SERVICE_GROUPS = [
   {
-    id: 'oferta',
     name: 'Promocionar una oferta',
-    text: 'Videos directos al grano para impulsar ventas rápidas y descuentos en tus locales.',
+    text: 'Videos para anunciar descuentos, lanzamientos o aperturas.',
+    services: [
+      { id: 'video-publicitario-ia', name: 'Videos publicitarios con IA' },
+      { id: 'video-publicitario', name: 'Videos publicitarios' },
+    ],
   },
   {
-    id: 'redes',
     name: 'Crear contenido para redes',
-    text: 'Piezas verticales y horizontales adaptadas al ritmo de TikTok, Reels y Shorts.',
+    text: 'Contenido para tus canales y gestión de redes sociales.',
+    services: [
+      { id: 'contenido-redes', name: 'Videos de contenido para redes' },
+      { id: 'gestion-redes', name: 'Gestión de redes sociales' },
+    ],
   },
   {
-    id: 'meta',
     name: 'Gestionar campañas en Meta',
-    text: 'Estrategia, segmentación por zonas y optimización de pauta para varias sedes.',
+    text: 'Gestión de anuncios en Facebook e Instagram según tu campaña.',
+    services: [{ id: 'meta', name: 'Meta Ads' }],
   },
 ];
 
 /**
- * Prueba comercial después de la portada: logos de clientes con autorización.
- * Mientras la lista esté vacía, la franja no se muestra (no se inventan clientes).
- * Ej.: { name: 'Café Central', logo: '/clientes/cafe-central.svg' }
+ * Empresas con las que he trabajado (sección #prueba, después de la portada).
+ * Archivos autorizados en /public/clientes. Si la lista queda vacía, la sección se oculta.
+ * - logo: versión para Día (fondo claro)
+ * - logoDark: versión para Noche (opcional; si falta se usa `logo`)
+ * - plate: true si el logo tiene texto oscuro y en Noche necesita una base clara
  */
-export const CLIENTS = [];
+export const CLIENTS = [
+  { name: 'Tiendas de Productos Naturales Sosa', logo: '/clientes/sosa.webp' },
+  { name: 'Novus Fibra Óptica', logo: '/clientes/novus-claro.webp', logoDark: '/clientes/novus-oscuro.webp' },
+  { name: 'SEMSAC', logo: '/clientes/semsac-claro.webp', logoDark: '/clientes/semsac-oscuro.webp' },
+  { name: 'Plaza Móvil', logo: '/clientes/plaza-movil.webp' },
+  { name: 'Municipalidad Distrital de Quichuay', logo: '/clientes/quichuay.webp', plate: true },
+];

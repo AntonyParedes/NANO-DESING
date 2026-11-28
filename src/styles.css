@@ -402,8 +402,6 @@ video {
   gap: 4px;
 }
 
-
-
 .menu-toggle .icon-close {
   display: none;
 }
@@ -430,16 +428,6 @@ video {
     display: none;
   }
 }
-
-
-
-
-
-
-
-
-
-
 
 /* Menú móvil */
 .mobile-menu {
@@ -469,9 +457,6 @@ video {
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-
-
-
 
 body.menu-open {
   overflow: hidden;
@@ -762,12 +747,8 @@ body.menu-open {
 .link-btn:hover .icon {
   transform: translateX(3px);
 }
-.link-btn__selected,
-.link-btn[aria-pressed='true'] .link-btn__default {
-  display: none;
-}
-.link-btn[aria-pressed='true'] .link-btn__selected {
-  display: inline;
+.link-btn[aria-pressed='true'] {
+  text-decoration-thickness: 2px;
 }
 .service.is-selected .link-btn:focus-visible {
   outline-color: var(--inverse-fg);
@@ -976,13 +957,6 @@ body.menu-open {
   min-height: 44px;
   font-weight: 500;
   text-underline-offset: 4px;
-}
-.footer-pending {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  color: var(--muted);
 }
 .site-footer__legal {
   font-size: 0.8125rem;
@@ -1214,30 +1188,102 @@ body.menu-open {
 }
 
 /* ---------- Prueba comercial ---------- */
+/* Empresas con las que he trabajado */
 .proof {
-  padding-block: var(--space-md);
+  padding-block: var(--space-lg) var(--space-md);
   text-align: center;
 }
 .proof__title {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   color: var(--muted);
 }
 .proof__logos {
   list-style: none;
-  margin: var(--space-sm) 0 0;
+  margin: var(--space-md) 0 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-sm) var(--space-lg);
+  /* Celular: cuadrícula, logos con buen contraste desde el inicio */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
-.proof__logos img {
-  height: 28px;
+.proof__item {
+  --ratio: 2;
+  display: grid;
+  place-items: center;
+  height: 96px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.proof__img {
+  display: block;
+  /* área visual parecida para logos anchos y cuadrados, sin deformarlos */
+  height: calc(46px / sqrt(var(--ratio) / 2.4));
+  max-height: 64px;
+  max-width: 100%;
   width: auto;
-  filter: grayscale(1);
+  object-fit: contain;
+}
+.proof__img--dark,
+:root[data-theme='dark'] .proof__img--light {
+  display: none;
+}
+:root[data-theme='dark'] .proof__img--dark {
+  display: block;
+}
+/* Logos con texto oscuro: base clara solo en Noche para que se lean */
+:root[data-theme='dark'] .proof__item--plate .proof__img {
+  padding: 6px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  box-sizing: content-box;
+  height: calc(46px / sqrt(var(--ratio) / 2.4));
+  max-height: 52px;
+}
+@media (min-width: 640px) {
+  .proof__logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Escritorio: una sola fila; cada logo atenuado y se ilumina solo el que está bajo el cursor */
+@media (min-width: 1024px) {
+  .proof__logos {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(24px, 3.2vw, 56px);
+  }
+  .proof__item {
+    flex: 0 1 auto;
+    height: 88px;
+    padding: 0 8px;
+    background: none;
+  }
+  .proof__img {
+    height: calc(50px / sqrt(var(--ratio) / 2.4));
+    max-height: 72px;
+    max-width: 180px;
+    opacity: 0.62;
+    filter: grayscale(0.55) contrast(0.92);
+    transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);
+  }
+  .proof__item:hover .proof__img {
+    opacity: 1;
+    /* halo neutro sutil y más contraste, sin mover ni escalar el logo */
+    filter: grayscale(0) contrast(1.06) drop-shadow(0 0 14px rgba(128, 128, 128, 0.32));
+  }
+  :root[data-theme='dark'] .proof__item:hover .proof__img {
+    filter: grayscale(0) contrast(1.06) drop-shadow(0 0 16px rgba(255, 255, 255, 0.22));
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .proof__img {
+    transition: none;
+  }
 }
 
 /* ---------- Firma del pie y entrada del logo ---------- */
