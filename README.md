@@ -18,6 +18,9 @@ npm run preview  # sirve dist/ en http://localhost:4173
 | Número comercial de WhatsApp (+51 931 696 786) | `VITE_WHATSAPP_NUMBER=51931696786` en Vercel; respaldo en `src/config.js` | Confirmado |
 | Video de portada (SEMSAC) y videos del portafolio (9:16) | `HERO_VIDEO` y `VIDEOS` → archivos en `public/videos/` | Confirmados |
 | TikTok y Facebook | `SOCIAL` | Confirmados |
+| Cifras: «+600 mil vistas» (¿un solo video o acumuladas?) | `#cifras` en `index.html` | Por validar el alcance |
+| Cifras: «10 marcas y organizaciones» (¿más de diez?) | `#cifras` en `index.html` | Por confirmar si pasa a «+10» |
+| Cifras: «S/ 0.50» en Meta Ads (moneda, métrica y si es máximo) | Tarjeta comentada en `#cifras` | Pendiente: no se muestra |
 
 Los videos pendientes se marcan como «Video pendiente». El pie solo muestra redes con enlace configurado.
 
