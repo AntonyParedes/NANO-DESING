@@ -1,6 +1,7 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
 import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICES, CLIENTS } from './config.js';
+import { mountIsotipoMotion } from './isotipo-motion.js';
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -118,6 +119,7 @@ function renderMedia(el) {
   const key = el.dataset.video;
   const video = VIDEOS[key];
   if (!video) return;
+  const mark = key === 'showreel' ? '' : '<span class="media__mark" aria-hidden="true"></span>';
   const aspect = video.aspect === '9:16' ? 'portrait' : 'landscape';
   el.classList.add(`media--${aspect}`);
   const tag = el.dataset.tag ? `<span class="media__tag">${el.dataset.tag}</span>` : '';
@@ -127,7 +129,7 @@ function renderMedia(el) {
     el.classList.add('media--pending');
     el.innerHTML = `
       <div class="media__frame">
-        <span class="media__mark" aria-hidden="true"></span>
+        ${mark}
         ${tag}
         <div class="media__bar">
           <span class="badge-pending">Video pendiente</span>
@@ -139,7 +141,7 @@ function renderMedia(el) {
 
   el.innerHTML = `
     <div class="media__frame">
-      ${video.poster ? `<img class="media__poster" src="${video.poster}" alt="" loading="lazy" />` : '<span class="media__mark" aria-hidden="true"></span>'}
+      ${video.poster ? `<img class="media__poster" src="${video.poster}" alt="" loading="lazy" />` : mark}
       ${tag}
       <div class="media__bar">
         <button class="media__play" type="button" aria-label="Reproducir ${video.title}">
@@ -170,6 +172,7 @@ function renderMedia(el) {
 }
 
 document.querySelectorAll('[data-video]').forEach(renderMedia);
+mountIsotipoMotion(document.querySelector('.hero__isotipo'));
 
 /* ---------- Servicios y cotización ---------- */
 
