@@ -120,4 +120,9 @@ export const FLYERS = [
   flyer('qiao-xing-menu-chifa', 'Qiao Xing', 'Menú de chifa con precios', 'Gastronomía', 1125, 2000),
   flyer('quichuay-concurso-gastronomico', 'Municipalidad de Quichuay', 'Concurso gastronómico de aniversario', 'Sector público', 1600, 2000),
   flyer('el-mero-de-mexico-mariachi', 'El Mero de México', 'Paquetes de mariachi', 'Eventos', 1493, 2000),
+  flyer('novus-500-mbps', 'Novus Fibra Óptica', 'Promoción de 500 Mbps', 'Telecomunicaciones', 1080, 1080),
+  flyer('novus-dia-de-la-madre', 'Novus Fibra Óptica', 'Saludo por el Día de la Madre', 'Telecomunicaciones', 1080, 1080),
+  flyer('novus-dia-del-trabajador', 'Novus Fibra Óptica', 'Saludo por el Día del Trabajador', 'Telecomunicaciones', 1080, 1080),
+  flyer('san-pedro-garden-alitas-bbq', 'San Pedro Garden', 'Promoción de alitas BBQ', 'Gastronomía', 1080, 1350),
+  flyer('unsch-bautizo-cachimbos', 'Administración de Empresas UNSCH', 'Bautizo de cachimbos', 'Eventos', 1080, 1920),
 ];
