@@ -1,8 +1,7 @@
 /**
  * Configuración comercial de la landing de NANO DESIGN.
  *
- * Todo lo que falta confirmar vive aquí. Mientras un dato esté vacío,
- * la página lo marca como «Pendiente» y muestra el aviso de vista previa.
+ * La página muestra el aviso de vista previa si faltan el número comercial o videos.
  */
 
 /**
@@ -46,29 +45,35 @@ export const VIDEOS = {
   },
 };
 
-/** Redes sociales. Un enlace vacío se muestra como pendiente. */
+/** Redes sociales. Solo se muestran los enlaces configurados. */
 export const SOCIAL = {
   TikTok: 'https://www.tiktok.com/@nano.ai0?lang=es-419',
   Facebook: 'https://www.facebook.com/Nanosia13',
   Instagram: '',
 };
 
-/** Servicios: el valor de `id` se usa en el formulario de cotización. */
-export const SERVICES = [
+/** Objetivos de la landing y servicios disponibles en la cotización. */
+export const SERVICE_GROUPS = [
   {
-    id: 'oferta',
     name: 'Promocionar una oferta',
-    text: 'Videos directos al grano para impulsar ventas rápidas y descuentos en tus locales.',
+    text: 'Videos para anunciar descuentos, lanzamientos o aperturas.',
+    services: [
+      { id: 'video-publicitario-ia', name: 'Videos publicitarios con IA' },
+      { id: 'video-publicitario', name: 'Videos publicitarios' },
+    ],
   },
   {
-    id: 'redes',
     name: 'Crear contenido para redes',
-    text: 'Piezas verticales y horizontales adaptadas al ritmo de TikTok, Reels y Shorts.',
+    text: 'Contenido para tus canales y gestión de redes sociales.',
+    services: [
+      { id: 'contenido-redes', name: 'Videos de contenido para redes' },
+      { id: 'gestion-redes', name: 'Gestión de redes sociales' },
+    ],
   },
   {
-    id: 'meta',
     name: 'Gestionar campañas en Meta',
-    text: 'Estrategia, segmentación por zonas y optimización de pauta para varias sedes.',
+    text: 'Gestión de anuncios en Facebook e Instagram según tu campaña.',
+    services: [{ id: 'meta', name: 'Meta Ads' }],
   },
 ];
 

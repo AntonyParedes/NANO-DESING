@@ -18,9 +18,9 @@ npm run preview  # sirve dist/ en http://localhost:4173
 | Número comercial de WhatsApp | variable `VITE_WHATSAPP_NUMBER` (`.env.local` o Vercel → Environment Variables) | Pendiente |
 | Showreel, demo apertura (16:9), demo temporada (9:16) | `VIDEOS[...].src` → archivo en `public/videos/` | Pendiente |
 | TikTok y Facebook | `SOCIAL` | Confirmados |
-| Instagram | `SOCIAL` | Pendiente |
+| Instagram | `SOCIAL` | Opcional |
 
-Mientras falte un dato, la página muestra la barra «Vista previa» y marcas «Pendiente».
+Mientras falte el número comercial o algún video, la página muestra la barra «Vista previa». El pie solo muestra redes con enlace configurado.
 Sin número, los botones abren WhatsApp y piden elegir el chat (`https://wa.me/?text=…`).
 
 ## Apariencia
