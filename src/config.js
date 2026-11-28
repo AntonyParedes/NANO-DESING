@@ -113,7 +113,17 @@ export const CLIENTS = [
  * Guardados sin publicar (falta autorización): santiago-familia-torpoco
  * (evento familiar privado) y barboza-parlamento-andino (propaganda electoral).
  */
-export const RUBROS = ['Telecomunicaciones', 'Agro', 'Educación', 'Sector público', 'Gastronomía', 'Eventos'];
+export const RUBROS = [
+  'Telecomunicaciones',
+  'Agro',
+  'Educación',
+  'Sector público',
+  'Comercio',
+  'Belleza',
+  'Servicios',
+  'Gastronomía',
+  'Eventos',
+];
 export const FLYERS_PREVIEW = 6;
 
 const flyer = (file, client, title, rubro, w, h) => ({ file, client, title, rubro, w, h });
@@ -123,9 +133,13 @@ export const FLYERS = [
   flyer('semsac-maiz-inia-619', 'SEMSAC', 'Semilla de maíz INIA 619', 'Agro', 1493, 2000),
   flyer('hipatia-reforzamiento-matematico', 'Hipatia Educación', 'Reforzamiento de matemática', 'Educación', 1600, 2000),
   flyer('quichuay-concurso-gastronomico', 'Municipalidad de Quichuay', 'Concurso gastronómico de aniversario', 'Sector público', 1600, 2000),
+  flyer('yemi-limpieza-campanas', 'Servicios Generales YEMI', 'Limpieza de campanas industriales', 'Servicios', 2000, 2000),
+  flyer('ross-merys-botox-capilar', "Ross Mery's", 'Promoción de apertura en botox capilar', 'Belleza', 1600, 2000),
+  flyer('georgina-libreria-apertura', 'Georgina Librería Bazar', 'Gran apertura', 'Comercio', 1125, 2000),
   flyer('qiao-xing-menu-chifa', 'Qiao Xing', 'Menú de chifa con precios', 'Gastronomía', 1125, 2000),
   flyer('misturas-al-fuego-apertura', 'Misturas al Fuego', 'Precios de apertura', 'Gastronomía', 1080, 1920),
   flyer('novus-juega-sin-interrupciones', 'Novus Fibra Óptica', 'Planes para jugar sin cortes', 'Telecomunicaciones', 1080, 1080),
+  flyer('novus-vuelta-a-clases', 'Novus Fibra Óptica', 'Campaña de vuelta a clases', 'Telecomunicaciones', 1410, 2000),
   flyer('novus-500-mbps', 'Novus Fibra Óptica', 'Promoción de 500 Mbps', 'Telecomunicaciones', 1080, 1080),
   flyer('novus-instalacion-gratis', 'Novus Fibra Óptica', 'Instalación sin costo', 'Telecomunicaciones', 1054, 1492),
   flyer('novus-dia-de-la-madre', 'Novus Fibra Óptica', 'Saludo por el Día de la Madre', 'Telecomunicaciones', 1080, 1080),
@@ -142,6 +156,7 @@ export const FLYERS = [
   flyer('san-pedro-garden-dia-de-la-mujer', 'San Pedro Garden', 'Menú por el Día de la Mujer', 'Gastronomía', 1080, 1350),
   flyer('sazon-grill-combinados', 'Sazón Grill & Restaurant', 'Combinados a S/10', 'Gastronomía', 1080, 1350),
   flyer('moomba-restobar-3x2', 'Moomba Restobar', 'Promoción 3x2 en cócteles', 'Gastronomía', 1080, 1920),
+  flyer('la-favorita-market-combo', 'La Favorita Market', 'Combo con delivery', 'Comercio', 1080, 1350),
   flyer('el-mero-de-mexico-mariachi', 'El Mero de México', 'Paquetes de mariachi', 'Eventos', 1493, 2000),
   flyer('serenata-dia-de-la-madre-venezuela', 'Serenatas en Venezuela', 'Serenata por el Día de la Madre', 'Eventos', 1080, 1350),
   flyer('julcamarca-festival-deportivo', 'Centro Social Julcamarca', 'Festival deportivo', 'Eventos', 1080, 1920),
