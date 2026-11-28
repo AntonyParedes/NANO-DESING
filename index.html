@@ -97,11 +97,11 @@
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <div class="container hero__grid">
           <div class="hero__copy reveal">
-            <p class="eyebrow">Para negocios con varias sedes</p>
-            <h1 id="hero-title">Videos y diseños para tu próxima campaña en Meta Ads</h1>
+            <p class="eyebrow">Para negocios e instituciones, con una o varias sedes</p>
+            <h1 id="hero-title">Videos y diseños para promocionar lo que haces</h1>
             <p class="lead">
-              Promociona una oferta, un producto o una apertura en tus sedes. Te guiamos sobre qué preparar y acordamos
-              el plazo antes de empezar.
+              Anuncia una oferta, una apertura o un evento. Si ya inviertes en Meta Ads, también creamos piezas para tus
+              campañas.
             </p>
             <div class="cta-row">
               <a class="btn btn-primary" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
@@ -174,6 +174,61 @@
             </li>
             -->
           </ul>
+        </div>
+      </section>
+
+      <!-- Qué quiere dar a conocer: lo marcado viaja al resumen de #cotizacion y al mensaje de WhatsApp (src/main.js) -->
+      <section class="section goals" id="que-quieres" aria-labelledby="que-quieres-title">
+        <div class="container">
+          <form class="goals__form" id="goals-form">
+            <fieldset class="goals__fieldset">
+              <legend class="section-head">
+                <h2 id="que-quieres-title">¿Qué quieres dar a conocer?</h2>
+                <span class="lead goals__lead">Marca lo que necesitas. Te ayudamos a elegir las piezas y formatos para tu proyecto.</span>
+              </legend>
+              <ul class="goals__list" role="list">
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una oferta o un producto" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una oferta o un producto</strong><span>Quiero mostrar qué vendo y cómo comprarlo.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una apertura o un evento" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una apertura o un evento</strong><span>Quiero que la gente se entere y sepa dónde ir.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Mi negocio o mis servicios" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Mi negocio o mis servicios</strong><span>Quiero que más personas conozcan lo que hago.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una actividad o un comunicado" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una actividad o un comunicado</strong><span>Necesito difundir información para mi comunidad.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una campaña de Meta Ads" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una campaña de Meta Ads</strong><span>Ya invierto en publicidad y necesito nuevos videos o diseños.</span></span>
+                  </label>
+                </li>
+              </ul>
+            </fieldset>
+            <button class="btn btn-primary btn-block-mobile goals__submit" type="submit">
+              Cotizar mi proyecto
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </form>
         </div>
       </section>
 
@@ -255,6 +310,12 @@
 
           <div class="card quote__card">
             <form class="form" id="quote-form" novalidate>
+              <!-- Resumen de «¿Qué quieres dar a conocer?»: se actualiza al marcar o desmarcar -->
+              <div class="goals-summary" id="goals-summary" hidden>
+                <p class="goals-summary__title" id="goals-summary-title">Te interesa</p>
+                <ul class="goals-summary__list" id="goals-summary-list" role="list" aria-labelledby="goals-summary-title" aria-live="polite"></ul>
+                <a class="goals-summary__change" href="#que-quieres">Cambiar lo que marqué</a>
+              </div>
               <div class="field">
                 <label for="negocio">Negocio o marca <span aria-hidden="true">*</span></label>
                 <input id="negocio" name="negocio" type="text" autocomplete="organization" required maxlength="80" placeholder="Ej. Café Central" aria-describedby="negocio-error" />

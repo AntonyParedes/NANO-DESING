@@ -189,6 +189,7 @@ const servicesList = document.getElementById('services-list');
 const serviceSelect = document.getElementById('servicio');
 
 const services = SERVICE_GROUPS.flatMap((group) => group.services);
+const serviceLabel = (name) => (/^Meta\b/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1));
 
 servicesList.innerHTML = SERVICE_GROUPS.map(
   (group) => `
@@ -260,20 +261,68 @@ function validateField(id) {
   return ok;
 }
 
-export function buildMessage({ negocio, servicio, promocion, locales }) {
-  const lines = [
-    'Hola NANO DESIGN, quiero una cotización.',
-    `Negocio: ${negocio}`,
-    `Servicio: ${servicio}`,
-    `Qué quiero promocionar: ${promocion}`,
-  ];
-  if (locales) lines.push(`Número de sedes: ${locales}`);
+/* ---------- ¿Qué quieres dar a conocer? → resumen y mensaje ---------- */
+
+const goalsForm = document.getElementById('goals-form');
+const goalsSummary = document.getElementById('goals-summary');
+const goalsSummaryList = document.getElementById('goals-summary-list');
+
+// Siempre se lee el estado actual de las casillas: la selección más reciente, sin duplicados.
+function selectedGoals() {
+  return [...goalsForm.querySelectorAll('input[name="goal"]:checked')].map((input) => input.value);
+}
+
+function renderGoalsSummary() {
+  const goals = selectedGoals();
+  goalsSummaryList.replaceChildren(
+    ...goals.map((goal) => {
+      const li = document.createElement('li');
+      li.textContent = goal;
+      return li;
+    }),
+  );
+  goalsSummary.hidden = goals.length === 0;
+}
+
+// «una oferta o un producto, una apertura o un evento y una campaña de Meta Ads»
+const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+export function joinList(items) {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} y ${items[items.length - 1]}`;
+}
+const withPeriod = (s) => (/[.!?…]$/.test(s) ? s : `${s}.`);
+
+export function buildMessage({ negocio, goals = [], servicio, promocion, locales }) {
+  const lines = [`Hola, NANO DESIGN. Quiero cotizar un proyecto para ${withPeriod(negocio)}`];
+  if (goals.length) lines.push(`Me interesa: ${joinList(goals.map(lowerFirst))}.`);
+  lines.push(`Servicio: ${withPeriod(servicio)}`);
+  lines.push(`Detalles: ${withPeriod(promocion)}`);
+  if (locales) lines.push(`Número de sedes: ${locales}.`);
   return lines.join('\n');
 }
 
+// El enlace lleva exactamente lo que queda en la vista previa (incluidas las ediciones manuales).
 function updateSendLink() {
-  waSend.href = waLink(waMessage.value.trim());
+  waSend.href = waLink(waMessage.value);
 }
+
+goalsForm.addEventListener('change', () => {
+  renderGoalsSummary();
+  saveDraft();
+});
+
+goalsForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  renderGoalsSummary();
+  // Vuelve al formulario (si estaba la vista previa) sin borrar nada de lo escrito.
+  preview.hidden = true;
+  form.hidden = false;
+  // Directo al formulario de #cotizacion (en celular los pasos del proceso van antes).
+  form.closest('.quote__card').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+  const firstEmpty = ['negocio', 'servicio', 'promocion'].map((id) => document.getElementById(id)).find((el) => !el.value.trim());
+  const target = firstEmpty || form.querySelector('[type="submit"]');
+  setTimeout(() => target.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 450);
+});
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -285,9 +334,11 @@ form.addEventListener('submit', (e) => {
     return;
   }
   const service = services.find((s) => s.id === serviceSelect.value);
+  renderGoalsSummary();
   waMessage.value = buildMessage({
     negocio: form.negocio.value.trim(),
-    servicio: service ? service.name : serviceSelect.value,
+    goals: selectedGoals(),
+    servicio: service ? serviceLabel(service.name) : serviceSelect.value,
     promocion: form.promocion.value.trim().replace(/\s+/g, ' '),
     locales: form.locales.value.trim(),
   });
@@ -299,6 +350,8 @@ form.addEventListener('submit', (e) => {
 });
 
 waMessage.addEventListener('input', updateSendLink);
+// Por si el navegador autocompleta o pega sin disparar «input»: se recalcula al abrir.
+waSend.addEventListener('click', updateSendLink);
 document.getElementById('wa-edit').addEventListener('click', () => {
   preview.hidden = true;
   form.hidden = false;
@@ -523,6 +576,7 @@ const draftFields = ['negocio', 'servicio', 'promocion', 'locales'];
 
 function saveDraft() {
   const data = Object.fromEntries(draftFields.map((id) => [id, document.getElementById(id).value]));
+  data.goals = selectedGoals();
   const filled = draftFields.some((id) => id !== 'servicio' && data[id].trim());
   try {
     if (filled) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(data));
@@ -554,6 +608,12 @@ if (draft) {
   draftFields.forEach((id) => {
     if (draft[id] != null) document.getElementById(id).value = draft[id];
   });
+  if (Array.isArray(draft.goals)) {
+    goalsForm.querySelectorAll('input[name="goal"]').forEach((input) => {
+      input.checked = draft.goals.includes(input.value);
+    });
+    renderGoalsSummary();
+  }
   markService(serviceSelect.value);
   requestAnimationFrame(() => document.getElementById('cotizacion').scrollIntoView({ block: 'start' }));
 } else if (performance.getEntriesByType('navigation')[0]?.type === 'reload' || !location.hash) {
