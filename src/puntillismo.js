@@ -18,9 +18,12 @@ const root = document.documentElement;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 function sourceFor(host) {
+  // Siempre la versión del tema activo (la <img> puede seguir mostrando la anterior
+  // mientras carga la nueva, por eso no se usa currentSrc).
   const img = host.querySelector(':scope > img');
-  if (img) return img.currentSrc || img.src;
-  return root.dataset.theme === 'dark' ? host.dataset.dotsDark : host.dataset.dotsLight;
+  const dark = root.dataset.theme === 'dark';
+  if (img) return (dark ? img.dataset.srcDark : img.dataset.srcLight) || img.src;
+  return dark ? host.dataset.dotsDark : host.dataset.dotsLight;
 }
 
 function loadImage(src) {
@@ -118,7 +121,18 @@ export async function assemble(host, opts = {}) {
     }
   }
 
-  const travel = 0.62; // fracción de la duración que dura el viaje de cada punto
+  // Línea de tiempo (p = 0 → 1 es la duración indicada):
+  // - viaje: cada punto sale con su retraso diagonal y llega antes de p = 1;
+  // - fusión: los puntos crecen hasta cerrar los huecos mientras la imagen
+  //   original aparece dentro del mismo lienzo y los puntos se desvanecen;
+  // - al final el lienzo ya muestra la imagen completa y se cambia por la real.
+  const maxDelay = 0.5;
+  const travel = 1 - maxDelay; // todos los puntos llegan, a más tardar, en p = 1
+  const merge = { start: 0.72, end: 1.32 }; // aparición de la imagen original
+  const fade = { start: 0.95, end: 1.4 }; // desvanecimiento de los puntos
+  const grow = { start: 0.8, end: 1.25, to: 1.9 }; // los puntos crecen hasta tocarse
+  const ramp = (p, r) => ease(Math.min(1, Math.max(0, (p - r.start) / (r.end - r.start))));
+  for (const d of dots) d.d = Math.min(maxDelay, d.d);
   const t0 = performance.now() + delay;
 
   await new Promise((resolve) => {
@@ -126,28 +140,34 @@ export async function assemble(host, opts = {}) {
       const p = (now - t0) / duration;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       if (p >= 0) {
-        for (const d of dots) {
-          const k = Math.min(1, Math.max(0, (p - d.d) / travel));
-          if (k <= 0) continue;
-          const e = ease(k);
-          ctx.globalAlpha = Math.min(1, k * 2.2);
-          ctx.fillStyle = d.c;
-          ctx.fillRect(d.sx + (d.tx - d.sx) * e - dot / 2, d.sy + (d.ty - d.sy) * e - dot / 2, dot, dot);
+        const imageAlpha = ramp(p, merge);
+        if (imageAlpha > 0) {
+          ctx.globalAlpha = imageAlpha;
+          ctx.drawImage(off, M * dpr, M * dpr);
         }
+        const dotsAlpha = 1 - ramp(p, fade);
+        const size = dot * (1 + (grow.to - 1) * ramp(p, grow));
+        if (dotsAlpha > 0) {
+          for (const d of dots) {
+            const k = Math.min(1, Math.max(0, (p - d.d) / travel));
+            if (k <= 0) continue;
+            const e = ease(k);
+            ctx.globalAlpha = Math.min(1, k * 2.2) * dotsAlpha;
+            ctx.fillStyle = d.c;
+            ctx.fillRect(d.sx + (d.tx - d.sx) * e - size / 2, d.sy + (d.ty - d.sy) * e - size / 2, size, size);
+          }
+        }
+        ctx.globalAlpha = 1;
       }
-      if (p < 1) requestAnimationFrame(frame);
+      if (p < fade.end) requestAnimationFrame(frame);
       else resolve();
     }
     requestAnimationFrame(frame);
   });
 
-  // La imagen original ocupa el lugar de los puntos.
+  // El lienzo ya muestra la imagen completa: se cambia por la original sin salto.
   done(host);
-  canvas.style.transition = 'opacity 0.3s cubic-bezier(0.65, 0, 0.35, 1)';
-  requestAnimationFrame(() => {
-    canvas.style.opacity = '0';
-  });
-  setTimeout(() => canvas.remove(), 340);
+  requestAnimationFrame(() => canvas.remove());
 }
 
 /** Marca como listos los elementos cuando no se va a animar (sin JS de efectos). */
