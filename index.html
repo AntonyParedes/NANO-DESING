@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es-PE" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>NANO DESIGN · Videos publicitarios con IA para tus locales</title>
+    <meta
+      name="description"
+      content="Creamos videos publicitarios con IA para anunciar ofertas, lanzar productos y promocionar aperturas en todos tus locales. Cotiza por WhatsApp."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:title" content="NANO DESIGN · Videos publicitarios con IA" />
+    <meta property="og:description" content="Tu próxima promoción, en video para todos tus locales." />
+    <meta property="og:image" content="/brand/icon-512.png" />
+    <meta property="og:locale" content="es_PE" />
+    <script>
+      // Aplica el tema antes de pintar para evitar parpadeos.
+      (function () {
+        var pref = 'system';
+        try { pref = localStorage.getItem('nano-theme') || 'system'; } catch (e) {}
+        if (pref !== 'light' && pref !== 'dark') pref = 'system';
+        var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var r = document.documentElement;
+        r.classList.add('js');
+        r.setAttribute('data-theme', dark ? 'dark' : 'light');
+        r.setAttribute('data-theme-pref', pref);
+      })();
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <aside class="preview-bar" id="preview-bar" hidden>
+      <div class="container preview-bar__inner">
+        <strong>Vista previa</strong>
+        <span id="preview-bar-text">Hay datos pendientes de confirmar.</span>
+      </div>
+    </aside>
+
+    <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="#inicio" aria-label="NANO DESIGN, ir al inicio">
+          <span class="logotipo" aria-hidden="true"></span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Principal">
+          <a href="#trabajos">Trabajos</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#cotizacion">Cotización</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="appearance-desktop">
+            <button
+              class="btn-chip"
+              type="button"
+              id="appearance-toggle"
+              aria-expanded="false"
+              aria-controls="appearance-popover"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+              <span>Apariencia</span>
+              <svg class="icon icon--sm chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="popover" id="appearance-popover" hidden>
+              <fieldset class="appearance" data-appearance>
+                <legend>Apariencia</legend>
+                <label><input type="radio" name="theme-desktop" value="system" /><span>Sistema</span></label>
+                <label><input type="radio" name="theme-desktop" value="light" /><span>Día</span></label>
+                <label><input type="radio" name="theme-desktop" value="dark" /><span>Noche</span></label>
+              </fieldset>
+            </div>
+          </div>
+
+          <button
+            class="icon-btn menu-toggle"
+            type="button"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menú"
+          >
+            <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <div class="container mobile-menu__inner">
+          <nav aria-label="Menú móvil">
+            <a href="#inicio">Inicio</a>
+            <a href="#trabajos">Trabajos</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#cotizacion">Cotización</a>
+          </nav>
+          <fieldset class="appearance appearance--segmented" data-appearance>
+            <legend>Apariencia</legend>
+            <div class="segmented">
+              <label><input type="radio" name="theme-mobile" value="system" /><span>Sistema</span></label>
+              <label><input type="radio" name="theme-mobile" value="light" /><span>Día</span></label>
+              <label><input type="radio" name="theme-mobile" value="dark" /><span>Noche</span></label>
+            </div>
+          </fieldset>
+          <a class="btn btn-primary btn-block" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
+            Hablemos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- Inicio: oferta y WhatsApp primero, showreel después -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy reveal">
+            <p class="eyebrow">Producción audiovisual con IA</p>
+            <h1 id="hero-title">Tu próxima promoción, en video para todos tus locales</h1>
+            <p class="lead">
+              Creamos videos publicitarios con IA para anunciar ofertas, lanzar productos y promocionar aperturas.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
+                Hablemos por WhatsApp
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="#trabajos">
+                Ver ejemplos
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="pending-note" data-pending="whatsapp" hidden>
+              Número comercial pendiente: por ahora WhatsApp te pedirá elegir el chat.
+            </p>
+          </div>
+
+          <figure class="hero__media reveal reveal--diagonal">
+            <div class="media" data-video="showreel"></div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="trabajos" aria-labelledby="trabajos-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Trabajos</p>
+            <h2 id="trabajos-title">Ejemplos pensados para pauta y punto de venta</h2>
+          </header>
+          <div class="works">
+            <article class="card work">
+              <div class="media" data-video="apertura" data-tag="Demo"></div>
+              <div class="card__body">
+                <h3>Anuncio para una apertura</h3>
+                <p>Pieza horizontal para presentar una nueva sede en Meta Ads, YouTube y pantallas del local.</p>
+              </div>
+            </article>
+            <article class="card work">
+              <div class="media" data-video="temporada" data-tag="Demo"></div>
+              <div class="card__body">
+                <h3>Video para una oferta de temporada</h3>
+                <p>Formato vertical para TikTok y Reels, directo al beneficio en liquidaciones, lanzamientos y fechas clave.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="servicios" aria-labelledby="servicios-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Servicios</p>
+            <h2 id="servicios-title">¿Qué quieres hacer?</h2>
+          </header>
+          <ul class="services" id="services-list" role="list"></ul>
+        </div>
+      </section>
+
+      <section class="section quote" id="cotizacion" aria-labelledby="cotizacion-title">
+        <div class="container quote__grid">
+          <div class="quote__intro">
+            <p class="eyebrow">Cotización</p>
+            <h2 id="cotizacion-title">Cuéntame qué quieres promocionar</h2>
+            <p class="lead">Dime qué vas a lanzar y te preparo una cotización según tu campaña.</p>
+            <a class="btn btn-primary quote__wa" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
+              Hablemos por WhatsApp
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="card quote__card">
+            <form class="form" id="quote-form" novalidate>
+              <div class="field">
+                <label for="negocio">Negocio o franquicia <span aria-hidden="true">*</span></label>
+                <input id="negocio" name="negocio" type="text" autocomplete="organization" required maxlength="80" placeholder="Ej. Café Central" aria-describedby="negocio-error" />
+                <p class="field__error" id="negocio-error" hidden>Escribe el nombre de tu negocio.</p>
+              </div>
+              <div class="field">
+                <label for="servicio">Servicio <span aria-hidden="true">*</span></label>
+                <div class="select">
+                  <select id="servicio" name="servicio" required aria-describedby="servicio-error">
+                    <option value="">Selecciona un servicio</option>
+                  </select>
+                </div>
+                <p class="field__error" id="servicio-error" hidden>Elige un servicio.</p>
+              </div>
+              <div class="field">
+                <label for="promocion">¿Qué quieres promocionar? <span aria-hidden="true">*</span></label>
+                <textarea id="promocion" name="promocion" rows="3" required maxlength="400" placeholder="Ej. Apertura de nuevo local en Miraflores o promo 2x1 de fin de mes" aria-describedby="promocion-error"></textarea>
+                <p class="field__error" id="promocion-error" hidden>Cuéntanos brevemente qué quieres anunciar.</p>
+              </div>
+              <div class="field">
+                <label for="locales">Número de locales <span class="optional">(opcional)</span></label>
+                <input id="locales" name="locales" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="Ej. 3" aria-describedby="locales-error" />
+                <p class="field__error" id="locales-error" hidden>Escribe un número entre 1 y 999.</p>
+              </div>
+              <p class="form__hint"><span aria-hidden="true">*</span> Campos obligatorios</p>
+              <button class="btn btn-primary btn-block-mobile" type="submit">Preparar mensaje en WhatsApp</button>
+            </form>
+
+            <div class="wa-preview" id="wa-preview" hidden tabindex="-1" aria-labelledby="wa-preview-title">
+              <h3 id="wa-preview-title">Tu mensaje está listo</h3>
+              <p class="muted">Puedes editarlo antes de enviarlo.</p>
+              <label class="visually-hidden" for="wa-message">Mensaje para WhatsApp</label>
+              <textarea id="wa-message" rows="6"></textarea>
+              <div class="cta-row">
+                <a class="btn btn-primary" id="wa-send" href="#" target="_blank" rel="noopener">
+                  Abrir en WhatsApp
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <button class="btn btn-secondary" type="button" id="wa-edit">Editar datos</button>
+              </div>
+              <p class="pending-note" data-pending="whatsapp" hidden>
+                Número comercial pendiente: WhatsApp te pedirá elegir el chat de destino.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <span class="logotipo logotipo--sm" role="img" aria-label="NANO DESIGN"></span>
+          <p class="muted">Videos con IA para marcas y franquicias.</p>
+        </div>
+        <ul class="site-footer__links" id="footer-links" role="list">
+          <li><a data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">Contacto</a></li>
+        </ul>
+        <p class="muted site-footer__legal">© <span id="year">2026</span> NANO DESIGN. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </body>
+</html>
