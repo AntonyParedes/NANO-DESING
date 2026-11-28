@@ -687,6 +687,24 @@ body.menu-open {
   font-size: 0.8125rem;
   color: var(--muted);
 }
+/* Llamado a cotizar después de los trabajos */
+.works__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-lg);
+  text-align: center;
+}
+.works__cta p {
+  font-size: 1.125rem;
+}
+@media (max-width: 639px) {
+  .works__cta .btn {
+    width: 100%;
+  }
+}
 @media (min-width: 640px) {
   .works {
     gap: var(--gutter);

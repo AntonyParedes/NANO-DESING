@@ -16,6 +16,10 @@ export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '5193169
 export const WHATSAPP_GREETING =
   'Hola NANO DESIGN, quiero cotizar piezas para mi próxima campaña.';
 
+/** Mensaje del botón que aparece después de los videos. */
+export const WHATSAPP_VIDEO =
+  'Hola NANO DESIGN, vi sus videos en la web y quiero uno para mi negocio.';
+
 /**
  * Videos. Archivos en /public/videos: «nombre.mp4» (H.264 720x1280, ~1,5 Mbps, faststart)
  * y «nombre.webp» (portada 540x960). Ninguno se descarga al abrir la página: el <video>
@@ -34,8 +38,8 @@ export const HERO_VIDEO = {
 export const VIDEOS = [
   {
     client: 'SEMSAC',
-    title: 'Semilla de maíz INIA 619',
-    text: 'Reel que muestra la semilla en el campo y cierra con el WhatsApp para pedidos con envío a todo el Perú.',
+    title: 'Del campo al pedido por WhatsApp',
+    text: 'La semilla en acción y el número para pedir con envío a todo el Perú.',
     src: '/videos/semsac-maiz-inia-619.mp4',
     poster: '/videos/semsac-maiz-inia-619.webp',
     duration: '0:45',
@@ -44,8 +48,8 @@ export const VIDEOS = [
   },
   {
     client: 'Plaza Móvil',
-    title: 'Tendencia de TikTok en la tienda',
-    text: 'Una tendencia de TikTok adaptada al local: recorre los stands y termina con la marca Plaza Móvil.',
+    title: 'Una tendencia que lleva a la tienda',
+    text: 'Lo que ya se ve en TikTok, grabado entre sus stands y firmado por la marca.',
     src: '/videos/plaza-movil-trend-ruso.mp4',
     poster: '/videos/plaza-movil-trend-ruso.webp',
     duration: '0:43',
@@ -54,8 +58,8 @@ export const VIDEOS = [
   },
   {
     client: 'Municipalidad Provincial de La Mar',
-    title: 'Campaña de impuesto predial',
-    text: 'Video institucional que invita a ponerse al día con el impuesto predial y anuncia la campaña de la municipalidad.',
+    title: 'El impuesto predial, claro para el vecino',
+    text: 'Un mensaje directo para ponerse al día y conocer la campaña municipal.',
     src: '/videos/la-mar-impuesto-predial.mp4',
     poster: '/videos/la-mar-impuesto-predial.webp',
     duration: '1:32',
@@ -68,7 +72,6 @@ export const VIDEOS = [
 export const SOCIAL = {
   TikTok: 'https://www.tiktok.com/@nano.ai0?lang=es-419',
   Facebook: 'https://www.facebook.com/Nanosia13',
-  Instagram: '',
 };
 
 /** Objetivos de la landing y servicios disponibles en la cotización. */

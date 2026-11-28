@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, WHATSAPP_VIDEO, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 
@@ -17,6 +17,9 @@ export function waLink(text) {
 
 document.querySelectorAll('[data-wa="greeting"]').forEach((a) => {
   a.href = waLink(WHATSAPP_GREETING);
+});
+document.querySelectorAll('[data-wa="video"]').forEach((a) => {
+  a.href = waLink(WHATSAPP_VIDEO);
 });
 
 /* ---------- Apariencia: sigue al dispositivo; el botón Día / Noche cambia solo esta visita ---------- */
