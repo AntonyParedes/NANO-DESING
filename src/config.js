@@ -48,8 +48,8 @@ export const VIDEOS = {
 
 /** Redes sociales. Un enlace vacío se muestra como pendiente. */
 export const SOCIAL = {
-  TikTok: '',
-  Facebook: '',
+  TikTok: 'https://www.tiktok.com/@nano.ai0?lang=es-419',
+  Facebook: 'https://www.facebook.com/Nanosia13',
   Instagram: '',
 };
 

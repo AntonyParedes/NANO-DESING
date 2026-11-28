@@ -381,14 +381,16 @@ video {
   color: var(--fg);
 }
 
-/* Logotipo oficial como máscara: hereda el color del tema sin recomponerlo con una fuente. */
+/* Logotipo original del Brand Kit V2.0 (PNG incrustado, sin recomponer):
+   negro en Día, blanco en Noche. Solo se descarga la versión del tema activo. */
 .logotipo {
   display: block;
   width: 108px;
-  aspect-ratio: 1331 / 368;
-  background-color: currentColor;
-  -webkit-mask: url('/brand/logotipo-negro.png') center / contain no-repeat;
-  mask: url('/brand/logotipo-negro.png') center / contain no-repeat;
+  aspect-ratio: 1281 / 318;
+  background: url('/brand/logotipo-negro.png') left center / contain no-repeat;
+}
+:root[data-theme='dark'] .logotipo {
+  background-image: url('/brand/logotipo-blanco.png');
 }
 @media (min-width: 1024px) {
   .logotipo {
@@ -669,17 +671,14 @@ body.menu-open {
   object-fit: cover;
 }
 
-/* Firma: isotipo plano como marca de agua sobre espacio negativo */
+/* Firma: isotipo original con degradado (aprobado) sobre espacio negativo */
 .media__mark {
   position: absolute;
   right: 16px;
   bottom: 64px;
   width: 28px;
-  aspect-ratio: 936 / 1014;
-  background: currentColor;
-  opacity: 0.9;
-  -webkit-mask: url('/brand/isotipo-plano-blanco.png') center / contain no-repeat;
-  mask: url('/brand/isotipo-plano-blanco.png') center / contain no-repeat;
+  aspect-ratio: 900 / 973;
+  background: url('/brand/isotipo-degradado-blanco-96.png') center / contain no-repeat;
 }
 .media--pending .media__frame::before {
   /* Diagonal de la N: único recurso gráfico del sistema */

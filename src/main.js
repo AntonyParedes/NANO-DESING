@@ -310,7 +310,7 @@ if (!WHATSAPP_NUMBER) pending.push('número comercial de WhatsApp');
 const missingVideos = Object.values(VIDEOS).filter((v) => !v.src).length;
 if (missingVideos) pending.push(`${missingVideos} ${missingVideos === 1 ? 'video autorizado' : 'videos autorizados'}`);
 const missingSocial = Object.entries(SOCIAL).filter(([, url]) => !url).map(([n]) => n);
-if (missingSocial.length) pending.push(`enlaces de ${missingSocial.join(', ')}`);
+if (missingSocial.length) pending.push(`${missingSocial.length === 1 ? 'enlace' : 'enlaces'} de ${missingSocial.join(', ')}`);
 
 if (pending.length) {
   const bar = document.getElementById('preview-bar');

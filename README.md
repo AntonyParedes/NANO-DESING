@@ -17,7 +17,8 @@ npm run preview  # sirve dist/ en http://localhost:4173
 |---|---|---|
 | Número comercial de WhatsApp | variable `VITE_WHATSAPP_NUMBER` (`.env.local` o Vercel → Environment Variables) | Pendiente |
 | Showreel, demo apertura (16:9), demo temporada (9:16) | `VIDEOS[...].src` → archivo en `public/videos/` | Pendiente |
-| Enlaces de TikTok, Facebook, Instagram | `SOCIAL` | Pendiente |
+| TikTok y Facebook | `SOCIAL` | Confirmados |
+| Instagram | `SOCIAL` | Pendiente |
 
 Mientras falte un dato, la página muestra la barra «Vista previa» y marcas «Pendiente».
 Sin número, los botones abren WhatsApp y piden elegir el chat (`https://wa.me/?text=…`).
@@ -29,6 +30,14 @@ Sistema (predeterminado, sigue al dispositivo), Día o Noche. La elección manua
 
 ## Marca
 
-- Logotipo e isotipo en `public/brand/`, generados desde los archivos oficiales (fondo transparente).
-  Se aplican como máscara para heredar el color del tema; nunca se recomponen con una fuente.
+- Logotipo: PNG originales incrustados en el Brand Kit V2.0 (blanco de la página 5 para Noche,
+  negro de la página 6 para Día). Solo se recortó el margen transparente; nunca se recompone con una fuente.
+- Isotipo: versión con degradado original (aprobada) para la marca de agua de los videos y los íconos.
+  El isotipo plano para favicon sigue pendiente de aprobación; cuando se apruebe, reemplaza
+  `public/brand/favicon-32.png`, `apple-touch-icon.png` e `icon-512.png`.
 - Manrope autoalojada (`@fontsource-variable/manrope`). Pesos según Brand Kit V2.0: títulos 300, subtítulos 400, botones 500.
+
+## Ramas y despliegue
+
+- `main`: producción. Solo recibe cambios cuando se confirman número, videos y plan de Vercel.
+- `claude/nano-design-landing-v2x9gf`: rama de revisión; cada push genera una vista previa en Vercel.
