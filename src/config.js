@@ -111,10 +111,12 @@ export const CLIENTS = [
  * El orden de FLYERS es el de la galería: primero los sectores prioritarios.
  * En «Todos» se muestran los primeros FLYERS_PREVIEW y un botón para ver el resto.
  * Guardados sin publicar (falta autorización): santiago-familia-torpoco
- * (evento familiar privado) y barboza-parlamento-andino (propaganda electoral).
+ * (evento familiar privado), barboza-parlamento-andino y humberto-morales-exitosa
+ * (propaganda electoral).
  */
 export const RUBROS = [
   'Telecomunicaciones',
+  'Tecnología',
   'Agro',
   'Educación',
   'Sector público',
@@ -139,6 +141,8 @@ export const FLYERS = [
   flyer('qiao-xing-menu-chifa', 'Qiao Xing', 'Menú de chifa con precios', 'Gastronomía', 1125, 2000),
   flyer('misturas-al-fuego-apertura', 'Misturas al Fuego', 'Precios de apertura', 'Gastronomía', 1080, 1920),
   flyer('novus-juega-sin-interrupciones', 'Novus Fibra Óptica', 'Planes para jugar sin cortes', 'Telecomunicaciones', 1080, 1080),
+  flyer('bakan-focus-group', 'Bakan', 'Convocatoria a focus group de la app', 'Tecnología', 1080, 1080),
+  flyer('semsac-maiz-inia-619-cuadrado', 'SEMSAC', 'Semilla de maíz INIA 619, formato cuadrado', 'Agro', 1080, 1080),
   flyer('novus-vuelta-a-clases', 'Novus Fibra Óptica', 'Campaña de vuelta a clases', 'Telecomunicaciones', 1410, 2000),
   flyer('novus-500-mbps', 'Novus Fibra Óptica', 'Promoción de 500 Mbps', 'Telecomunicaciones', 1080, 1080),
   flyer('novus-instalacion-gratis', 'Novus Fibra Óptica', 'Instalación sin costo', 'Telecomunicaciones', 1054, 1492),
@@ -158,6 +162,7 @@ export const FLYERS = [
   flyer('moomba-restobar-3x2', 'Moomba Restobar', 'Promoción 3x2 en cócteles', 'Gastronomía', 1080, 1920),
   flyer('la-favorita-market-combo', 'La Favorita Market', 'Combo con delivery', 'Comercio', 1080, 1350),
   flyer('el-mero-de-mexico-mariachi', 'El Mero de México', 'Paquetes de mariachi', 'Eventos', 1493, 2000),
+  flyer('geminis-producciones-fiestas', 'Géminis Producciones', 'Shows para fiestas y quinceañeros', 'Eventos', 1080, 1080),
   flyer('serenata-dia-de-la-madre-venezuela', 'Serenatas en Venezuela', 'Serenata por el Día de la Madre', 'Eventos', 1080, 1350),
   flyer('julcamarca-festival-deportivo', 'Centro Social Julcamarca', 'Festival deportivo', 'Eventos', 1080, 1920),
   flyer('unsch-bautizo-cachimbos', 'Administración de Empresas UNSCH', 'Bautizo de cachimbos', 'Eventos', 1080, 1920),
