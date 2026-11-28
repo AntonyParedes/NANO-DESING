@@ -36,8 +36,9 @@ Todos los botones de WhatsApp y la cotización usan `https://wa.me/51931696786?t
 
 ## Apariencia
 
-Sistema (predeterminado, sigue al dispositivo), Día o Noche. La elección manual se guarda en
-`localStorage` (`nano-theme`); volver a «Sistema» la borra.
+Cada visita empieza con el modo del dispositivo (Día o Noche) y lo sigue si cambia con la página
+abierta. El botón cambia el modo solo durante esa visita: no se guarda, y al recargar vuelve el del
+dispositivo. La elección que versiones anteriores guardaban en `localStorage` (`nano-theme`) se borra.
 
 ## Marca
 

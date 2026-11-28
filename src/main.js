@@ -19,21 +19,11 @@ document.querySelectorAll('[data-wa="greeting"]').forEach((a) => {
   a.href = waLink(WHATSAPP_GREETING);
 });
 
-/* ---------- Apariencia: botón Día / Noche (por defecto, el del sistema) ---------- */
+/* ---------- Apariencia: sigue al dispositivo; el botón Día / Noche cambia solo esta visita ---------- */
 
-const THEME_KEY = 'nano-theme';
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const themeToggle = document.getElementById('theme-toggle');
-
-function readPref() {
-  try {
-    const v = localStorage.getItem(THEME_KEY);
-    return v === 'light' || v === 'dark' ? v : 'system';
-  } catch {
-    return 'system';
-  }
-}
 
 function applyTheme(pref) {
   const dark = pref === 'dark' || (pref === 'system' && darkQuery.matches);
@@ -45,23 +35,16 @@ function applyTheme(pref) {
   themeToggle.title = dark ? 'Modo Día' : 'Modo Noche';
 }
 
-// Si la elección coincide con la del sistema, se vuelve a seguir al sistema.
+// La elección manual no se guarda: al recargar o volver, manda otra vez el dispositivo.
+// Si la elección coincide con la del dispositivo, se vuelve a seguir al dispositivo.
 function toggleTheme() {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  const pref = next === (darkQuery.matches ? 'dark' : 'light') ? 'system' : next;
-  try {
-    if (pref === 'system') localStorage.removeItem(THEME_KEY);
-    else localStorage.setItem(THEME_KEY, pref);
-  } catch {
-    /* almacenamiento no disponible: el tema se aplica solo en esta visita */
-  }
-  applyTheme(pref);
+  applyTheme(next === (darkQuery.matches ? 'dark' : 'light') ? 'system' : next);
 }
 
-applyTheme(readPref());
-darkQuery.addEventListener('change', () => {
-  if (root.dataset.themePref === 'system') applyTheme('system');
-});
+applyTheme('system');
+// Si el dispositivo cambia de modo (p. ej., modo noche automático), la página lo sigue.
+darkQuery.addEventListener('change', () => applyTheme('system'));
 themeToggle.addEventListener('click', toggleTheme);
 
 /* ---------- Menú móvil ---------- */

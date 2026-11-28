@@ -19,16 +19,18 @@
     <script>
       // Al recargar, la página vuelve al inicio (el navegador no restaura el scroll).
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      // Aplica el tema antes de pintar para evitar parpadeos.
+      // Aplica el tema del dispositivo antes de pintar, para evitar parpadeos.
+      // Cada visita empieza con el modo del dispositivo; el botón solo cambia la visita actual.
       (function () {
-        var pref = 'system';
-        try { pref = localStorage.getItem('nano-theme') || 'system'; } catch (e) {}
-        if (pref !== 'light' && pref !== 'dark') pref = 'system';
-        var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        // Borra la elección que versiones anteriores guardaban para siempre.
+        try { localStorage.removeItem('nano-theme'); } catch (e) {}
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         var r = document.documentElement;
         r.classList.add('js');
         r.setAttribute('data-theme', dark ? 'dark' : 'light');
-        r.setAttribute('data-theme-pref', pref);
+        r.setAttribute('data-theme-pref', 'system');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#000000' : '#ffffff');
       })();
     </script>
     <script type="module" src="/src/main.js"></script>
