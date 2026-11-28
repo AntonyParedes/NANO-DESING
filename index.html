@@ -36,17 +36,11 @@
     <!-- Fondo de constelación en toda la página; responde al cursor (src/fondo-motion.js) -->
     <canvas class="fondo" id="fondo" aria-hidden="true"></canvas>
 
-    <aside class="preview-bar" id="preview-bar" hidden>
-      <div class="container preview-bar__inner">
-        <strong>Vista previa</strong>
-        <span id="preview-bar-text">Hay datos pendientes de confirmar.</span>
-      </div>
-    </aside>
 
     <header class="site-header" id="site-header">
       <div class="container site-header__inner">
         <a class="brand" href="#inicio" aria-label="NANO DESIGN, ir al inicio">
-          <span class="logotipo" data-dots data-dots-light="/brand/logotipo-negro.png" data-dots-dark="/brand/logotipo-blanco.png" aria-hidden="true"></span>
+          <span class="logotipo" aria-hidden="true"></span>
         </a>
 
         <nav class="nav-desktop" aria-label="Principal">
@@ -142,11 +136,8 @@
           </div>
 
           <div class="hero__visual">
-            <!-- Isotipo original del Brand Kit: se ondula con el cursor en escritorio (src/isotipo-motion.js) -->
-            <div class="hero__mark" id="hero-mark" data-dots aria-hidden="true">
-              <img src="/brand/isotipo-degradado-negro-480.png" data-src-light="/brand/isotipo-degradado-negro-480.png" data-src-dark="/brand/isotipo-degradado-blanco-480.png" width="480" height="501" alt="" />
-              <canvas hidden></canvas>
-            </div>
+            <!-- Isotipo + logotipo en puntillismo; onda con el cursor y anillo al tocar (src/marca-puntos.js) -->
+            <div class="marca-puntos hero__lockup" id="hero-marca" role="img" aria-label="NANO DESIGN"></div>
             <figure class="hero__media reveal reveal--diagonal">
               <div class="media" data-video="showreel"></div>
             </figure>
@@ -271,8 +262,7 @@
       <div class="container site-footer__inner">
         <div class="site-footer__brand">
           <button class="signature" type="button" id="signature" aria-label="NANO DESIGN. Repetir la animación del logo">
-            <span class="signature__iso" data-dots data-dots-light="/brand/isotipo-degradado-negro-480.png" data-dots-dark="/brand/isotipo-degradado-blanco-480.png" aria-hidden="true"></span>
-            <span class="logotipo logotipo--sm" data-dots data-dots-light="/brand/logotipo-negro.png" data-dots-dark="/brand/logotipo-blanco.png" aria-hidden="true"></span>
+            <span class="marca-puntos signature__lockup" id="pie-marca" aria-hidden="true"></span>
           </button>
           <p class="muted">Videos con IA para marcas y franquicias.</p>
         </div>

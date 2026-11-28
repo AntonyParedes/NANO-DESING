@@ -1,9 +1,8 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
 import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, SERVICES, CLIENTS } from './config.js';
-import { mountIsotipoMotion } from './isotipo-motion.js';
 import { mountFondoMotion } from './fondo-motion.js';
-import { assemble, revealAll } from './puntillismo.js';
+import { mountMarcaPuntos } from './marca-puntos.js';
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -174,8 +173,7 @@ function renderMedia(el) {
 }
 
 document.querySelectorAll('[data-video]').forEach(renderMedia);
-mountIsotipoMotion(document.getElementById('hero-mark'));
-mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero-mark'));
+mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero-marca'));
 
 /* ---------- Servicios y cotización ---------- */
 
@@ -310,20 +308,8 @@ Object.entries(SOCIAL).forEach(([name, url]) => {
 });
 document.getElementById('year').textContent = String(new Date().getFullYear());
 
-/* ---------- Aviso de vista previa: datos pendientes ---------- */
+/* ---------- Datos pendientes: avisos dentro de la página ---------- */
 
-const pending = [];
-if (!WHATSAPP_NUMBER) pending.push('número comercial de WhatsApp');
-const missingVideos = Object.values(VIDEOS).filter((v) => !v.src).length;
-if (missingVideos) pending.push(`${missingVideos} ${missingVideos === 1 ? 'video autorizado' : 'videos autorizados'}`);
-const missingSocial = Object.entries(SOCIAL).filter(([, url]) => !url).map(([n]) => n);
-if (missingSocial.length) pending.push(`${missingSocial.length === 1 ? 'enlace' : 'enlaces'} de ${missingSocial.join(', ')}`);
-
-if (pending.length) {
-  const bar = document.getElementById('preview-bar');
-  document.getElementById('preview-bar-text').textContent = `Pendiente: ${pending.join(' · ')}.`;
-  bar.hidden = false;
-}
 if (!WHATSAPP_NUMBER) {
   document.querySelectorAll('[data-pending="whatsapp"]').forEach((el) => (el.hidden = false));
 }
@@ -404,31 +390,22 @@ document.addEventListener('focusout', () => {
 });
 updateDock();
 
-/* ---------- Puntillismo: la marca se reconstruye con puntos al inicio y al final ---------- */
+/* ---------- Marca en puntillismo al inicio (portada) y al final (pie) ---------- */
 
-try {
-  // Inicio: logotipo de la cabecera e isotipo de la portada.
-  assemble(document.querySelector('.site-header .logotipo'), { align: 'left', duration: 1100 });
-  assemble(document.getElementById('hero-mark'), { delay: 250, duration: 1400 });
-
-  // Final: isotipo y logotipo del pie, al llegar al final de la página.
-  const signature = document.getElementById('signature');
-  const playSignature = () => {
-    assemble(signature.querySelector('.signature__iso'), { duration: 1100 });
-    assemble(signature.querySelector('.logotipo'), { delay: 450, duration: 1100, align: 'left' });
-  };
+mountMarcaPuntos(document.getElementById('hero-marca'), { delay: 200, duration: 1500 });
+const pieMarca = mountMarcaPuntos(document.getElementById('pie-marca'), { autoplay: false, duration: 1400 });
+const signature = document.getElementById('signature');
+if (pieMarca) {
   new IntersectionObserver(
     ([e], obs) => {
       if (e.isIntersecting) {
-        playSignature();
+        pieMarca.play();
         obs.disconnect();
       }
     },
-    { threshold: 0.6 },
+    { threshold: 0.5 },
   ).observe(signature);
-  signature.addEventListener('click', playSignature);
-} catch {
-  revealAll();
+  signature.addEventListener('click', () => pieMarca.play());
 }
 
 /* ---------- Entrada suave (respeta prefers-reduced-motion) ---------- */

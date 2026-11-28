@@ -13,7 +13,7 @@
  * Solo usa el color de texto del tema (negro en Día, blanco en Noche).
  * Con «Reducir movimiento» queda estático (sin deriva, paralaje ni interacción).
  */
-import { isOverMark } from './isotipo-motion.js';
+import { isOverMark } from './marca-puntos.js';
 
 // La constelación se mueve en cualquier pantalla salvo con «Reducir movimiento».
 // En escritorio responde al cursor; en celular, al dedo (como en Santa IA).
@@ -28,7 +28,7 @@ const CALM_SELECTOR = [
   'main .btn',
   'main .link-btn',
   'main .hero__media',
-  'main .hero__mark',
+  'main .hero__lockup',
 ].join(',');
 
 const CFG = {
@@ -324,7 +324,7 @@ export function mountFondoMotion(canvas, mark) {
     'pointermove',
     (e) => {
       if (!motion.matches || e.pointerType !== 'mouse') return;
-      // Sobre la N manda su propia onda: el fondo no reacciona ahí.
+      // Sobre la marca manda su propia onda: el fondo no reacciona ahí.
       pointerIn = !isOverMark(mark, e.clientX, e.clientY);
       px = e.clientX;
       py = e.clientY;
