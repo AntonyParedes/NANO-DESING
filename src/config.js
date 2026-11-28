@@ -12,9 +12,9 @@
  */
 export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '51931696786').replace(/\D/g, '');
 
-/** Mensaje del botón «Hablemos por WhatsApp». */
+/** Mensaje de los botones directos de WhatsApp. */
 export const WHATSAPP_GREETING =
-  'Hola NANO DESIGN, quiero información sobre videos publicitarios para mis locales.';
+  'Hola NANO DESIGN, quiero cotizar piezas para mi próxima campaña.';
 
 /**
  * Videos. Deja `src` vacío hasta tener el archivo autorizado.
@@ -55,24 +55,24 @@ export const SOCIAL = {
 /** Objetivos de la landing y servicios disponibles en la cotización. */
 export const SERVICE_GROUPS = [
   {
-    name: 'Promocionar una oferta',
-    text: 'Videos para anunciar descuentos, lanzamientos o aperturas.',
+    name: 'Anunciar un producto, oferta o apertura',
+    text: 'Videos y flyers que presentan tu oferta con claridad en Facebook, Instagram y las pantallas de tus sedes.',
     services: [
       { id: 'video-publicitario-ia', name: 'Videos publicitarios con IA' },
       { id: 'video-publicitario', name: 'Videos publicitarios' },
     ],
   },
   {
-    name: 'Crear contenido para redes',
-    text: 'Contenido para tus canales y gestión de redes sociales.',
+    name: 'Mantener activas tus redes',
+    text: 'Contenido constante para todas tus sedes y la gestión de tus publicaciones.',
     services: [
       { id: 'contenido-redes', name: 'Videos de contenido para redes' },
       { id: 'gestion-redes', name: 'Gestión de redes sociales' },
     ],
   },
   {
-    name: 'Gestionar campañas en Meta',
-    text: 'Gestión de anuncios en Facebook e Instagram según tu campaña.',
+    name: 'Gestionar tus anuncios en Meta',
+    text: 'Configuramos y seguimos tus campañas en Facebook e Instagram con las piezas que producimos.',
     services: [{ id: 'meta', name: 'Meta Ads' }],
   },
 ];

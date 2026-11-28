@@ -243,7 +243,7 @@ export function buildMessage({ negocio, servicio, promocion, locales }) {
     `Servicio: ${servicio}`,
     `Qué quiero promocionar: ${promocion}`,
   ];
-  if (locales) lines.push(`Número de locales: ${locales}`);
+  if (locales) lines.push(`Número de sedes: ${locales}`);
   return lines.join('\n');
 }
 
