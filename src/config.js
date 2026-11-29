@@ -16,10 +16,6 @@ export const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER || '5193169
 export const WHATSAPP_GREETING =
   'Hola NANO DESIGN, quiero cotizar piezas para mi próxima campaña.';
 
-/** Mensaje del botón que aparece después de los videos. */
-export const WHATSAPP_VIDEO =
-  'Hola NANO DESIGN, vi sus videos en la web y quiero uno para mi negocio.';
-
 /**
  * Videos. Archivos en /public/videos: «nombre.mp4» (H.264 720x1280, ~1,5 Mbps, faststart)
  * y «nombre.webp» (portada 540x960). Ninguno se descarga al abrir la página: el <video>
@@ -37,17 +33,8 @@ export const HERO_VIDEO = {
   result: { network: 'Facebook', url: 'https://www.facebook.com/reel/971902435723094' },
 };
 
+// SEMSAC no se repite aquí: ya está en la portada (HERO_VIDEO) con su «Ver resultado».
 export const VIDEOS = [
-  {
-    client: 'SEMSAC',
-    title: 'Del campo al pedido por WhatsApp',
-    text: 'La semilla en acción y el número para pedir con envío a todo el Perú.',
-    src: '/videos/semsac-maiz-inia-619.mp4',
-    poster: '/videos/semsac-maiz-inia-619.webp',
-    duration: '0:45',
-    aspect: '9:16',
-    result: { network: 'Facebook', url: 'https://www.facebook.com/reel/971902435723094' },
-  },
   {
     client: 'Plaza Móvil',
     title: 'Una tendencia que lleva a la tienda',
@@ -150,6 +137,29 @@ export const RUBROS = [
   'Eventos',
 ];
 export const FLYERS_PREVIEW = 6;
+
+/**
+ * Ejemplos por necesidad (entrada al portafolio, #portafolio). Cada uno usa un flyer de FLYERS
+ * y deja de mostrarse en la galería para no repetir la pieza. El texto describe lo que la pieza
+ * muestra de verdad (revisado contra cada flyer).
+ */
+export const EXAMPLES = [
+  {
+    need: 'Anunciar una apertura',
+    text: 'Un flyer para contar qué vende la tienda, el día y la hora de la apertura y dónde queda.',
+    flyer: 'georgina-libreria-apertura',
+  },
+  {
+    need: 'Promocionar una oferta',
+    text: 'Una pieza para presentar el combo, su precio y cómo pedirlo por delivery.',
+    flyer: 'fox-chicken-super-promo',
+  },
+  {
+    need: 'Difundir un evento',
+    text: 'Un flyer para comunicar la fecha, el lugar y quiénes pueden participar.',
+    flyer: 'quichuay-concurso-gastronomico',
+  },
+];
 
 const flyer = (file, client, title, rubro, w, h) => ({ file, client, title, rubro, w, h });
 

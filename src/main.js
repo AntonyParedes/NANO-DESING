@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, WHATSAPP_VIDEO, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW, EXAMPLES } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 
@@ -17,9 +17,6 @@ export function waLink(text) {
 
 document.querySelectorAll('[data-wa="greeting"]').forEach((a) => {
   a.href = waLink(WHATSAPP_GREETING);
-});
-document.querySelectorAll('[data-wa="video"]').forEach((a) => {
-  a.href = waLink(WHATSAPP_VIDEO);
 });
 
 /* ---------- Apariencia: sigue al dispositivo; el botón Día / Noche cambia solo esta visita ---------- */
@@ -581,18 +578,65 @@ if (pieMarca) {
 
 /* ---------- Flyers por rubro, con vista ampliada ---------- */
 
-if (FLYERS.length) {
+// Visor compartido: galería de flyers y ejemplos del portafolio.
+const viewer = document.getElementById('flyer-viewer');
+const big = document.getElementById('flyer-big');
+const caption = document.getElementById('flyer-caption');
+function openFlyer(f) {
+  big.src = `/flyers/${f.file}.webp`;
+  big.alt = `Flyer de ${f.client}: ${f.title}`;
+  big.width = f.w;
+  big.height = f.h;
+  caption.textContent = `${f.client} · ${f.title}`;
+  if (typeof viewer.showModal === 'function') viewer.showModal();
+  else window.open(big.src, '_blank', 'noopener');
+}
+document.getElementById('flyer-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', (e) => {
+  if (e.target === viewer) viewer.close();
+});
+const flyerByFile = (file) => FLYERS.find((f) => f.file === file);
+
+/* ---------- Portafolio: ejemplos por necesidad ---------- */
+
+const examples = EXAMPLES.map((ex) => ({ ...ex, f: flyerByFile(ex.flyer) })).filter((ex) => ex.f);
+const examplesList = document.getElementById('examples-list');
+if (examplesList && examples.length) {
+  examplesList.innerHTML = examples
+    .map(
+      ({ need, text, f }) => `
+    <li class="example">
+      <button type="button" class="example__media" data-flyer-file="${esc(f.file)}"
+              aria-label="Ver el flyer completo: ${esc(f.title)}, ${esc(f.client)}">
+        <img src="/flyers/${esc(f.file)}-480.webp" alt="" loading="lazy" decoding="async" width="${f.w}" height="${f.h}" />
+      </button>
+      <div class="example__body">
+        <h3>${esc(need)}</h3>
+        <p>${esc(text)}</p>
+        <p class="example__client">${esc(f.client)} · Flyer</p>
+      </div>
+    </li>`,
+    )
+    .join('');
+  examplesList.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-flyer-file]');
+    if (btn) openFlyer(flyerByFile(btn.dataset.flyerFile));
+  });
+}
+
+/* ---------- Flyers por rubro, con vista ampliada ---------- */
+
+// Los flyers usados como ejemplo no se repiten en la galería.
+const galleryFlyers = FLYERS.filter((f) => !examples.some((ex) => ex.f === f));
+if (galleryFlyers.length) {
   const list = document.getElementById('flyer-list');
   const filters = document.getElementById('flyer-filters');
-  const viewer = document.getElementById('flyer-viewer');
-  const big = document.getElementById('flyer-big');
-  const caption = document.getElementById('flyer-caption');
-  const rubros = RUBROS.filter((r) => FLYERS.some((f) => f.rubro === r));
+  const rubros = RUBROS.filter((r) => galleryFlyers.some((f) => f.rubro === r));
 
-  list.innerHTML = FLYERS.map(
-    (f, i) => `
+  list.innerHTML = galleryFlyers.map(
+    (f) => `
     <li class="flyer" data-rubro="${f.rubro}">
-      <button type="button" class="flyer__btn" data-flyer="${i}" aria-label="Ver flyer: ${f.title}, ${f.client}">
+      <button type="button" class="flyer__btn" data-flyer-file="${f.file}" aria-label="Ver flyer: ${f.title}, ${f.client}">
         <span class="flyer__frame">
           <img src="/flyers/${f.file}-480.webp" alt="Flyer de ${f.client}: ${f.title}" loading="lazy" decoding="async" width="${f.w}" height="${f.h}" />
         </span>
@@ -638,20 +682,8 @@ if (FLYERS.length) {
   applyFilter();
 
   list.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-flyer]');
-    if (!btn) return;
-    const f = FLYERS[+btn.dataset.flyer];
-    big.src = `/flyers/${f.file}.webp`;
-    big.alt = `Flyer de ${f.client}: ${f.title}`;
-    big.width = f.w;
-    big.height = f.h;
-    caption.textContent = `${f.client} · ${f.title}`;
-    if (typeof viewer.showModal === 'function') viewer.showModal();
-    else window.open(big.src, '_blank', 'noopener');
-  });
-  document.getElementById('flyer-close').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('click', (e) => {
-    if (e.target === viewer) viewer.close();
+    const btn = e.target.closest('[data-flyer-file]');
+    if (btn) openFlyer(flyerByFile(btn.dataset.flyerFile));
   });
   document.getElementById('flyers').hidden = false;
 }

@@ -268,6 +268,19 @@
         </div>
       </section>
 
+      <!-- Entrada al portafolio: ejemplos por necesidad (EXAMPLES en src/config.js). Cada pieza
+           sale de su galería para no repetirse; abre el mismo visor de flyers. -->
+      <section class="section portfolio" id="portafolio" aria-labelledby="portafolio-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Portafolio</p>
+            <h2 id="portafolio-title">Mira cómo se vería tu promoción</h2>
+            <p class="lead">Explora videos y flyers que hicimos para anunciar ofertas, aperturas y eventos.</p>
+          </header>
+          <ul class="examples" id="examples-list" role="list"></ul>
+        </div>
+      </section>
+
       <section class="section" id="videos" aria-labelledby="videos-title">
         <div class="container">
           <header class="section-head">
@@ -277,14 +290,6 @@
           </header>
           <!-- Tarjetas generadas desde VIDEOS (src/config.js) -->
           <div class="works" id="works-list"></div>
-          <!-- Llamado a cotizar junto a la prueba: es donde el visitante decide -->
-          <div class="works__cta">
-            <p>¿Tu negocio necesita uno así?</p>
-            <a class="btn btn-primary" data-wa="video" href="#cotizacion" target="_blank" rel="noopener">
-              Quiero un video así
-              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
         </div>
       </section>
 
@@ -298,6 +303,14 @@
           <div class="chips" id="flyer-filters" role="group" aria-label="Filtrar flyers por rubro"></div>
           <ul class="flyers" id="flyer-list" role="list"></ul>
           <button class="btn btn-secondary flyers__more" type="button" id="flyer-more" hidden>Ver todos</button>
+          <!-- Cierre único del portafolio: vuelve al selector y a la cotización rápida -->
+          <div class="works__cta">
+            <p>¿Quieres algo así para tu negocio?</p>
+            <a class="btn btn-primary" href="#que-quieres" id="portfolio-cta">
+              Quiero una pieza así
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </div>
       </section>
 
