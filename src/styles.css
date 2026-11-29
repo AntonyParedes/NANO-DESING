@@ -2381,3 +2381,136 @@ html {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+/* =====================================================================
+   Navidad (temporada). Todo cuelga de :root[data-temporada='navidad'] en
+   index.html: al borrar ese atributo desaparecen las luces y la franja.
+   ===================================================================== */
+.temporada-navidad {
+  display: none;
+}
+
+/* Luces bajo la navegación: cable festoneado y focos pequeños (solo CSS) */
+:root[data-temporada='navidad'] .hero {
+  position: relative;
+  padding-top: calc(var(--space-md) + 18px);
+}
+:root[data-temporada='navidad'] .garland {
+  --cable: color-mix(in srgb, var(--fg) 45%, transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  height: 22px;
+  padding-inline: 4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.garland__seg {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Cada tramo es un arco del cable; el foco cuelga en su punto más bajo */
+.garland__seg::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0 auto;
+  height: 14px;
+  border-bottom: 1.5px solid var(--cable);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.garland__bulb {
+  --foco: #f4e4c1;
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 6px;
+  height: 9px;
+  margin-left: -3px;
+  border-radius: 45% 45% 50% 50% / 35% 35% 65% 65%;
+  background: var(--foco);
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--foco) 70%, transparent);
+}
+.garland__bulb::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: -2px;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--cable);
+}
+.garland__seg:nth-child(3n + 2) .garland__bulb {
+  --foco: #f2b544;
+}
+.garland__seg:nth-child(3n) .garland__bulb {
+  --foco: #e07b6f;
+}
+/* Algunos focos titilan suavemente, a destiempo */
+.garland__seg:nth-child(2n) .garland__bulb {
+  animation: foco-brillo 2.8s ease-in-out infinite;
+}
+.garland__seg:nth-child(4n) .garland__bulb {
+  animation-delay: -1.4s;
+}
+.garland__seg:nth-child(5n) .garland__bulb {
+  animation-duration: 3.6s;
+}
+@keyframes foco-brillo {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: none;
+  }
+}
+/* Celular: menos focos (10) para que la guirnalda se lea y ocupe poco */
+@media (max-width: 639px) {
+  .garland__seg:nth-child(n + 11) {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .garland__seg:nth-child(n + 17) {
+    display: none;
+  }
+}
+
+/* Franja ilustrada al final: ancho completo, altura reservada, sin recibir toques */
+:root[data-temporada='navidad'] .navidad-strip {
+  display: block;
+  margin-top: var(--space-lg);
+  pointer-events: none;
+}
+.navidad-strip picture,
+.navidad-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.navidad-strip img {
+  aspect-ratio: 1600 / 268;
+}
+@media (max-width: 639px) {
+  .navidad-strip img {
+    aspect-ratio: 1020 / 335;
+  }
+}
+/* Las colinas se apoyan directamente sobre el pie */
+:root[data-temporada='navidad'] .navidad-strip + .wa-float + .site-footer,
+:root[data-temporada='navidad'] .navidad-strip ~ .site-footer {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland__bulb {
+    animation: none !important;
+    opacity: 1;
+  }
+}

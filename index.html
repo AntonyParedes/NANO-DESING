@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="es-PE" data-theme="light">
+<!-- Temporada: data-temporada="navidad" muestra las luces de la portada y la franja navideña.
+     Para retirarlas al terminar la temporada, borra este atributo (y, si quieres, /public/navidad). -->
+<html lang="es-PE" data-theme="light" data-temporada="navidad">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -95,6 +97,33 @@
     <main id="contenido">
       <!-- Inicio: oferta y WhatsApp primero, showreel después -->
       <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <!-- Navidad: guirnalda decorativa bajo la navegación (CSS; no recibe toques) -->
+        <div class="garland temporada-navidad" aria-hidden="true">
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+        </div>
         <div class="container hero__grid">
           <div class="hero__copy reveal">
             <p class="eyebrow">Para negocios e instituciones, con una o varias sedes</p>
@@ -462,6 +491,14 @@
         </div>
       </section>
     </main>
+
+    <!-- Navidad: franja ilustrada antes del pie (decorativa). Escritorio panorámico, celular recortado. -->
+    <div class="navidad-strip temporada-navidad" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 639px)" srcset="/navidad/navidad-celular.webp" width="1020" height="335" />
+        <img src="/navidad/navidad-escritorio.webp" alt="" width="1600" height="268" loading="lazy" decoding="async" />
+      </picture>
+    </div>
 
     <nav class="dock" id="dock" aria-label="Accesos rápidos" data-visible="false">
       <a class="dock__item" href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
