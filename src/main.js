@@ -200,7 +200,7 @@ const servicesList = document.getElementById('services-list');
 const serviceSelect = document.getElementById('servicio');
 
 const services = SERVICE_GROUPS.flatMap((group) => group.services);
-const serviceLabel = (name) => (/^Meta\b/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1));
+const serviceLabel = (name) => (/^(Meta|Facebook)\b/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1));
 
 servicesList.innerHTML = SERVICE_GROUPS.map(
   (group) => `
@@ -226,16 +226,31 @@ function markService(id) {
   });
 }
 
-servicesList.addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-select-service]');
-  if (!btn) return;
-  const id = btn.dataset.selectService;
+// Elige un servicio y abre el formulario del cierre con ese servicio seleccionado.
+function chooseService(id) {
   serviceSelect.value = id;
   markService(id);
   clearError('servicio');
-  // Abre el formulario del cierre con el servicio ya elegido.
   openQuotePanel({ scroll: 'start' });
+}
+
+servicesList.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-select-service]');
+  if (!btn) return;
+  const service = services.find((s) => s.id === btn.dataset.selectService);
+  // Servicios con sección propia (Facebook Ads) llevan a ella; el resto abre la cotización.
+  if (service?.anchor) {
+    document.querySelector(service.anchor)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    history.replaceState(null, '', service.anchor);
+    return;
+  }
+  chooseService(btn.dataset.selectService);
 });
+
+// «Cotizar mi campaña» (Facebook Ads): abre la cotización con el servicio «meta».
+document.querySelectorAll('[data-quote-service]').forEach((btn) =>
+  btn.addEventListener('click', () => chooseService(btn.dataset.quoteService)),
+);
 
 serviceSelect.addEventListener('change', () => markService(serviceSelect.value));
 
@@ -548,7 +563,7 @@ if (CLIENTS.length) {
 /* ---------- Sección activa en menú, navegación y dock ---------- */
 
 const spyLinks = [...document.querySelectorAll('[data-spy]')];
-const spySections = ['inicio', 'videos', 'flyers', 'servicios', 'cotizacion'].map((id) => document.getElementById(id));
+const spySections = ['inicio', 'videos', 'flyers', 'servicios', 'facebook-ads', 'cotizacion'].map((id) => document.getElementById(id));
 let currentSpy = '';
 // La sección activa es la que cruza una línea al 40 % de la altura de la pantalla.
 function updateSpy() {

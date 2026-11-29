@@ -148,7 +148,8 @@ export const SERVICE_GROUPS = [
   {
     name: 'Lanza tus anuncios en Facebook e Instagram',
     text: 'Creamos las piezas, configuramos tus campañas en Meta Ads y hacemos seguimiento.',
-    services: [{ id: 'meta', name: 'Meta Ads' }],
+    // id interno «meta» se conserva; el enlace lleva a la sección #facebook-ads
+    services: [{ id: 'meta', name: 'Facebook Ads', anchor: '#facebook-ads' }],
   },
 ];
 

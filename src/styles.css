@@ -1010,6 +1010,185 @@ html.has-sheet {
   padding-block: 6px;
 }
 
+/* ---------- Facebook Ads (#facebook-ads) ---------- */
+/* Celular primero: título, bajada, anuncio completo, entregables y botón; luego la evidencia */
+.fbads__grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-areas: 'intro' 'ad' 'details' 'proofs';
+}
+.fbads__intro {
+  grid-area: intro;
+  display: grid;
+  gap: var(--space-xs);
+}
+.fbads__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+.fbads__eyebrow img {
+  width: 18px;
+  height: 18px;
+}
+.fbads__visual {
+  display: contents;
+}
+.fbads__ad {
+  grid-area: ad;
+  justify-self: center;
+  width: min(100%, 340px);
+  margin: 0;
+}
+.fbads__ad img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.fbads__ad figcaption,
+.fbads__proof figcaption,
+.fbads__disclaimer {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.fbads__ad figcaption {
+  margin-top: 8px;
+  text-align: center;
+}
+.fbads__proof {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  width: min(100%, 440px);
+}
+.fbads__proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.fbads__proof figcaption {
+  font-weight: 500;
+  color: var(--fg);
+}
+/* Las dos capturas y la nota, juntas en el área «proofs» */
+.fbads__proof--semsac {
+  grid-area: proofs;
+  align-self: start;
+}
+.fbads__proof--sosa,
+.fbads__disclaimer {
+  grid-area: proofs;
+}
+.fbads__grid {
+  grid-template-rows: auto auto auto auto;
+}
+@media (max-width: 1099px) {
+  /* Apiladas una bajo otra dentro del área */
+  .fbads__grid {
+    grid-template-areas: 'intro' 'ad' 'details' 'proof1' 'proof2' 'note';
+  }
+  .fbads__proof--semsac { grid-area: proof1; }
+  .fbads__proof--sosa { grid-area: proof2; }
+  .fbads__disclaimer { grid-area: note; margin: 0; }
+}
+.fbads__details {
+  grid-area: details;
+  display: grid;
+  gap: var(--space-md);
+}
+.fbads__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.fbads__list li {
+  display: grid;
+  gap: 6px;
+  padding: var(--space-sm);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fbads__list h3 {
+  font-size: 1.0625rem;
+}
+.fbads__list p {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.fbads__cta {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+.fbads__note {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 639px) {
+  .fbads__cta {
+    justify-items: stretch;
+  }
+}
+/* Escritorio: texto a la izquierda; anuncio al frente y dos capturas detrás, a la derecha */
+@media (min-width: 1100px) {
+  .fbads__grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-areas: 'intro visual' 'details visual';
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-lg);
+  }
+  .fbads__visual {
+    grid-area: visual;
+    display: block;
+    position: relative;
+    min-height: 560px;
+  }
+  .fbads__ad {
+    position: relative;
+    z-index: 2;
+    width: 300px;
+    margin: 0;
+    justify-self: start;
+  }
+  .fbads__proof {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    width: calc(100% - 292px);
+    max-width: 360px;
+  }
+  .fbads__proof--semsac {
+    top: 24px;
+  }
+  .fbads__proof--sosa {
+    top: 230px;
+  }
+  .fbads__disclaimer {
+    position: absolute;
+    right: 0;
+    top: 440px;
+    width: calc(100% - 292px);
+    max-width: 360px;
+    margin: 0;
+  }
+  /* Los textos de las capturas empiezan después del borde del anuncio */
+  .fbads__proof figcaption,
+  .fbads__disclaimer {
+    padding-left: 18px;
+  }
+}
+
 /* ---------- Trabajos ---------- */
 
 .works {
@@ -1682,9 +1861,20 @@ html.has-sheet {
   -webkit-tap-highlight-color: transparent;
   transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
+.dock__logo {
+  object-fit: contain;
+}
+/* «Facebook Ads» puede ir en dos líneas cortas en pantallas angostas */
+.dock .dock__item--fb span {
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+  overflow: visible;
+}
 /* Cinco accesos: las etiquetas no se parten ni desbordan */
 .dock__item span {
   max-width: 100%;
+  line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
