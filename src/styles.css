@@ -1011,11 +1011,12 @@ html.has-sheet {
 }
 
 /* ---------- Facebook Ads (#facebook-ads) ---------- */
-/* Celular primero: título, bajada, anuncio completo, entregables y botón; luego la evidencia */
+/* Celular: título y bajada, montaje de capturas, entregables y botón.
+   Escritorio: texto a la izquierda y montaje a la derecha. */
 .fbads__grid {
   display: grid;
   gap: var(--space-md);
-  grid-template-areas: 'intro' 'ad' 'details' 'proofs';
+  grid-template-areas: 'intro' 'visual' 'details';
 }
 .fbads__intro {
   grid-area: intro;
@@ -1032,71 +1033,112 @@ html.has-sheet {
   width: 18px;
   height: 18px;
 }
+
+/* Montaje: tres ventanas en diagonal ascendente (abajo a la izquierda → arriba a la derecha).
+   Técnica de abanico: el escenario aporta la perspectiva y el grupo se inclina como un solo plano;
+   cada capa tiene su posición, una inclinación leve y una sombra suave. Todo se mide en cqw
+   (ancho del contenedor), así el conjunto se reduce en proporción en celular sin desbordarse. */
 .fbads__visual {
-  display: contents;
-}
-.fbads__ad {
-  grid-area: ad;
+  grid-area: visual;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 660px;
   justify-self: center;
-  width: min(100%, 340px);
-  margin: 0;
+  min-width: 0;
 }
-.fbads__ad img {
+.fbads__stage {
+  position: relative;
+  height: 84cqw;
+  perspective: 320cqw;
+  perspective-origin: 60% 40%;
+  /* Capturas estáticas: tocar no abre nada */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.fbads__fan {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(-7deg) rotateX(-3deg);
+  transform-origin: 50% 50%;
+}
+.fbads__layer {
+  position: absolute;
+  margin: 0;
+  --shadow: 0 1.6cqw 4cqw rgba(15, 23, 42, 0.16), 0 0.3cqw 0.8cqw rgba(15, 23, 42, 0.08);
+}
+.fbads__layer img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 1px var(--line);
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: max(6px, 1.6cqw);
+  box-shadow: var(--shadow);
 }
-.fbads__ad figcaption,
-.fbads__proof figcaption,
+:root[data-theme='dark'] .fbads__layer {
+  --shadow: 0 1.6cqw 4cqw rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+/* Atrás, abajo a la izquierda: Tiendas Sosa */
+.fbads__layer--sosa {
+  z-index: 1;
+  left: 1cqw;
+  top: 55cqw;
+  width: 53cqw;
+  transform: rotate(-2.5deg);
+}
+/* En medio, más arriba y a la derecha: resultados de SEMSAC */
+.fbads__layer--semsac {
+  z-index: 2;
+  left: 13cqw;
+  top: 38cqw;
+  width: 51cqw;
+  transform: rotate(-1deg);
+}
+/* Adelante, arriba a la derecha: anuncio de SEMSAC */
+.fbads__layer--ad {
+  z-index: 3;
+  left: 63cqw;
+  top: 2cqw;
+  width: 35cqw;
+  transform: rotate(1.5deg);
+  --shadow: 0 2.4cqw 6cqw rgba(15, 23, 42, 0.22), 0 0.4cqw 1cqw rgba(15, 23, 42, 0.1);
+}
+:root[data-theme='dark'] .fbads__layer--ad {
+  --shadow: 0 2.4cqw 6cqw rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+/* Etiquetas en el lado libre de la diagonal: abajo para la ventana de atrás, arriba para la del medio */
+.fbads__tag {
+  position: absolute;
+  z-index: 1;
+  left: 3cqw;
+  padding: 0.45em 0.9em;
+  border-radius: 999px;
+  /* Siempre oscura: va sobre capturas blancas en ambos temas */
+  background: #000;
+  color: #fff;
+  font-size: clamp(10px, 2.5cqw, 13px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 0.6cqw 1.6cqw rgba(15, 23, 42, 0.18);
+}
+.fbads__layer--sosa .fbads__tag {
+  bottom: 0;
+  transform: translateY(50%);
+}
+.fbads__layer--semsac .fbads__tag {
+  top: 0;
+  transform: translateY(-50%);
+}
 .fbads__disclaimer {
+  margin: var(--space-xs) 0 0;
   font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--muted);
 }
-.fbads__ad figcaption {
-  margin-top: 8px;
-  text-align: center;
-}
-.fbads__proof {
-  margin: 0;
-  display: grid;
-  gap: 6px;
-  width: min(100%, 440px);
-}
-.fbads__proof img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 0 0 1px var(--line);
-}
-.fbads__proof figcaption {
-  font-weight: 500;
-  color: var(--fg);
-}
-/* Las dos capturas y la nota, juntas en el área «proofs» */
-.fbads__proof--semsac {
-  grid-area: proofs;
-  align-self: start;
-}
-.fbads__proof--sosa,
-.fbads__disclaimer {
-  grid-area: proofs;
-}
-.fbads__grid {
-  grid-template-rows: auto auto auto auto;
-}
-@media (max-width: 1099px) {
-  /* Apiladas una bajo otra dentro del área */
-  .fbads__grid {
-    grid-template-areas: 'intro' 'ad' 'details' 'proof1' 'proof2' 'note';
-  }
-  .fbads__proof--semsac { grid-area: proof1; }
-  .fbads__proof--sosa { grid-area: proof2; }
-  .fbads__disclaimer { grid-area: note; margin: 0; }
-}
+
 .fbads__details {
   grid-area: details;
   display: grid;
@@ -1140,52 +1182,17 @@ html.has-sheet {
     justify-items: stretch;
   }
 }
-/* Escritorio: texto a la izquierda; anuncio al frente y dos capturas detrás, a la derecha */
 @media (min-width: 1100px) {
   .fbads__grid {
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     grid-template-areas: 'intro visual' 'details visual';
     grid-template-rows: auto 1fr;
     column-gap: var(--space-lg);
+    align-items: start;
   }
   .fbads__visual {
-    grid-area: visual;
-    display: block;
-    position: relative;
-    min-height: 560px;
-  }
-  .fbads__ad {
-    position: relative;
-    z-index: 2;
-    width: 300px;
-    margin: 0;
-    justify-self: start;
-  }
-  .fbads__proof {
-    position: absolute;
-    z-index: 1;
-    right: 0;
-    width: calc(100% - 292px);
-    max-width: 360px;
-  }
-  .fbads__proof--semsac {
-    top: 24px;
-  }
-  .fbads__proof--sosa {
-    top: 230px;
-  }
-  .fbads__disclaimer {
-    position: absolute;
-    right: 0;
-    top: 440px;
-    width: calc(100% - 292px);
-    max-width: 360px;
-    margin: 0;
-  }
-  /* Los textos de las capturas empiezan después del borde del anuncio */
-  .fbads__proof figcaption,
-  .fbads__disclaimer {
-    padding-left: 18px;
+    align-self: center;
+    justify-self: end;
   }
 }
 
@@ -1210,7 +1217,7 @@ html.has-sheet {
   line-height: 1.6;
   color: var(--muted);
 }
-/* «Ver resultado»: abre la publicación original del cliente */
+/* «Ver publicación original»: abre la publicación original del cliente */
 .btn-outline {
   background: transparent;
   color: var(--fg);

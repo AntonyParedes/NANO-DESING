@@ -21,7 +21,7 @@ export const WHATSAPP_GREETING =
  * y «nombre.webp» (portada 540x960). Ninguno se descarga al abrir la página: el <video>
  * se crea solo al tocar «Reproducir». Solo van en /public/videos los videos autorizados,
  * porque todo lo que está en /public queda accesible por URL.
- * `result` es la publicación original que abre el botón «Ver resultado».
+ * `result` es la publicación original que abre el botón «Ver publicación original».
  */
 export const HERO_VIDEO = {
   client: 'SEMSAC',
@@ -129,8 +129,8 @@ export const SOCIAL = {
 /** Objetivos de la landing y servicios disponibles en la cotización. */
 export const SERVICE_GROUPS = [
   {
-    name: 'Promociona un producto, una oferta o una apertura',
-    text: 'Encarga un video o un flyer que deje claro qué ofreces, dónde encontrarte y cómo comprar.',
+    name: 'Una pieza para tu promoción',
+    text: 'Un video o un flyer para una oferta, una apertura o un evento puntual. Te ayudamos con la idea y el texto.',
     services: [
       { id: 'video-publicitario-ia', name: 'Videos publicitarios con IA' },
       { id: 'video-publicitario', name: 'Videos publicitarios' },
@@ -138,16 +138,16 @@ export const SERVICE_GROUPS = [
     ],
   },
   {
-    name: 'Mantén tus redes activas',
-    text: 'Creamos contenido para tus redes y te ayudamos a organizar y gestionar tus publicaciones.',
+    name: 'Contenido y gestión de redes',
+    text: 'Videos para publicar durante el mes y apoyo para organizar y gestionar tus redes.',
     services: [
       { id: 'contenido-redes', name: 'Videos de contenido para redes' },
       { id: 'gestion-redes', name: 'Gestión de redes sociales' },
     ],
   },
   {
-    name: 'Lanza tus anuncios en Facebook e Instagram',
-    text: 'Creamos las piezas, configuramos tus campañas en Meta Ads y hacemos seguimiento.',
+    name: 'Anuncios y lanzamiento de campaña',
+    text: 'Creamos el anuncio, configuramos la campaña en Facebook e Instagram y la lanzamos con el seguimiento acordado.',
     // id interno «meta» se conserva; el enlace lleva a la sección #facebook-ads
     services: [{ id: 'meta', name: 'Facebook Ads', anchor: '#facebook-ads' }],
   },

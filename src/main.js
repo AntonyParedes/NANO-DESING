@@ -148,20 +148,20 @@ if (heroMedia) heroMedia.dataset.tag = HERO_VIDEO.client || '';
 renderMedia(heroMedia, HERO_VIDEO);
 if (heroMedia && HERO_VIDEO.result?.url) heroMedia.after(resultLink(HERO_VIDEO, 'hero__result'));
 
-/* Botón «Ver resultado»: abre la publicación original en otra pestaña */
+/* Botón «Ver publicación original»: abre la publicación original en otra pestaña */
 function resultLink(video, extraClass = '') {
   const wrap = document.createElement('div');
   wrap.className = `result ${extraClass}`.trim();
   wrap.innerHTML = `
     <a class="btn btn-outline work__result" href="${esc(video.result.url)}" target="_blank" rel="noopener"
-       aria-label="Ver resultado: publicación original en ${esc(video.result.network)} (se abre en otra pestaña)">
-       Ver resultado${ICON_EXTERNAL}
+       aria-label="Ver publicación original en ${esc(video.result.network)} (se abre en otra pestaña)">
+       Ver publicación original${ICON_EXTERNAL}
     </a>
     <span class="work__network">Publicado en ${esc(video.result.network)}</span>`;
   return wrap;
 }
 
-/* Trabajos: una tarjeta por video, con «Ver resultado» hacia la publicación original */
+/* Trabajos: una tarjeta por video, con «Ver publicación original» hacia la publicación original */
 const worksList = document.getElementById('works-list');
 if (worksList && VIDEOS.length) {
   VIDEOS.forEach((video) => {
@@ -346,7 +346,7 @@ function renderGoalsSummary() {
   goalsSummary.hidden = goals.length === 0;
 }
 
-// «una oferta o un producto, una apertura o un evento y una campaña de Meta Ads»
+// «una oferta o un producto, una apertura o un evento y una campaña en Facebook e Instagram»
 const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 export function joinList(items) {
   if (items.length <= 1) return items.join('');
@@ -412,7 +412,7 @@ function goalsMessage() {
 
 function renderGoalsRecap() {
   const goals = selectedGoals();
-  // «Una apertura o un evento y una campaña de Meta Ads.»: solo la primera con mayúscula
+  // «Una apertura o un evento y una campaña en Facebook e Instagram.»: solo la primera con mayúscula
   const text = joinList(goals.map((g, i) => (i ? lowerFirst(g) : g)));
   goalsRecap.textContent = goals.length ? `${text}.` : 'Ninguna opción por ahora. Igual puedes cotizar.';
   goalsWa.href = waLink(goalsMessage());
