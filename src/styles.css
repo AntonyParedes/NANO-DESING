@@ -2482,30 +2482,78 @@ html {
   }
 }
 
-/* Franja ilustrada al final: ancho completo, altura reservada, sin recibir toques */
-:root[data-temporada='navidad'] .navidad-strip {
+/* Escena navideña al final del pie (SVG en el HTML). Lomas de borde a borde;
+   el grupo de objetos centrado y con tamaño máximo; fondo transparente encima. */
+:root[data-temporada='navidad'] .site-footer {
+  padding-bottom: 0;
+}
+:root[data-temporada='navidad'] .navidad-scene {
+  --loma-fondo: #d8e4d2;
+  --loma-frente: #c6d7c0;
+  --loma-borde: #9fb59a;
   display: block;
-  margin-top: var(--space-lg);
+  position: relative;
+  margin-top: var(--space-md);
   pointer-events: none;
 }
-.navidad-strip picture,
-.navidad-strip img {
+:root[data-theme='dark'][data-temporada='navidad'] .navidad-scene {
+  --loma-fondo: #1d2820;
+  --loma-frente: #243228;
+  --loma-borde: #3c5142;
+}
+.navidad-scene__hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--ground-h, 6px);
   display: block;
   width: 100%;
+  height: 58%;
+}
+/* Contorno fino solo en las crestas (sin línea en la base) */
+.navidad-scene .loma-cresta {
+  fill: none;
+  stroke: var(--loma-borde);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.loma--fondo {
+  fill: var(--loma-fondo);
+}
+.loma--frente {
+  fill: var(--loma-frente);
+}
+.navidad-scene__objects {
+  position: relative;
+  display: block;
+  width: min(100% - 24px, 860px);
   height: auto;
+  aspect-ratio: 780 / 130;
+  margin-inline: auto;
+  overflow: visible;
 }
-.navidad-strip img {
-  aspect-ratio: 1600 / 268;
+.navidad-scene__objects .ink {
+  stroke: #3a2e28;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
 }
-@media (max-width: 639px) {
-  .navidad-strip img {
-    aspect-ratio: 1020 / 335;
+.navidad-scene__ground {
+  height: var(--ground-h, 6px);
+  background: var(--loma-frente);
+}
+/* Celular y tableta: el suelo sigue bajo el dock y el WhatsApp flotante (12 + dock + 12 + 56 px),
+   así los dibujos quedan por encima del botón y se ven completos */
+@media (max-width: 1023px) {
+  :root[data-temporada='navidad'] .navidad-scene {
+    --ground-h: calc(var(--dock-h) + 92px + env(safe-area-inset-bottom));
   }
 }
-/* Las colinas se apoyan directamente sobre el pie */
-:root[data-temporada='navidad'] .navidad-strip + .wa-float + .site-footer,
-:root[data-temporada='navidad'] .navidad-strip ~ .site-footer {
-  margin-top: 0;
+/* Escritorio: el grupo no llega a la esquina del WhatsApp flotante (60 px + margen) */
+@media (min-width: 1024px) {
+  .navidad-scene__objects {
+    width: min(100% - 2 * (var(--margin) + 76px), 860px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

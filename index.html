@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Temporada: data-temporada="navidad" muestra las luces de la portada y la franja navideña.
-     Para retirarlas al terminar la temporada, borra este atributo (y, si quieres, /public/navidad). -->
+<!-- Temporada: data-temporada="navidad" muestra las luces de la portada y la escena navideña del pie.
+     Para retirarlas al terminar la temporada, borra este atributo. -->
 <html lang="es-PE" data-theme="light" data-temporada="navidad">
   <head>
     <meta charset="UTF-8" />
@@ -492,14 +492,6 @@
       </section>
     </main>
 
-    <!-- Navidad: franja ilustrada antes del pie (decorativa). Escritorio panorámico, celular recortado. -->
-    <div class="navidad-strip temporada-navidad" aria-hidden="true">
-      <picture>
-        <source media="(max-width: 639px)" srcset="/navidad/navidad-celular.webp" width="1020" height="335" />
-        <img src="/navidad/navidad-escritorio.webp" alt="" width="1600" height="268" loading="lazy" decoding="async" />
-      </picture>
-    </div>
-
     <nav class="dock" id="dock" aria-label="Accesos rápidos" data-visible="false">
       <a class="dock__item" href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
       <a class="dock__item" href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
@@ -529,6 +521,77 @@
         </ul>
         <p class="muted site-footer__legal">© <span id="year">2026</span> NANO DESIGN. Todos los derechos reservados.</p>
       </div>
+        <!-- Navidad: escena original en SVG, último elemento del pie (decorativa).
+             Las lomas se estiran de borde a borde; los objetos se escalan sin deformarse. -->
+        <div class="navidad-scene temporada-navidad" aria-hidden="true">
+          <svg class="navidad-scene__hills" viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+            <path class="loma loma--fondo" d="M0 46C240 16 480 70 720 40S1200 12 1440 34V100H0Z" />
+            <path class="loma loma--frente" d="M0 70C260 52 520 86 780 66S1260 50 1440 62V100H0Z" />
+            <path class="loma-cresta" d="M0 46C240 16 480 70 720 40S1200 12 1440 34" />
+            <path class="loma-cresta" d="M0 70C260 52 520 86 780 66S1260 50 1440 62" />
+          </svg>
+          <svg class="navidad-scene__objects" viewBox="0 0 780 130" focusable="false">
+            <!-- Casita izquierda con flores -->
+            <g transform="translate(52 118)">
+              <path class="ink" d="M-14 0V-34" fill="none" />
+              <g fill="#b3305a" class="ink"><circle cx="-18" cy="-40" r="5" /><circle cx="-8" cy="-48" r="5" /><circle cx="-20" cy="-54" r="5" /></g>
+              <rect class="ink" x="0" y="-50" width="84" height="50" fill="#f4ead6" />
+              <rect class="ink" x="0" y="-14" width="84" height="14" fill="#c94c3c" />
+              <polygon class="ink" points="-8,-48 12,-72 72,-72 92,-48" fill="#cc6a3c" />
+              <rect class="ink" x="36" y="-30" width="14" height="30" fill="#3f6b4a" />
+              <rect class="ink" x="10" y="-40" width="14" height="12" fill="#e6b84a" />
+              <rect class="ink" x="60" y="-40" width="14" height="12" fill="#e6b84a" />
+            </g>
+            <!-- Mototaxi -->
+            <g transform="translate(176 118)">
+              <path class="ink" d="M0 -14Q0 -58 36 -58H70Q92 -58 94 -36V-14Z" fill="#c8463c" />
+              <path class="ink" d="M18 -48H44V-24H12Q12 -44 18 -48Z" fill="#f4ead6" />
+              <rect class="ink" x="22" y="-24" width="24" height="12" fill="#7a4a32" />
+              <path class="ink" d="M54 -50H70Q82 -50 85 -34V-30H54Z" fill="#f4ead6" />
+              <circle class="ink" cx="88" cy="-24" r="5" fill="#e6b84a" />
+              <circle class="ink" cx="18" cy="-8" r="10" fill="#3b3b3b" /><circle cx="18" cy="-8" r="3.5" fill="#c9c9c9" />
+              <circle class="ink" cx="76" cy="-8" r="10" fill="#3b3b3b" /><circle cx="76" cy="-8" r="3.5" fill="#c9c9c9" />
+            </g>
+            <!-- Árbol de Navidad -->
+            <g transform="translate(320 118)">
+              <rect class="ink" x="-6" y="-14" width="12" height="14" fill="#7a4a32" />
+              <polygon class="ink" points="-32,-14 32,-14 0,-58" fill="#3f6b4a" />
+              <polygon class="ink" points="-26,-40 26,-40 0,-80" fill="#3f6b4a" />
+              <polygon class="ink" points="-18,-62 18,-62 0,-96" fill="#3f6b4a" />
+              <g><circle cx="-14" cy="-22" r="3.5" fill="#e6b84a" /><circle cx="12" cy="-28" r="3.5" fill="#c8463c" /><circle cx="-8" cy="-50" r="3.5" fill="#c8463c" /><circle cx="10" cy="-52" r="3.5" fill="#e6b84a" /><circle cx="-2" cy="-74" r="3" fill="#e6b84a" /></g>
+              <polygon class="ink" points="0,-112 3.5,-104 12,-103 5.5,-97.5 7.5,-89 0,-93.5 -7.5,-89 -5.5,-97.5 -12,-103 -3.5,-104" fill="#e6b84a" />
+            </g>
+            <!-- Panetón con tajada -->
+            <g transform="translate(446 118)">
+              <path class="ink" d="M-32 -38Q-34 -76 0 -76Q34 -76 32 -38Z" fill="#e9c45a" />
+              <rect class="ink" x="-30" y="-38" width="60" height="38" fill="#c8463c" />
+              <path d="M-24 -14h8v-7h8v7h8v-7h8v7h8v-7h8v7" fill="none" stroke="#f4ead6" stroke-width="2.5" stroke-linejoin="round" />
+              <g><circle cx="-16" cy="-56" r="3" fill="#3f6b4a" /><circle cx="2" cy="-64" r="3" fill="#c8463c" /><circle cx="16" cy="-52" r="3" fill="#3f6b4a" /><circle cx="-4" cy="-46" r="3" fill="#c8463c" /></g>
+              <polygon class="ink" points="28,0 60,0 52,-30" fill="#f0d97c" />
+              <circle cx="46" cy="-9" r="2.5" fill="#c8463c" /><circle cx="52" cy="-17" r="2.5" fill="#3f6b4a" />
+            </g>
+            <!-- Vaso de chocolatada -->
+            <g transform="translate(566 118)">
+              <path d="M-2 -56q7 -6 0 -12t0 -12" fill="none" stroke="#3a2e28" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M20 -38Q38 -36 35 -22Q32 -12 18 -14" fill="none" stroke="#3a2e28" stroke-width="7" stroke-linecap="round" />
+              <path d="M20 -38Q38 -36 35 -22Q32 -12 18 -14" fill="none" stroke="#f4ead6" stroke-width="3" stroke-linecap="round" />
+              <path class="ink" d="M-21 -46H21L17 -4Q16 0 12 0H-12Q-16 0 -17 -4Z" fill="#f4ead6" />
+              <path d="M-18 -36H18L15.5 -7H-15.5Z" fill="#7a4a32" />
+            </g>
+            <!-- Casita derecha con maceta -->
+            <g transform="translate(650 118)">
+              <rect class="ink" x="0" y="-50" width="80" height="50" fill="#e6b84a" />
+              <rect class="ink" x="0" y="-13" width="80" height="13" fill="#3f6b4a" />
+              <polygon class="ink" points="-8,-48 12,-72 68,-72 88,-48" fill="#cc6a3c" />
+              <rect class="ink" x="33" y="-30" width="14" height="30" fill="#3f6b4a" />
+              <rect class="ink" x="9" y="-40" width="14" height="12" fill="#f4ead6" />
+              <rect class="ink" x="57" y="-40" width="14" height="12" fill="#f4ead6" />
+              <g fill="#3f6b4a" class="ink"><ellipse cx="98" cy="-30" rx="4" ry="11" transform="rotate(-25 98 -30)" /><ellipse cx="108" cy="-32" rx="4" ry="11" transform="rotate(22 108 -32)" /></g>
+              <path class="ink" d="M93 -18H113L110 0H96Z" fill="#cc6a3c" />
+            </g>
+          </svg>
+          <div class="navidad-scene__ground"></div>
+        </div>
     </footer>
   </body>
 </html>
