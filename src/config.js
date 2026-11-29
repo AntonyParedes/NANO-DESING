@@ -129,8 +129,8 @@ export const SOCIAL = {
 /** Objetivos de la landing y servicios disponibles en la cotización. */
 export const SERVICE_GROUPS = [
   {
-    name: 'Anunciar un producto, oferta o apertura',
-    text: 'Videos y flyers que presentan tu oferta con claridad en Facebook, Instagram y las pantallas de tus sedes.',
+    name: 'Promociona un producto, una oferta o una apertura',
+    text: 'Encarga un video o un flyer que deje claro qué ofreces, dónde encontrarte y cómo comprar.',
     services: [
       { id: 'video-publicitario-ia', name: 'Videos publicitarios con IA' },
       { id: 'video-publicitario', name: 'Videos publicitarios' },
@@ -138,16 +138,16 @@ export const SERVICE_GROUPS = [
     ],
   },
   {
-    name: 'Mantener activas tus redes',
-    text: 'Contenido constante para todas tus sedes y la gestión de tus publicaciones.',
+    name: 'Mantén tus redes activas',
+    text: 'Creamos contenido para tus redes y te ayudamos a organizar y gestionar tus publicaciones.',
     services: [
       { id: 'contenido-redes', name: 'Videos de contenido para redes' },
       { id: 'gestion-redes', name: 'Gestión de redes sociales' },
     ],
   },
   {
-    name: 'Gestionar tus anuncios en Meta',
-    text: 'Configuramos y seguimos tus campañas en Facebook e Instagram con las piezas que producimos.',
+    name: 'Lanza tus anuncios en Facebook e Instagram',
+    text: 'Creamos las piezas, configuramos tus campañas en Meta Ads y hacemos seguimiento.',
     services: [{ id: 'meta', name: 'Meta Ads' }],
   },
 ];
