@@ -2393,7 +2393,7 @@ html {
 /* Luces bajo la navegación: cable festoneado y focos pequeños (solo CSS) */
 :root[data-temporada='navidad'] .hero {
   position: relative;
-  padding-top: calc(var(--space-md) + 18px);
+  padding-top: calc(var(--space-md) + 36px);
 }
 :root[data-temporada='navidad'] .garland {
   --cable: color-mix(in srgb, var(--fg) 45%, transparent);
@@ -2403,10 +2403,22 @@ html {
   right: 0;
   z-index: 1;
   display: flex;
-  height: 22px;
+  height: 40px;
   padding-inline: 4px;
   overflow: hidden;
   pointer-events: none;
+  /* Tramos visibles: 10 en celular, 16 en tableta, 24 en escritorio */
+  --tramos: 24;
+}
+@media (max-width: 639px) {
+  :root[data-temporada='navidad'] .garland {
+    --tramos: 10;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root[data-temporada='navidad'] .garland {
+    --tramos: 16;
+  }
 }
 .garland__seg {
   position: relative;
@@ -2470,6 +2482,106 @@ html {
     box-shadow: none;
   }
 }
+/* Adornos colgados de una unión del cable (k = número de la unión) */
+.garland__hang {
+  --k: 1;
+  --hilo: 10px;
+  position: absolute;
+  top: 0;
+  left: calc(4px + (100% - 8px) * var(--k) / var(--tramos));
+  width: 0;
+  height: 0;
+}
+.garland__hang::before {
+  content: '';
+  position: absolute;
+  left: -0.5px;
+  top: 0;
+  width: 1px;
+  height: var(--hilo);
+  background: var(--cable);
+}
+.garland__esfera {
+  position: absolute;
+  left: -4px;
+  top: var(--hilo);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--esfera) 55%, #fff) 0 18%, var(--esfera) 55%);
+  box-shadow: inset 0 0 0 0.75px color-mix(in srgb, var(--esfera) 70%, #000);
+}
+.garland__esfera::before {
+  content: '';
+  position: absolute;
+  left: 2.5px;
+  top: -2px;
+  width: 3px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: #c9a24a;
+}
+.garland__hang--granate {
+  --k: 6;
+  --hilo: 9px;
+  --esfera: #8e2436;
+}
+.garland__hang--ambar {
+  --k: 14;
+  --hilo: 13px;
+  --esfera: #e3a531;
+}
+.garland__hang--estrella {
+  --k: 22;
+  --hilo: 11px;
+}
+.garland__estrella {
+  position: absolute;
+  left: -9px;
+  top: calc(var(--hilo) - 1px);
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  fill: #e8b93e;
+  stroke: #9a6a14;
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgba(255, 196, 92, 0.75));
+  animation: estrella-brillo 4.5s ease-in-out infinite;
+}
+@keyframes estrella-brillo {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 3px rgba(255, 196, 92, 0.75));
+  }
+  50% {
+    filter: drop-shadow(0 0 6px rgba(255, 196, 92, 0.95));
+  }
+}
+@media (max-width: 639px) {
+  /* Celular: la estrella y una esfera */
+  .garland__hang--granate {
+    --k: 3;
+  }
+  .garland__hang--ambar {
+    display: none;
+  }
+  .garland__hang--estrella {
+    --k: 9;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .garland__hang--granate {
+    --k: 4;
+  }
+  .garland__hang--ambar {
+    --k: 10;
+  }
+  .garland__hang--estrella {
+    --k: 15;
+  }
+}
+
 /* Celular: menos focos (10) para que la guirnalda se lea y ocupe poco */
 @media (max-width: 639px) {
   .garland__seg:nth-child(n + 11) {
@@ -2560,5 +2672,10 @@ html {
   .garland__bulb {
     animation: none !important;
     opacity: 1;
+  }
+  /* Brillo cálido fijo */
+  .garland__estrella {
+    animation: none;
+    filter: drop-shadow(0 0 4px rgba(255, 196, 92, 0.85));
   }
 }
