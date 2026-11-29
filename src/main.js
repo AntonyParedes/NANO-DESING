@@ -563,14 +563,14 @@ if (CLIENTS.length) {
 /* ---------- Sección activa en menú, navegación y dock ---------- */
 
 const spyLinks = [...document.querySelectorAll('[data-spy]')];
-const spySections = ['inicio', 'videos', 'flyers', 'servicios', 'facebook-ads', 'cotizacion'].map((id) => document.getElementById(id));
+const spySections = document.querySelectorAll('#inicio, #videos, #flyers, #facebook-ads, #servicios, #cotizacion');
 let currentSpy = '';
 // La sección activa es la que cruza una línea al 40 % de la altura de la pantalla.
 function updateSpy() {
   const line = window.innerHeight * 0.4;
   let current = 'inicio';
   spySections.forEach((sec) => {
-    if (sec && sec.getBoundingClientRect().top <= line) current = sec.id;
+    if (!sec.hidden && sec.getBoundingClientRect().top <= line) current = sec.id;
   });
   if (current === currentSpy) return;
   currentSpy = current;
