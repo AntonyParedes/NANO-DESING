@@ -1189,6 +1189,183 @@ html.has-sheet {
     justify-self: stretch;
   }
 }
+/* ---------- Cierre: «Hagamos que tu próxima promoción se vea bien» ---------- */
+/* Celular primero: título, texto y botón arriba; el radar decorativo al final. */
+.closing {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-sm);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+.closing__copy {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  min-width: 0;
+}
+.closing__copy .eyebrow {
+  margin-bottom: 0;
+}
+.closing__toggle {
+  justify-self: start;
+  margin-top: var(--space-xs);
+}
+.closing__chevron {
+  transition: transform 0.25s var(--ease);
+}
+.closing__toggle[aria-expanded='true'] .closing__chevron {
+  transform: rotate(180deg);
+}
+/* Formulario general desplegado bajo el botón */
+.closing__panel {
+  margin-top: var(--space-xs);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+@media (max-width: 639px) {
+  .closing__toggle {
+    justify-self: stretch;
+  }
+}
+@media (min-width: 640px) {
+  .closing {
+    padding: var(--space-lg);
+  }
+}
+@media (min-width: 1024px) {
+  .closing {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+  /* Con el formulario cerrado queda centrado junto al texto; al abrirlo se mantiene arriba */
+  .radar {
+    align-self: center;
+  }
+  .closing:has(.closing__panel:not([hidden])) .radar {
+    align-self: start;
+  }
+}
+
+/* Radar propio de NANO DESIGN: anillos, barrido lento, pulso y puntos de luz */
+.radar {
+  position: relative;
+  width: min(100%, 300px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  color: var(--fg);
+  pointer-events: none;
+  user-select: none;
+}
+@media (min-width: 1024px) {
+  .radar {
+    width: min(100%, 420px);
+  }
+}
+.radar__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.radar__grid {
+  stroke-opacity: 0.16;
+  stroke-width: 1;
+}
+.radar__grid circle:first-child {
+  stroke-opacity: 0.32;
+}
+.radar__ticks {
+  stroke-opacity: 0.5;
+  stroke-width: 1.5;
+}
+.radar__sweep {
+  transform-origin: 200px 200px;
+  animation: radar-giro 9s linear infinite;
+}
+.radar__pulse {
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-origin: 200px 200px;
+  animation: radar-pulso 6s ease-out infinite;
+}
+.radar__dot {
+  opacity: 0.35;
+  animation: radar-punto 3.6s ease-in-out infinite;
+}
+.radar__dot:nth-child(2) { animation-delay: -0.8s; }
+.radar__dot:nth-child(3) { animation-delay: -1.7s; }
+.radar__dot:nth-child(4) { animation-delay: -2.4s; }
+.radar__dot:nth-child(5) { animation-delay: -3s; }
+.radar__core {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 26%;
+  height: 26%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 10px color-mix(in srgb, var(--fg) 6%, transparent);
+}
+.radar__iso {
+  width: 62%;
+  height: auto;
+}
+.radar__iso--night,
+:root[data-theme='dark'] .radar__iso--day {
+  display: none;
+}
+:root[data-theme='dark'] .radar__iso--night {
+  display: block;
+}
+@keyframes radar-giro {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes radar-pulso {
+  0% {
+    transform: scale(0.32);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+@keyframes radar-punto {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* Movimiento reducido: radar estático (barrido fijo y puntos visibles) */
+@media (prefers-reduced-motion: reduce) {
+  .radar__sweep,
+  .radar__pulse,
+  .radar__dot,
+  .closing__chevron {
+    animation: none;
+    transition: none;
+  }
+  .radar__sweep {
+    transform: rotate(-35deg);
+  }
+  .radar__dot {
+    opacity: 0.8;
+  }
+}
+
 .quote__card {
   padding: var(--space-md) var(--space-sm);
 }

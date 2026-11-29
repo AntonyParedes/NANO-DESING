@@ -233,13 +233,39 @@ servicesList.addEventListener('click', (e) => {
   serviceSelect.value = id;
   markService(id);
   clearError('servicio');
-  document.getElementById('cotizacion').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-  setTimeout(() => document.getElementById('negocio').focus({ preventScroll: true }), reduceMotion.matches ? 0 : 450);
+  // Abre el formulario del cierre con el servicio ya elegido.
+  openQuotePanel({ scroll: 'start' });
 });
 
 serviceSelect.addEventListener('change', () => markService(serviceSelect.value));
 
 const form = document.getElementById('quote-form');
+
+/* Cierre: «Cotizar mi proyecto» despliega el formulario general debajo del botón.
+   Lo escrito se conserva al cerrar y volver a abrir (solo se oculta). */
+const quoteToggle = document.getElementById('quote-toggle');
+const quotePanel = document.getElementById('quote-panel');
+function quoteFocusTarget() {
+  if (form.hidden) return document.getElementById('wa-message');
+  return ['negocio', 'servicio', 'promocion'].map((id) => document.getElementById(id)).find((el) => !el.value.trim()) || document.getElementById('negocio');
+}
+function openQuotePanel({ scroll = 'nearest' } = {}) {
+  quotePanel.hidden = false;
+  quoteToggle.setAttribute('aria-expanded', 'true');
+  const target = quoteFocusTarget();
+  if (scroll === 'start') {
+    quotePanel.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    setTimeout(() => target.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 450);
+  } else {
+    quotePanel.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+    target.focus({ preventScroll: true });
+  }
+}
+function closeQuotePanel() {
+  quotePanel.hidden = true;
+  quoteToggle.setAttribute('aria-expanded', 'false');
+}
+quoteToggle.addEventListener('click', () => (quotePanel.hidden ? openQuotePanel() : closeQuotePanel()));
 const preview = document.getElementById('wa-preview');
 const waMessage = document.getElementById('wa-message');
 const waSend = document.getElementById('wa-send');
@@ -721,6 +747,8 @@ if (draft) {
     renderGoalsSummary();
   }
   markService(serviceSelect.value);
+  quotePanel.hidden = false;
+  quoteToggle.setAttribute('aria-expanded', 'true');
   requestAnimationFrame(() => document.getElementById('cotizacion').scrollIntoView({ block: 'start' }));
 } else if (performance.getEntriesByType('navigation')[0]?.type === 'reload' || !location.hash) {
   // Al recargar sin nada pendiente: siempre arriba y sin el #sección en la dirección.

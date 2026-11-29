@@ -348,18 +348,22 @@
         </div>
       </section>
 
+      <!-- Cierre: texto y botón a la izquierda, radar decorativo a la derecha (en celular, el radar va al final).
+           «Cotizar mi proyecto» despliega aquí mismo el formulario general. -->
       <section class="section quote" id="cotizacion" aria-labelledby="cotizacion-title">
-        <div class="container quote__grid">
-          <div class="quote__intro">
-            <p class="eyebrow">Cotización</p>
-            <h2 id="cotizacion-title">Cuéntanos qué quieres promocionar</h2>
-            <a class="btn btn-primary quote__wa" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
-              Escribir por WhatsApp
-              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-          </div>
+        <div class="container">
+          <div class="closing">
+            <div class="closing__copy">
+              <p class="eyebrow">Cotización</p>
+              <h2 id="cotizacion-title">Hagamos que tu próxima promoción se vea bien</h2>
+              <p class="lead">Cuéntanos qué quieres dar a conocer. Te ayudamos a elegir las piezas y acordamos el precio y la fecha antes de empezar.</p>
+              <button class="btn btn-primary btn-block-mobile closing__toggle" type="button" id="quote-toggle"
+                      aria-expanded="false" aria-controls="quote-panel">
+                Cotizar mi proyecto
+                <svg class="icon icon--sm closing__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
 
-          <div class="card quote__card">
+          <div class="quote__card closing__panel" id="quote-panel" hidden>
             <form class="form" id="quote-form" novalidate>
               <!-- Resumen de «¿Qué quieres dar a conocer?»: se actualiza al marcar o desmarcar -->
               <div class="goals-summary" id="goals-summary" hidden>
@@ -410,6 +414,49 @@
               <p class="pending-note" data-pending="whatsapp" hidden>
                 Número comercial pendiente: WhatsApp te pedirá elegir el chat de destino.
               </p>
+            </div>
+          </div>
+            </div>
+
+            <!-- Radar propio de NANO DESIGN (decorativo). SVG + CSS, sin dependencias. -->
+            <div class="radar" aria-hidden="true">
+              <svg class="radar__svg" viewBox="0 0 400 400" focusable="false">
+                <defs>
+                  <linearGradient id="radar-beam" gradientUnits="userSpaceOnUse" x1="200" y1="40" x2="70" y2="125">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.38" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                  <radialGradient id="radar-glow" cx="200" cy="200" r="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.14" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="200" cy="200" r="120" fill="url(#radar-glow)" />
+                <g class="radar__grid" fill="none" stroke="currentColor">
+                  <circle cx="200" cy="200" r="190" />
+                  <circle cx="200" cy="200" r="146" />
+                  <circle cx="200" cy="200" r="102" />
+                  <circle cx="200" cy="200" r="60" />
+                  <path d="M200 10v380M10 200h380" />
+                  <path class="radar__ticks" d="M200 10v10M200 380v10M10 200h10M380 200h10" />
+                </g>
+                <circle class="radar__pulse" cx="200" cy="200" r="190" fill="none" stroke="currentColor" />
+                <g class="radar__sweep">
+                  <path d="M200 200 L200 10 A190 190 0 0 0 54.4 77.9 Z" fill="url(#radar-beam)" />
+                  <path d="M200 200 L200 10" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" />
+                </g>
+                <g class="radar__dots" fill="currentColor">
+                  <circle class="radar__dot" cx="128" cy="96" r="4" />
+                  <circle class="radar__dot" cx="300" cy="140" r="3" />
+                  <circle class="radar__dot" cx="270" cy="300" r="4" />
+                  <circle class="radar__dot" cx="96" cy="262" r="3" />
+                  <circle class="radar__dot" cx="214" cy="352" r="2.5" />
+                </g>
+              </svg>
+              <span class="radar__core">
+                <img class="radar__iso radar__iso--day" src="/brand/isotipo-degradado-negro-160.png" alt="" width="160" height="167" loading="lazy" decoding="async" />
+                <img class="radar__iso radar__iso--night" src="/brand/isotipo-degradado-blanco-160.png" alt="" width="160" height="167" loading="lazy" decoding="async" />
+              </span>
             </div>
           </div>
         </div>
