@@ -239,6 +239,16 @@ servicesList.addEventListener('click', (e) => {
 
 serviceSelect.addEventListener('change', () => markService(serviceSelect.value));
 
+// Accesos del menú inferior que reutilizan un enlace de Servicios (p. ej. «Meta Ads»).
+document.querySelectorAll('[data-dock-service]').forEach((link) =>
+  link.addEventListener('click', (e) => {
+    const target = servicesList.querySelector(`[data-select-service="${link.dataset.dockService}"]`);
+    if (!target) return;
+    e.preventDefault();
+    target.click();
+  }),
+);
+
 const form = document.getElementById('quote-form');
 
 /* Cierre: «Cotizar mi proyecto» despliega el formulario general debajo del botón.

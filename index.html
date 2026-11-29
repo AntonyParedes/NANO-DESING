@@ -5,19 +5,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>NANO DESIGN · Videos publicitarios con IA para tus locales</title>
-    <meta
-      name="description"
-      content="Creamos videos publicitarios con IA para anunciar ofertas, lanzar productos y promocionar aperturas en todos tus locales. Cotiza por WhatsApp."
-    />
+    <title>NANO DESIGN | Diseño, contenido y publicidad digital</title>
+    <meta name="description" content="Creamos videos y flyers, gestionamos redes sociales y hacemos campañas en Facebook e Instagram para negocios e instituciones." />
     <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
-    <meta property="og:title" content="NANO DESIGN · Videos publicitarios con IA" />
-    <meta property="og:description" content="Tu próxima promoción, en video para todos tus locales." />
-    <meta property="og:image" content="/brand/icon-512.png" />
+    <!-- Vista previa al compartir (WhatsApp, Facebook, X). La imagen va en URL absoluta del dominio público. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NANO DESIGN" />
+    <meta property="og:url" content="https://nano-design-peru.vercel.app/" />
+    <meta property="og:title" content="NANO DESIGN | Diseño, contenido y publicidad digital" />
+    <meta property="og:description" content="Creamos videos y flyers, gestionamos redes sociales y hacemos campañas en Facebook e Instagram para negocios e instituciones." />
+    <meta property="og:image" content="https://nano-design-peru.vercel.app/og-image.png" />
+    <meta property="og:image:secure_url" content="https://nano-design-peru.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo de NANO DESIGN" />
     <meta property="og:locale" content="es_PE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NANO DESIGN | Diseño, contenido y publicidad digital" />
+    <meta name="twitter:description" content="Creamos videos y flyers, gestionamos redes sociales y hacemos campañas en Facebook e Instagram para negocios e instituciones." />
+    <meta name="twitter:image" content="https://nano-design-peru.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Logotipo de NANO DESIGN" />
     <script>
       // Al recargar, la página vuelve al inicio (el navegador no restaura el scroll).
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -500,7 +511,10 @@
 
     <nav class="dock" id="dock" aria-label="Accesos rápidos" data-visible="false">
       <a class="dock__item" href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg><span>Videos</span></a>
+      <a class="dock__item" href="#flyers" data-spy="flyers"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Flyers</span></a>
       <a class="dock__item" href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
+      <!-- Reutiliza el enlace «Meta Ads» de Servicios: abre la cotización con Meta Ads elegido -->
+      <a class="dock__item" href="#servicios" data-dock-service="meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2l6 4V5L7 9H5a1 1 0 0 0-1 1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5M19 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Meta Ads</span></a>
       <a class="dock__item" href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 12h5M10 15.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Cotizar</span></a>
     </nav>
 
@@ -530,6 +544,7 @@
         <!-- Navidad: escena original en SVG, último elemento del pie (decorativa).
              Las lomas se estiran de borde a borde; los objetos se escalan sin deformarse. -->
         <div class="navidad-scene temporada-navidad" aria-hidden="true">
+          <div class="navidad-scene__stage">
           <svg class="navidad-scene__hills" viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
             <path class="loma loma--fondo" d="M0 46C240 16 480 70 720 40S1200 12 1440 34V100H0Z" />
             <path class="loma loma--frente" d="M0 70C260 52 520 86 780 66S1260 50 1440 62V100H0Z" />
@@ -596,6 +611,7 @@
               <path class="ink" d="M93 -18H113L110 0H96Z" fill="#cc6a3c" />
             </g>
           </svg>
+          </div>
           <div class="navidad-scene__ground"></div>
         </div>
     </footer>
