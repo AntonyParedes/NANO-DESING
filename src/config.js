@@ -33,8 +33,17 @@ export const HERO_VIDEO = {
   result: { network: 'Facebook', url: 'https://www.facebook.com/reel/971902435723094' },
 };
 
-// SEMSAC no se repite aquí: ya está en la portada (HERO_VIDEO) con su «Ver resultado».
 export const VIDEOS = [
+  {
+    client: 'SEMSAC',
+    title: 'Del campo al pedido por WhatsApp',
+    text: 'La semilla en acción y el número para pedir con envío a todo el Perú.',
+    src: '/videos/semsac-maiz-inia-619.mp4',
+    poster: '/videos/semsac-maiz-inia-619.webp',
+    duration: '0:45',
+    aspect: '9:16',
+    result: { network: 'Facebook', url: 'https://www.facebook.com/reel/971902435723094' },
+  },
   {
     client: 'Plaza Móvil',
     title: 'Una tendencia que lleva a la tienda',
@@ -54,6 +63,60 @@ export const VIDEOS = [
     duration: '1:32',
     aspect: '9:16',
     result: { network: 'Facebook', url: 'https://www.facebook.com/reel/1464132809144888' },
+  },
+  {
+    client: 'Plaza Móvil',
+    title: 'Campaña de Halloween',
+    text: 'Celulares en escenas de Halloween creadas con IA que cierran con la tienda y su mensaje.',
+    src: '/videos/plaza-movil-halloween.mp4',
+    poster: '/videos/plaza-movil-halloween.webp',
+    duration: '0:39',
+    aspect: '9:16',
+  },
+  {
+    client: 'Plaza Móvil',
+    title: 'Fiestas Patrias en la tienda',
+    text: 'Un saludo por Fiestas Patrias grabado entre los stands y firmado por la marca.',
+    src: '/videos/plaza-movil-fiestas-patrias.mp4',
+    poster: '/videos/plaza-movil-fiestas-patrias.webp',
+    duration: '0:31',
+    aspect: '9:16',
+  },
+  {
+    client: 'Plaza Móvil',
+    title: 'Contenido para redes del local',
+    text: 'Escenas con el equipo y los clientes para mantener activas las redes de la tienda.',
+    src: '/videos/plaza-movil-contenido.mp4',
+    poster: '/videos/plaza-movil-contenido.webp',
+    duration: '0:32',
+    aspect: '9:16',
+  },
+  {
+    client: 'Plaza Móvil',
+    title: 'Otra tendencia, de la calle a la tienda',
+    text: 'Una tendencia de redes que recorre la ciudad y termina en los stands.',
+    src: '/videos/plaza-movil-trend.mp4',
+    poster: '/videos/plaza-movil-trend.webp',
+    duration: '0:55',
+    aspect: '9:16',
+  },
+  {
+    client: 'Tiendas de Productos Naturales Sosa',
+    title: 'Trío de la Salud',
+    text: 'Una presentadora habla a cámara y cierra con envíos a todo el Perú y el WhatsApp para pedir.',
+    src: '/videos/sosa-trio-de-la-salud.mp4',
+    poster: '/videos/sosa-trio-de-la-salud.webp',
+    duration: '0:42',
+    aspect: '9:16',
+  },
+  {
+    client: 'Tiendas de Productos Naturales Sosa',
+    title: 'Inkavit, del cansancio a la energía',
+    text: 'Presenta el producto con escenas creadas con IA y cierra con envíos y el WhatsApp para pedir.',
+    src: '/videos/sosa-inkavit.mp4',
+    poster: '/videos/sosa-inkavit.webp',
+    duration: '0:56',
+    aspect: '9:16',
   },
 ];
 
@@ -138,28 +201,6 @@ export const RUBROS = [
 ];
 export const FLYERS_PREVIEW = 6;
 
-/**
- * Ejemplos por necesidad (entrada al portafolio, #portafolio). Cada uno usa un flyer de FLYERS
- * y deja de mostrarse en la galería para no repetir la pieza. El texto describe lo que la pieza
- * muestra de verdad (revisado contra cada flyer).
- */
-export const EXAMPLES = [
-  {
-    need: 'Anunciar una apertura',
-    text: 'Un flyer para contar qué vende la tienda, el día y la hora de la apertura y dónde queda.',
-    flyer: 'georgina-libreria-apertura',
-  },
-  {
-    need: 'Promocionar una oferta',
-    text: 'Una pieza para presentar el combo, su precio y cómo pedirlo por delivery.',
-    flyer: 'fox-chicken-super-promo',
-  },
-  {
-    need: 'Difundir un evento',
-    text: 'Un flyer para comunicar la fecha, el lugar y quiénes pueden participar.',
-    flyer: 'quichuay-concurso-gastronomico',
-  },
-];
 
 const flyer = (file, client, title, rubro, w, h) => ({ file, client, title, rubro, w, h });
 

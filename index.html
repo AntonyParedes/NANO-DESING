@@ -268,16 +268,16 @@
         </div>
       </section>
 
-      <!-- Entrada al portafolio: ejemplos por necesidad (EXAMPLES en src/config.js). Cada pieza
-           sale de su galería para no repetirse; abre el mismo visor de flyers. -->
-      <section class="section portfolio" id="portafolio" aria-labelledby="portafolio-title">
+      <section class="section" id="flyers" aria-labelledby="flyers-title" hidden>
         <div class="container">
           <header class="section-head">
-            <p class="eyebrow">Portafolio</p>
-            <h2 id="portafolio-title">Mira cómo se vería tu promoción</h2>
-            <p class="lead">Explora videos y flyers que hicimos para anunciar ofertas, aperturas y eventos.</p>
+            <p class="eyebrow">Flyers</p>
+            <h2 id="flyers-title">Flyers que ya hicimos para negocios e instituciones</h2>
+            <p class="lead">Precios, planes y fechas claros para anunciar en redes y en tus sedes. Elige un rubro y toca un flyer para verlo completo.</p>
           </header>
-          <ul class="examples" id="examples-list" role="list"></ul>
+          <div class="chips" id="flyer-filters" role="group" aria-label="Filtrar flyers por rubro"></div>
+          <ul class="flyers" id="flyer-list" role="list"></ul>
+          <button class="btn btn-secondary flyers__more" type="button" id="flyer-more" hidden>Ver todos</button>
         </div>
       </section>
 
@@ -290,19 +290,7 @@
           </header>
           <!-- Tarjetas generadas desde VIDEOS (src/config.js) -->
           <div class="works" id="works-list"></div>
-        </div>
-      </section>
-
-      <section class="section" id="flyers" aria-labelledby="flyers-title" hidden>
-        <div class="container">
-          <header class="section-head">
-            <p class="eyebrow">Flyers</p>
-            <h2 id="flyers-title">Flyers que ya hicimos para negocios e instituciones</h2>
-            <p class="lead">Precios, planes y fechas claros para anunciar en redes y en tus sedes. Elige un rubro y toca un flyer para verlo completo.</p>
-          </header>
-          <div class="chips" id="flyer-filters" role="group" aria-label="Filtrar flyers por rubro"></div>
-          <ul class="flyers" id="flyer-list" role="list"></ul>
-          <button class="btn btn-secondary flyers__more" type="button" id="flyer-more" hidden>Ver todos</button>
+          <button class="btn btn-secondary flyers__more" type="button" id="works-more" hidden>Ver todos los videos</button>
           <!-- Cierre único del portafolio: vuelve al selector y a la cotización rápida -->
           <div class="works__cta">
             <p>¿Quieres algo así para tu negocio?</p>

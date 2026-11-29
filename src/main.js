@@ -1,6 +1,6 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW, EXAMPLES } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE_GROUPS, CLIENTS, FLYERS, RUBROS, FLYERS_PREVIEW } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 
@@ -177,6 +177,20 @@ if (worksList && VIDEOS.length) {
     if (video.result?.url) card.querySelector('.card__body').append(resultLink(video));
     worksList.append(card);
   });
+  // Primero unos pocos; «Ver los N videos» muestra el resto (cada video, una sola vez).
+  const WORKS_PREVIEW = 3;
+  const worksMore = document.getElementById('works-more');
+  const cards = [...worksList.children];
+  if (worksMore && cards.length > WORKS_PREVIEW) {
+    cards.slice(WORKS_PREVIEW).forEach((card) => (card.hidden = true));
+    worksMore.textContent = `Ver los ${cards.length} videos`;
+    worksMore.hidden = false;
+    worksMore.addEventListener('click', () => {
+      cards.forEach((card) => (card.hidden = false));
+      worksMore.hidden = true;
+      cards[WORKS_PREVIEW].querySelector('.media__play')?.focus({ preventScroll: true });
+    });
+  }
 }
 mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero-marca'));
 
@@ -578,7 +592,7 @@ if (pieMarca) {
 
 /* ---------- Flyers por rubro, con vista ampliada ---------- */
 
-// Visor compartido: galería de flyers y ejemplos del portafolio.
+// Visor de flyers en tamaño completo.
 const viewer = document.getElementById('flyer-viewer');
 const big = document.getElementById('flyer-big');
 const caption = document.getElementById('flyer-caption');
@@ -597,37 +611,10 @@ viewer.addEventListener('click', (e) => {
 });
 const flyerByFile = (file) => FLYERS.find((f) => f.file === file);
 
-/* ---------- Portafolio: ejemplos por necesidad ---------- */
-
-const examples = EXAMPLES.map((ex) => ({ ...ex, f: flyerByFile(ex.flyer) })).filter((ex) => ex.f);
-const examplesList = document.getElementById('examples-list');
-if (examplesList && examples.length) {
-  examplesList.innerHTML = examples
-    .map(
-      ({ need, text, f }) => `
-    <li class="example">
-      <button type="button" class="example__media" data-flyer-file="${esc(f.file)}"
-              aria-label="Ver el flyer completo: ${esc(f.title)}, ${esc(f.client)}">
-        <img src="/flyers/${esc(f.file)}-480.webp" alt="" loading="lazy" decoding="async" width="${f.w}" height="${f.h}" />
-      </button>
-      <div class="example__body">
-        <h3>${esc(need)}</h3>
-        <p>${esc(text)}</p>
-        <p class="example__client">${esc(f.client)} · Flyer</p>
-      </div>
-    </li>`,
-    )
-    .join('');
-  examplesList.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-flyer-file]');
-    if (btn) openFlyer(flyerByFile(btn.dataset.flyerFile));
-  });
-}
-
 /* ---------- Flyers por rubro, con vista ampliada ---------- */
 
-// Los flyers usados como ejemplo no se repiten en la galería.
-const galleryFlyers = FLYERS.filter((f) => !examples.some((ex) => ex.f === f));
+// La galería muestra el catálogo completo; el total de «Ver los N flyers» sale de aquí.
+const galleryFlyers = FLYERS;
 if (galleryFlyers.length) {
   const list = document.getElementById('flyer-list');
   const filters = document.getElementById('flyer-filters');
