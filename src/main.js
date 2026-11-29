@@ -356,15 +356,30 @@ function renderGoalsRecap() {
   goalsWa.href = waLink(goalsMessage());
 }
 
-function setGoalsPanel(open) {
-  goalsPanel.hidden = !open;
-  goalsToggle.setAttribute('aria-expanded', String(open));
-  if (!open) return;
+// Ventana superpuesta (<dialog> modal). Lo escrito se conserva al cerrar y volver a abrir.
+function openGoalsPanel() {
   renderGoalsRecap();
-  goalsPanel.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
+  if (typeof goalsPanel.showModal === 'function') goalsPanel.showModal();
+  else goalsPanel.setAttribute('open', '');
+  goalsToggle.setAttribute('aria-expanded', 'true');
+  document.documentElement.classList.add('has-sheet');
   const firstEmpty = [goalsNegocio, goalsRubro].find((el) => !el.value.trim());
-  (firstEmpty || goalsWa).focus({ preventScroll: true });
+  (firstEmpty || goalsWa).focus();
 }
+function closeGoalsPanel() {
+  if (goalsPanel.open) goalsPanel.close();
+  else goalsPanel.removeAttribute('open');
+}
+goalsPanel.addEventListener('close', () => {
+  goalsToggle.setAttribute('aria-expanded', 'false');
+  document.documentElement.classList.remove('has-sheet');
+  goalsToggle.focus({ preventScroll: true });
+});
+// Tocar fuera de la ventana (el fondo oscuro) la cierra.
+goalsPanel.addEventListener('click', (e) => {
+  if (e.target === goalsPanel) closeGoalsPanel();
+});
+document.getElementById('goals-close').addEventListener('click', closeGoalsPanel);
 
 function validateGoalsField(input) {
   const ok = input.value.trim().length > 0;
@@ -373,7 +388,7 @@ function validateGoalsField(input) {
   return ok;
 }
 
-goalsToggle.addEventListener('click', () => setGoalsPanel(goalsPanel.hidden));
+goalsToggle.addEventListener('click', openGoalsPanel);
 goalsForm.addEventListener('submit', (e) => e.preventDefault());
 goalsForm.addEventListener('change', renderGoalsRecap);
 [goalsNegocio, goalsRubro].forEach((input) =>

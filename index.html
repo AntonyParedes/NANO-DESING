@@ -224,15 +224,22 @@
                 </li>
               </ul>
             </fieldset>
-            <!-- Despliega el panel aquí mismo (no salta a #cotizacion) -->
+            <!-- Abre una ventana superpuesta (no salta a #cotizacion) -->
             <button class="btn btn-primary btn-block-mobile goals__submit" type="button" id="goals-toggle"
-                    aria-expanded="false" aria-controls="goals-panel">
+                    aria-haspopup="dialog" aria-expanded="false" aria-controls="goals-panel">
               Cotizar mi proyecto
-              <svg class="icon icon--sm goals__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
 
-            <div class="card goals__panel" id="goals-panel" role="group" aria-labelledby="goals-panel-title" hidden>
-              <h3 class="goals__panel-title" id="goals-panel-title">Cuéntanos de tu proyecto</h3>
+            <!-- Ventana superpuesta: hoja inferior en celular, centrada en escritorio. Esc o tocar fuera la cierra. -->
+            <dialog class="goals__sheet" id="goals-panel" aria-labelledby="goals-panel-title">
+             <div class="goals__panel">
+              <div class="goals__panel-head">
+                <h3 class="goals__panel-title" id="goals-panel-title">Cuéntanos de tu proyecto</h3>
+                <button class="icon-btn goals__close" type="button" id="goals-close" aria-label="Cerrar">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
               <div class="field">
                 <label for="goals-negocio">Nombre de tu negocio o institución <span aria-hidden="true">*</span></label>
                 <input id="goals-negocio" name="goals-negocio" type="text" autocomplete="organization" maxlength="80"
@@ -255,7 +262,8 @@
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
               <p class="form__hint"><span aria-hidden="true">*</span> Campos obligatorios. Revisas el mensaje y lo envías desde WhatsApp.</p>
-            </div>
+             </div>
+            </dialog>
           </form>
         </div>
       </section>
