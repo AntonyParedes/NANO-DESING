@@ -101,8 +101,8 @@ Todo depende de `data-temporada="navidad"` en `<html>` (`index.html`); al borrar
   y la acción (WhatsApp o formulario) ocurre al instante.
 - Estilos de estos efectos en `src/efectos-navidad.css`. Con «reducir movimiento», sin nieve ni animaciones.
 
-## Noche «carbón vainilla»
+## Noche: negro con partes grises
 
-Modo Noche menos oscuro y con menos contraste: fondo carbón `#1a1a1c` (no negro), texto vainilla `#f1ebde`
-(no blanco puro), tarjetas gris `#29292d` y franjas tenues (`--band`) en Cifras, Videos, Servicios y Cotización.
-En `/navidad/` la base es pino grisáceo `#1d2b25`, con «Qué incluye» en una franja vainilla tenue.
+Se mantiene el negro con texto blanco. Las tarjetas son gris `#1c1c1e` y las secciones Cifras, Servicios y
+Cotización van en una franja gris (`--band`, ≈ `#141414`) con tarjetas `#262628`, para que no todo sea oscuro.
+En `/navidad/` la base es verde pino profundo y «Qué incluye» va en una franja gris verdosa.

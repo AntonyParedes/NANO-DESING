@@ -37,27 +37,32 @@
 }
 
 :root[data-theme='dark'] {
-  /* Noche «carbón vainilla»: carbón en vez de negro puro y vainilla en vez de blanco puro,
-     para que no se vea tan oscura ni con tanto contraste (texto 14:1, gris secundario 8:1). */
-  --bg: #1a1a1c;
-  --surface: #29292d;
-  --fg: #f1ebde;
-  --muted: #bab3a6;
-  --field: #202023;
-  --line: rgba(241, 235, 222, 0.16);
-  --inverse-bg: #f1ebde;
-  --inverse-fg: #1a1a1c;
+  /* Noche: negro con partes grises. Fondo negro y texto blanco (estética original);
+     tarjetas en gris y franjas grises en algunas secciones para que no todo sea oscuro. */
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --fg: #ffffff;
+  --muted: #a6a6a6;
+  --field: #000000;
+  --line: rgba(255, 255, 255, 0.18);
+  --inverse-bg: #ffffff;
+  --inverse-fg: #000000;
   --media-bg: #141414;
   --media-fg: #ffffff;
-  /* Franjas algo más claras que alternan entre secciones (dejan ver la constelación) */
-  --band: rgba(241, 235, 222, 0.045);
-  /* Verde pino aclarado para Noche: 9:1 con texto oscuro y sobre el carbón */
+  /* Franja gris (≈ #141414 sobre negro); semitransparente para que se vea la constelación */
+  --band: rgba(255, 255, 255, 0.08);
+  /* Verde pino aclarado para Noche: 10:1 con texto negro y sobre el fondo negro */
   --accent: #7fc9a0;
-  --on-accent: #14201a;
+  --on-accent: #000000;
   color-scheme: dark;
 }
-:root[data-theme='dark'] :is(#cifras, #videos, #servicios, #cotizacion) {
+/* Secciones en franja gris: alternan con el negro a lo largo de la página */
+:root[data-theme='dark'] :is(#cifras, #servicios, #cotizacion) {
   background: var(--band);
+}
+/* Tarjetas dentro de una franja gris: un gris más claro para que se separen */
+:root[data-theme='dark'] :is(#cifras, #servicios, #cotizacion) {
+  --surface: #262628;
 }
 
 @media (min-width: 640px) {
