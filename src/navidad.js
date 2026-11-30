@@ -113,7 +113,7 @@ const themeToggle = document.getElementById('theme-toggle');
 
 function applyTheme(dark) {
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
-  if (themeColor) themeColor.setAttribute('content', dark ? '#0d1411' : '#fbf6ec');
+  if (themeColor) themeColor.setAttribute('content', dark ? '#1d2b25' : '#fbf6ec');
   themeToggle.setAttribute('aria-label', dark ? 'Cambiar a modo Día' : 'Cambiar a modo Noche');
   themeToggle.title = dark ? 'Modo Día' : 'Modo Noche';
 }

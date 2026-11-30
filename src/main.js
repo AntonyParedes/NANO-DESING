@@ -32,7 +32,7 @@ function applyTheme(pref) {
   const dark = pref === 'dark' || (pref === 'system' && darkQuery.matches);
   root.setAttribute('data-theme', dark ? 'dark' : 'light');
   root.setAttribute('data-theme-pref', pref);
-  if (themeColor) themeColor.setAttribute('content', dark ? '#000000' : '#ffffff');
+  if (themeColor) themeColor.setAttribute('content', dark ? '#1a1a1c' : '#ffffff');
   // El ícono muestra el modo al que se cambia: luna en Día, sol en Noche.
   themeToggle.setAttribute('aria-label', dark ? 'Cambiar a modo Día' : 'Cambiar a modo Noche');
   themeToggle.title = dark ? 'Modo Día' : 'Modo Noche';
@@ -137,7 +137,7 @@ if (worksList && VIDEOS.length) {
 }
 mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero-marca'));
 
-/* Temporada de Navidad: nieve que se acumula y lazo rojo en los botones de acción */
+/* Temporada de Navidad: nieve que cae y lazo rojo en los botones de acción */
 if (root.dataset.temporada === 'navidad') {
   mountNieve();
   mountRegalos();

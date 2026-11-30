@@ -1,4 +1,4 @@
-/* Efectos de temporada compartidos por / y /navidad/: nieve que se acumula (src/nieve.js)
+/* Efectos de temporada compartidos por / y /navidad/: nieve que cae (src/nieve.js)
    y botón regalo con lazo rojo (src/regalo.js). En la web principal solo se activan con
    data-temporada="navidad" en <html>; al borrar ese atributo desaparecen. */
 
@@ -11,39 +11,6 @@
   z-index: 40;
   pointer-events: none;
 }
-[data-nieve] {
-  position: relative;
-  overflow: visible;
-}
-/* Capa de nieve sobre el botón: un montículo blanco que crece con --nieve (0 a 1) */
-.nieve-capa {
-  --nieve: 0;
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  bottom: calc(100% - 5px);
-  height: calc(var(--nieve) * 14px + 2px);
-  opacity: min(1, calc(var(--nieve) * 5));
-  pointer-events: none;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'><path d='M0 24V17C0 11 5 9 11 9c6-6 16-8 24-3 7-6 19-6 26 0 8-5 19-4 25 2 8-6 20-6 27 0 7-4 17-4 23 1 8-5 19-4 25 2 6-3 14-2 18 3 5 0 9 4 9 9v8z' fill='%23ffffff'/></svg>") center bottom / 100% 100% no-repeat;
-  filter: drop-shadow(0 1px 1px rgba(15, 36, 27, 0.28));
-  transition: height 0.4s ease-out;
-}
-/* Día: contorno gris azulado para que la nieve se distinga sobre fondos claros */
-:root:not([data-theme='dark']) .nieve-capa {
-  filter: drop-shadow(0 0 0.6px rgba(90, 125, 142, 0.9)) drop-shadow(0 1px 1.5px rgba(90, 125, 142, 0.45));
-}
-/* Al tocar: la nieve se sacude con un pequeño temblor */
-.nieve-sacude {
-  animation: nieve-sacude 0.4s ease-out;
-}
-@keyframes nieve-sacude {
-  25% { transform: rotate(-1.2deg); }
-  60% { transform: rotate(1deg); }
-  100% { transform: none; }
-}
-
-
 /* ---------- Botón regalo: cinta y lazo rojo navideño ---------- */
 [data-regalo].regalo {
   position: relative;
@@ -87,10 +54,6 @@
   opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nieve-sacude {
-    animation: none;
-  }
-  .nieve-capa,
   .regalo-cinta,
   .regalo-lazo {
     transition: none;

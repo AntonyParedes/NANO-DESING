@@ -96,7 +96,13 @@ Todo depende de `data-temporada="navidad"` en `<html>` (`index.html`); al borrar
 
 - Guirnalda de la portada y escena navideña del pie.
 - Constelación con luces doradas, rojas y verdes que titilan (`LUCES` en `src/fondo-motion.js`).
-- Nieve que cae y se acumula sobre los botones `[data-nieve]` (`src/nieve.js`); al tocarlos se sacude.
+- Nieve que cae por la página (`src/nieve.js`), sin acumularse en los botones.
 - Botón regalo: cinta y lazo rojo en los botones `[data-regalo]` (`src/regalo.js`); al tocar, el lazo sale volando
   y la acción (WhatsApp o formulario) ocurre al instante.
-- Estilos de estos efectos en `src/efectos-navidad.css`. Con «reducir movimiento», nieve fija y sin animaciones.
+- Estilos de estos efectos en `src/efectos-navidad.css`. Con «reducir movimiento», sin nieve ni animaciones.
+
+## Noche «carbón vainilla»
+
+Modo Noche menos oscuro y con menos contraste: fondo carbón `#1a1a1c` (no negro), texto vainilla `#f1ebde`
+(no blanco puro), tarjetas gris `#29292d` y franjas tenues (`--band`) en Cifras, Videos, Servicios y Cotización.
+En `/navidad/` la base es pino grisáceo `#1d2b25`, con «Qué incluye» en una franja vainilla tenue.
