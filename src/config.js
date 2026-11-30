@@ -244,3 +244,31 @@ export const FLYERS = [
   flyer('serenata-dia-de-la-madre-venezuela', 'Serenatas en Venezuela', 'Serenata por el Día de la Madre', 'Eventos', 1080, 1350),
   flyer('unsch-bautizo-cachimbos', 'Administración de Empresas UNSCH', 'Bautizo de cachimbos', 'Eventos', 1080, 1920),
 ];
+
+/**
+ * Landing de campaña /navidad/ (navidad/index.html + src/navidad.js).
+ * Los dos anuncios usan la misma landing con ?variante=NAV-A o ?variante=NAV-B.
+ * Solo esos dos códigos se aceptan; cualquier otro valor (o ninguno) usa el saludo sin código.
+ */
+export const NAVIDAD = {
+  variantes: ['NAV-A', 'NAV-B'],
+  mensajeConCodigo: (codigo) =>
+    `Hola, NANO DESIGN. Vi su anuncio de Navidad [${codigo}]. Mi negocio es ___, quiero promocionar ___ y lo necesito para ___`,
+  mensajeSinCodigo:
+    'Hola, NANO DESIGN. Quiero cotizar mi video navideño. Mi negocio es ___, quiero promocionar ___ y lo necesito para ___',
+  // Ejemplos: primero SEMSAC (video de producto); debajo, Plaza Móvil como «Campaña de Halloween».
+  ejemplos: ['/videos/semsac-maiz-inia-619.mp4', '/videos/plaza-movil-halloween.mp4'],
+};
+
+/**
+ * Meta Pixel de /navidad/: DESACTIVADO hasta tener las dos cosas:
+ *   1. VITE_META_PIXEL_ID: el ID del píxel (Vercel → Environment Variables).
+ *   2. VITE_META_PIXEL_CONSENT=granted: confirmar que ya está resuelto el consentimiento aplicable.
+ * Sin ambas, no se carga el script de Meta ni se envía ningún evento; WhatsApp funciona igual.
+ * Eventos: PageView al cargar, ViewContent al comenzar un video y Contact al pulsar WhatsApp
+ * (marcado como clic). El texto del mensaje nunca se envía al píxel.
+ */
+export const META_PIXEL = {
+  id: String(import.meta.env.VITE_META_PIXEL_ID || '').replace(/\D/g, ''),
+  consent: import.meta.env.VITE_META_PIXEL_CONSENT === 'granted',
+};

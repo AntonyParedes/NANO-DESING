@@ -1,6 +1,8 @@
 /* NANO DESIGN · Brand Kit V2.0
    Paleta acromática: #000000, #FFFFFF y grises funcionales #F2F2F2 / #141414.
-   Tipografía única: Manrope. Sin colores de acento, sombras ni bordes decorativos. */
+   Tipografía única: Manrope. Sin sombras ni bordes decorativos.
+   Acento único de marca (prueba): verde pino, solo en el CTA principal (.btn-primary) y en
+   detalles pequeños de selección (casillas, chips). Fondos, logo y textos siguen neutros. */
 
 :root {
   --bg: #ffffff;
@@ -13,6 +15,9 @@
   --inverse-fg: #ffffff;
   --media-bg: #141414;
   --media-fg: #ffffff;
+  /* Verde pino: 8,1:1 con texto blanco y 7,6:1 sobre el fondo blanco */
+  --accent: #1d5c3f;
+  --on-accent: #ffffff;
 
   --font: 'Manrope Variable', 'Manrope', 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
@@ -42,6 +47,9 @@
   --inverse-fg: #000000;
   --media-bg: #141414;
   --media-fg: #ffffff;
+  /* Verde pino aclarado para Noche: 10:1 con texto negro y sobre el fondo negro */
+  --accent: #7fc9a0;
+  --on-accent: #000000;
   color-scheme: dark;
 }
 
@@ -223,8 +231,8 @@ video {
 }
 
 .btn-primary {
-  background: var(--inverse-bg);
-  color: var(--inverse-fg);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .btn-primary:hover {
   opacity: 0.86;
@@ -816,8 +824,8 @@ body.menu-open {
   width: 10px;
   height: 5px;
   margin-top: -3px;
-  border-left: 2px solid var(--inverse-fg);
-  border-bottom: 2px solid var(--inverse-fg);
+  border-left: 2px solid var(--on-accent);
+  border-bottom: 2px solid var(--on-accent);
   transform: rotate(-45deg) scale(0);
 }
 .goal__text {
@@ -838,10 +846,10 @@ body.menu-open {
 /* Marcado: casilla rellena con check y borde en contraste pleno */
 .goal:has(.goal__input:checked) {
   background: var(--bg);
-  box-shadow: inset 0 0 0 1.5px var(--fg);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 .goal__input:checked + .goal__box {
-  background: var(--inverse-bg);
+  background: var(--accent);
   box-shadow: none;
 }
 .goal__input:checked + .goal__box::after {
@@ -865,7 +873,7 @@ body.menu-open {
     box-shadow: inset 0 0 0 1px var(--muted);
   }
   .goal:has(.goal__input:checked):hover {
-    box-shadow: inset 0 0 0 1.5px var(--fg);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -995,8 +1003,8 @@ html.has-sheet {
 .goals-summary__list li {
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--inverse-bg);
-  color: var(--inverse-fg);
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.4;
@@ -2465,9 +2473,9 @@ html {
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 .chip[aria-pressed='true'] {
-  background: var(--inverse-bg);
-  color: var(--inverse-fg);
-  border-color: var(--inverse-bg);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 .flyers {
   list-style: none;

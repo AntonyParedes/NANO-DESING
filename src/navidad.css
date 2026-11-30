@@ -1,0 +1,238 @@
+/* Landing de campaña /navidad/. Solo se carga en navidad/index.html.
+   Verde pino: color principal (botón y acentos). Dorado cálido: detalles decorativos.
+   Rojo granate: acento puntual. Fondo crema en Día y base oscura en Noche. */
+
+:root.campana-navidad {
+  --bg: #fbf6ec;
+  --surface: #f3ead9;
+  --fg: #1a1f1b;
+  --muted: #4c534d;
+  --field: #fffdf8;
+  --line: rgba(26, 31, 27, 0.16);
+  --inverse-bg: #1a1f1b;
+  --inverse-fg: #fbf6ec;
+  /* Pino 7,4:1 sobre crema; texto blanco sobre pino 8,1:1 */
+  --accent: #1d5c3f;
+  --on-accent: #ffffff;
+  --oro: #b38a34;
+  --oro-texto: #7a5c1c;
+  --granate: #8a2232;
+  color-scheme: light;
+}
+
+:root.campana-navidad[data-theme='dark'] {
+  --bg: #0d1411;
+  --surface: #16211c;
+  --fg: #f4efe3;
+  --muted: #bcc2b6;
+  --field: #0d1411;
+  --line: rgba(244, 239, 227, 0.16);
+  --inverse-bg: #f4efe3;
+  --inverse-fg: #0d1411;
+  /* Pino aclarado: texto oscuro sobre el botón 10:1; el botón destaca sobre la base oscura */
+  --accent: #86d0a6;
+  --on-accent: #08150e;
+  --oro: #dcb76b;
+  --oro-texto: #dcb76b;
+  --granate: #d9707e;
+  color-scheme: dark;
+}
+
+.campana-navidad .site-header::after {
+  background: var(--oro);
+  opacity: 0.45;
+}
+
+/* ---------- Portada ---------- */
+.nav-hero {
+  position: relative;
+  padding-block: var(--space-lg) var(--space-lg);
+  overflow: hidden;
+}
+.nav-hero__deco {
+  position: absolute;
+  top: 14px;
+  right: 8px;
+  width: 116px;
+  height: auto;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.deco-rama {
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0.55;
+}
+.deco-estrella {
+  fill: var(--oro);
+}
+.deco-esfera {
+  fill: var(--granate);
+}
+.nav-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oro-texto);
+}
+.nav-eyebrow::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--granate);
+}
+.nav-hero h1 {
+  max-width: 18ch;
+  font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem);
+  line-height: 1.12;
+  font-weight: 400;
+}
+.nav-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-md);
+  margin-top: var(--space-md);
+}
+.campana-navidad .btn-primary {
+  min-height: 54px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--oro);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+@media (max-width: 639px) {
+  .nav-cta .nav-link {
+    margin-inline: auto;
+  }
+}
+
+/* ---------- Secciones ---------- */
+.nav-section {
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--line);
+}
+.nav-section h2 {
+  margin-bottom: var(--space-md);
+}
+
+/* Ejemplos */
+.nav-examples {
+  display: grid;
+  gap: var(--space-lg);
+}
+.nav-example {
+  display: grid;
+  gap: var(--space-sm);
+}
+.nav-example .media--portrait .media__frame {
+  max-height: 68svh;
+  border: 1px solid var(--line);
+}
+.nav-example__text h3 {
+  margin-bottom: 4px;
+}
+.nav-example__text p {
+  color: var(--muted);
+}
+.nav-example + .nav-example .nav-example__text h3 {
+  color: var(--granate);
+}
+@media (min-width: 768px) {
+  .nav-examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}
+
+/* Qué incluye */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 36rem;
+}
+.nav-list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 1.0625rem;
+}
+.nav-list strong {
+  font-weight: 600;
+}
+.nav-list__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--oro) 45%, transparent);
+  transform: translateY(-1px);
+}
+.nav-pago {
+  margin-top: var(--space-md);
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border-left: 3px solid var(--oro);
+  font-weight: 500;
+  max-width: 36rem;
+}
+
+/* Cierre */
+.nav-cierre {
+  background: var(--surface);
+}
+.nav-lead {
+  margin: calc(-1 * var(--space-sm)) 0 var(--space-md);
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+/* Pie */
+.nav-footer {
+  padding-block: var(--space-md) calc(var(--space-md) + env(safe-area-inset-bottom));
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.nav-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px var(--space-md);
+}
+.nav-footer a {
+  color: var(--fg);
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 1024px) {
+  .nav-hero {
+    padding-block: var(--space-xl);
+  }
+  .nav-hero__deco {
+    right: 6vw;
+    top: 40px;
+    width: 180px;
+  }
+}

@@ -59,3 +59,33 @@ dispositivo. La elección que versiones anteriores guardaban en `localStorage` (
 ## Empresas con las que he trabajado
 
 Logos autorizados en `public/clientes/`, registrados en `CLIENTS` (`src/config.js`) con nombre, versión para Día (`logo`) y, si existe, para Noche (`logoDark`). Sin logos, la sección se oculta.
+
+## Landing de campaña `/navidad/`
+
+- Archivos: `navidad/index.html`, `src/navidad.js`, `src/navidad.css` (los estilos de Navidad solo se cargan aquí).
+  `vite.config.js` la compila como segunda página (`dist/navidad/index.html`), así abre directo y funciona al recargar;
+  `vercel.json` (`trailingSlash: true`) lleva `/navidad` a `/navidad/`.
+- Anuncios: `?variante=NAV-A` o `?variante=NAV-B` (solo esos dos). El botón prepara para el +51 931 696 786:
+  «Hola, NANO DESIGN. Vi su anuncio de Navidad [NAV-A]. Mi negocio es ___, quiero promocionar ___ y lo necesito para ___».
+  Sin variante válida usa el saludo de Navidad sin código (`NAVIDAD` en `src/config.js`).
+- Ejemplos: SEMSAC (video de producto) y debajo Plaza Móvil como «Campaña de Halloween». El MP4 se descarga al pulsar «Reproducir».
+- Duración, revisiones y plazo del paquete navideño: **pendientes**; se agregan en «Qué incluye» solo cuando estén confirmados.
+
+### Meta Pixel (desactivado)
+
+Se activa solo con estas dos variables en Vercel (Environment Variables):
+
+| Variable | Valor |
+|---|---|
+| `VITE_META_PIXEL_ID` | ID del píxel |
+| `VITE_META_PIXEL_CONSENT` | `granted`, una vez resuelto el consentimiento aplicable |
+
+Sin ambas no se carga el script de Meta ni se envía nada. Eventos: `PageView` al cargar, `ViewContent` al comenzar un video
+y `Contact` al pulsar WhatsApp (`contact_method: click`, `content_name: Clic en WhatsApp`), con `variante` cuando existe.
+El texto del mensaje nunca se envía al píxel y el botón funciona igual con el píxel apagado.
+
+## Acento de marca (prueba)
+
+Verde pino como único acento en la web principal: `--accent` / `--on-accent` en `src/styles.css`
+(Día `#1d5c3f` con texto blanco; Noche `#7fc9a0` con texto negro). Solo en `.btn-primary`, casillas marcadas de
+«¿Qué quieres dar a conocer?», su resumen y los chips de rubro. Para volver al monocromo, iguala esos tokens a `--inverse-bg` / `--inverse-fg`.
