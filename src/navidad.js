@@ -4,6 +4,7 @@ import './styles.css';
 import './navidad.css';
 import { WHATSAPP_NUMBER, VIDEOS, NAVIDAD, META_PIXEL } from './config.js';
 import { renderMedia } from './media.js';
+import { mountNieve } from './nieve.js';
 
 const root = document.documentElement;
 
@@ -118,5 +119,7 @@ function applyTheme(dark) {
 applyTheme(darkQuery.matches);
 darkQuery.addEventListener('change', (e) => applyTheme(e.matches));
 themeToggle.addEventListener('click', () => applyTheme(root.dataset.theme !== 'dark'));
+
+mountNieve(document.getElementById('nieve'));
 
 document.getElementById('year').textContent = String(new Date().getFullYear());

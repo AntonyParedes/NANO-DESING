@@ -3,8 +3,8 @@
    Rojo granate: acento puntual. Fondo crema en Día y base oscura en Noche. */
 
 :root.campana-navidad {
-  --bg: #fbf6ec;
-  --surface: #f3ead9;
+  --bg: #faf3e3;
+  --surface: #f2e5c9;
   --fg: #1a1f1b;
   --muted: #4c534d;
   --field: #fffdf8;
@@ -16,25 +16,42 @@
   --on-accent: #ffffff;
   --oro: #b38a34;
   --oro-texto: #7a5c1c;
-  --granate: #8a2232;
+  --granate: #9b2335;
+  --granate-suave: rgba(155, 35, 53, 0.1);
+  --pino-suave: rgba(29, 92, 63, 0.1);
+  /* Cierre: bloque pino con botón granate (texto blanco 7:1) */
+  --cierre-bg: #1d5c3f;
+  --cierre-fg: #faf3e3;
+  --cierre-muted: #d7e6dc;
+  --cierre-btn: #a3263a;
+  --cierre-btn-fg: #ffffff;
   color-scheme: light;
 }
 
 :root.campana-navidad[data-theme='dark'] {
-  --bg: #0d1411;
-  --surface: #16211c;
+  /* Noche: verde pino profundo en vez de negro, para que no se vea apagado */
+  --bg: #0f241b;
+  --surface: #173428;
   --fg: #f4efe3;
   --muted: #bcc2b6;
   --field: #0d1411;
-  --line: rgba(244, 239, 227, 0.16);
+  --line: rgba(244, 239, 227, 0.18);
   --inverse-bg: #f4efe3;
-  --inverse-fg: #0d1411;
+  --inverse-fg: #0f241b;
   /* Pino aclarado: texto oscuro sobre el botón 10:1; el botón destaca sobre la base oscura */
   --accent: #86d0a6;
   --on-accent: #08150e;
   --oro: #dcb76b;
   --oro-texto: #dcb76b;
-  --granate: #d9707e;
+  --granate: #ef8b98;
+  --granate-suave: rgba(196, 50, 72, 0.22);
+  --pino-suave: rgba(134, 208, 166, 0.12);
+  /* Cierre: bloque granate profundo con botón pino claro (texto oscuro 10:1) */
+  --cierre-bg: #5a1624;
+  --cierre-fg: #fbefe6;
+  --cierre-muted: #f0cdd2;
+  --cierre-btn: #86d0a6;
+  --cierre-btn-fg: #08150e;
   color-scheme: dark;
 }
 
@@ -234,5 +251,172 @@
     right: 6vw;
     top: 40px;
     width: 180px;
+  }
+}
+
+/* ================= Propuesta «Navidad con color» ================= */
+
+/* Cinta bajo la cabecera: franjas diagonales granate / crema / pino */
+.nav-cinta {
+  height: 6px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--granate) 0 10px,
+    var(--bg) 10px 14px,
+    var(--accent) 14px 24px,
+    var(--bg) 24px 28px
+  );
+}
+.campana-navidad .site-header::after {
+  display: none;
+}
+
+/* Portada con brillo cálido: granate arriba a la izquierda, pino a la derecha, oro al centro */
+.nav-hero {
+  background:
+    radial-gradient(120% 70% at 0% 0%, var(--granate-suave), transparent 60%),
+    radial-gradient(90% 60% at 100% 30%, var(--pino-suave), transparent 65%),
+    radial-gradient(60% 40% at 60% 100%, color-mix(in srgb, var(--oro) 14%, transparent), transparent 70%);
+}
+.nav-hero__estrellas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.nav-hero__estrellas i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--oro);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: nav-titila 3.6s ease-in-out infinite;
+}
+.nav-hero__estrellas i:nth-child(1) { top: 18%; left: 8%; }
+.nav-hero__estrellas i:nth-child(2) { top: 62%; left: 88%; width: 9px; height: 9px; animation-delay: -1.2s; }
+.nav-hero__estrellas i:nth-child(3) { top: 86%; left: 14%; animation-delay: -2.1s; }
+.nav-hero__estrellas i:nth-child(4) { top: 40%; left: 70%; width: 5px; height: 5px; animation-delay: -0.6s; background: var(--granate); }
+.nav-hero__estrellas i:nth-child(5) { top: 10%; left: 52%; width: 5px; height: 5px; animation-delay: -2.8s; }
+.nav-hero__estrellas i:nth-child(6) { top: 78%; left: 60%; width: 7px; height: 7px; animation-delay: -1.7s; background: var(--granate); }
+@keyframes nav-titila {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Antetítulo como sello granate */
+.nav-eyebrow {
+  padding: 6px 12px 6px 10px;
+  border-radius: 999px;
+  background: var(--granate-suave);
+  color: var(--granate);
+}
+.nav-eyebrow::before {
+  background: var(--oro);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--oro) 30%, transparent);
+}
+.nav-hero h1 em {
+  font-style: normal;
+  color: var(--granate);
+}
+.nav-link {
+  text-decoration-color: var(--granate);
+}
+
+/* Títulos de sección con una estrella dorada */
+.nav-section h2::before {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.35em;
+  vertical-align: 0.12em;
+  background: var(--oro);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+/* Ejemplo sobre una franja más cálida */
+#ejemplo {
+  background: linear-gradient(180deg, transparent, var(--granate-suave) 55%, transparent);
+}
+
+/* Qué incluye: viñetas pino, granate y oro */
+.nav-list li:nth-child(2) .nav-list__dot {
+  background: var(--granate);
+}
+.nav-list li:nth-child(3) .nav-list__dot {
+  background: var(--oro);
+}
+.nav-pago {
+  border-left-color: var(--granate);
+  background: var(--granate-suave);
+}
+
+/* Cierre: bloque de color pleno (pino en Día, granate en Noche) */
+.nav-cierre {
+  position: relative;
+  border-top: 0;
+  background:
+    radial-gradient(80% 60% at 100% 0%, color-mix(in srgb, var(--oro) 22%, transparent), transparent 60%),
+    var(--cierre-bg);
+  color: var(--cierre-fg);
+}
+.nav-cierre .nav-lead {
+  color: var(--cierre-muted);
+}
+.nav-cierre .btn-primary {
+  background: var(--cierre-btn);
+  color: var(--cierre-btn-fg);
+}
+.nav-cierre :focus-visible {
+  outline-color: var(--cierre-fg);
+}
+.nav-footer {
+  border-top: 6px solid transparent;
+  border-image: repeating-linear-gradient(-45deg, var(--granate) 0 10px, var(--bg) 10px 14px, var(--accent) 14px 24px, var(--bg) 24px 28px) 6;
+}
+
+/* ---------- Nieve ---------- */
+.nieve {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 40;
+  pointer-events: none;
+}
+[data-nieve] {
+  position: relative;
+  overflow: visible;
+}
+/* Capa de nieve sobre el botón: un montículo blanco que crece con --nieve (0 a 1) */
+.nieve-capa {
+  --nieve: 0;
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: calc(100% - 5px);
+  height: calc(var(--nieve) * 14px + 2px);
+  opacity: min(1, calc(var(--nieve) * 5));
+  pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'><path d='M0 24V17C0 11 5 9 11 9c6-6 16-8 24-3 7-6 19-6 26 0 8-5 19-4 25 2 8-6 20-6 27 0 7-4 17-4 23 1 8-5 19-4 25 2 6-3 14-2 18 3 5 0 9 4 9 9v8z' fill='%23ffffff'/></svg>") center bottom / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(15, 36, 27, 0.28));
+  transition: height 0.4s ease-out;
+}
+/* Al tocar: la nieve se sacude con un pequeño temblor */
+.nieve-sacude {
+  animation: nieve-sacude 0.4s ease-out;
+}
+@keyframes nieve-sacude {
+  25% { transform: rotate(-1.2deg); }
+  60% { transform: rotate(1deg); }
+  100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-hero__estrellas i,
+  .nieve-sacude {
+    animation: none;
+  }
+  .nieve-capa {
+    transition: none;
   }
 }

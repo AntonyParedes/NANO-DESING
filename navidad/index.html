@@ -39,6 +39,8 @@
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <!-- Nieve: cae por toda la página y se acumula sobre los botones [data-nieve] (src/nieve.js) -->
+    <canvas class="nieve" id="nieve" aria-hidden="true"></canvas>
 
     <header class="site-header nav-header">
       <div class="container site-header__inner">
@@ -50,6 +52,8 @@
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
       </div>
+      <!-- Cinta de Navidad: franjas granate, crema y pino (decorativa) -->
+      <div class="nav-cinta" aria-hidden="true"></div>
     </header>
 
     <main id="contenido">
@@ -61,11 +65,12 @@
           <path class="deco-estrella" d="M92 10l3.2 8.8 8.8 3.2-8.8 3.2L92 34l-3.2-8.8L80 22l8.8-3.2z" />
           <circle class="deco-esfera" cx="64" cy="22" r="4" />
         </svg>
+        <div class="nav-hero__estrellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="container">
           <p class="nav-eyebrow">Campaña de Navidad</p>
           <h1 id="nav-title">Tu promo de Navidad en un video que deja claro qué vendes y cómo pedirlo</h1>
           <div class="nav-cta">
-            <a class="btn btn-primary btn-block-mobile" data-wa-navidad href="https://wa.me/51931696786" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-block-mobile" data-wa-navidad data-nieve href="https://wa.me/51931696786" target="_blank" rel="noopener">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               Cotizar mi video navideño
             </a>
@@ -101,7 +106,7 @@
         <div class="container">
           <h2 id="cierre-title">Cuéntanos qué quieres promocionar esta Navidad</h2>
           <p class="nav-lead">Te respondemos por WhatsApp con la propuesta para tu video.</p>
-          <a class="btn btn-primary btn-block-mobile" data-wa-navidad href="https://wa.me/51931696786" target="_blank" rel="noopener">
+          <a class="btn btn-primary btn-block-mobile" data-wa-navidad data-nieve href="https://wa.me/51931696786" target="_blank" rel="noopener">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
             Cotizar mi video navideño
           </a>
