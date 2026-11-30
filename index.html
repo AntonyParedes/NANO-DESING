@@ -1,6 +1,7 @@
 <!doctype html>
-<!-- Temporada: data-temporada="navidad" muestra las luces de la portada y la escena navideña del pie.
-     Para retirarlas al terminar la temporada, borra este atributo. -->
+<!-- Temporada: data-temporada="navidad" muestra la guirnalda de la portada, la escena navideña del pie,
+     las luces de colores en la constelación, la nieve que se acumula en los botones [data-nieve]
+     y el lazo rojo de los botones [data-regalo]. Para retirarlo todo al terminar la temporada, borra este atributo. -->
 <html lang="es-PE" data-theme="light" data-temporada="navidad">
   <head>
     <meta charset="UTF-8" />
@@ -151,7 +152,7 @@
               Facebook e Instagram.
             </p>
             <div class="cta-row">
-              <a class="btn btn-primary" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
+              <a class="btn btn-primary" data-wa="greeting" data-nieve data-regalo href="#cotizacion" target="_blank" rel="noopener">
                 Cotizar por WhatsApp
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -272,7 +273,7 @@
               </ul>
             </fieldset>
             <!-- Abre una ventana superpuesta (no salta a #cotizacion) -->
-            <button class="btn btn-primary btn-block-mobile goals__submit" type="button" id="goals-toggle"
+            <button class="btn btn-primary btn-block-mobile goals__submit" type="button" id="goals-toggle" data-nieve data-regalo
                     aria-haspopup="dialog" aria-expanded="false" aria-controls="goals-panel">
               Cotizar mi proyecto
               <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -464,7 +465,7 @@
               <p class="eyebrow">Cotización</p>
               <h2 id="cotizacion-title">¿Tienes una idea o una fecha en mente?</h2>
               <p class="lead">Cuéntanos qué necesitas y para cuándo. Te decimos qué piezas conviene preparar.</p>
-              <button class="btn btn-primary btn-block-mobile closing__toggle" type="button" id="quote-toggle"
+              <button class="btn btn-primary btn-block-mobile closing__toggle" type="button" id="quote-toggle" data-nieve data-regalo
                       aria-expanded="false" aria-controls="quote-panel">
                 Cotizar mi proyecto
                 <svg class="icon icon--sm closing__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>

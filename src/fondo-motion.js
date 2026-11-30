@@ -12,6 +12,8 @@
  *   legibilidad; las tarjetas y el pie lo tapan con su propia superficie.
  * Solo usa el color de texto del tema (negro en Día, blanco en Noche).
  * Con «Reducir movimiento» queda estático (sin deriva, paralaje ni interacción).
+ * Temporada (data-temporada="navidad" en <html>): parte de los puntos se vuelven luces
+ * doradas, rojas y verdes que titilan; las líneas siguen en el color del texto.
  */
 import { isOverMark } from './marca-puntos.js';
 
@@ -55,6 +57,13 @@ const CFG = {
   alpha: { dot: 0.5, line: 0.2, lit: 4.5, halo: 0.55 },
 };
 
+/* Luces de Navidad: proporción de puntos de cada color (el resto, color del texto). */
+const LUCES = [
+  { p: 0.18, dia: '#b8892c', noche: '#f2c66d' }, // dorado
+  { p: 0.26, dia: '#c0263d', noche: '#ff6f81' }, // rojo navideño
+  { p: 0.12, dia: '#1d6b45', noche: '#7fd6a3' }, // verde pino
+];
+
 export function mountFondoMotion(canvas, mark) {
   if (!canvas) return;
   const root = document.documentElement;
@@ -69,6 +78,8 @@ export function mountFondoMotion(canvas, mark) {
   let calm = []; // rectángulos de texto en coordenadas del documento
   let calmView = []; // los que caen en pantalla en este cuadro
   let color = '#000';
+  let luces = []; // colores de las luces de temporada para el tema activo
+  const temporada = () => root.dataset.temporada === 'navidad';
   let halo = null;
   let raf = 0;
   let last = 0;
@@ -88,6 +99,8 @@ export function mountFondoMotion(canvas, mark) {
 
   function readColor() {
     color = getComputedStyle(root).getPropertyValue('--fg').trim() || '#000';
+    const noche = root.dataset.theme === 'dark';
+    luces = LUCES.map((l) => (noche ? l.noche : l.dia));
     halo = document.createElement('canvas');
     halo.width = halo.height = 64;
     const h = halo.getContext('2d');
@@ -135,6 +148,15 @@ export function mountFondoMotion(canvas, mark) {
     return P.calmFloor + (1 - P.calmFloor) * s;
   }
 
+  function tonoAlAzar() {
+    let r = Math.random();
+    for (let i = 0; i < LUCES.length; i++) {
+      if (r < LUCES[i].p) return i;
+      r -= LUCES[i].p;
+    }
+    return -1;
+  }
+
   function makeNode() {
     const a = Math.random() * Math.PI * 2;
     const v = CFG.drift[0] + Math.random() * (CFG.drift[1] - CFG.drift[0]);
@@ -150,6 +172,8 @@ export function mountFondoMotion(canvas, mark) {
       sy: 0,
       c: 1,
       luz: 0,
+      tono: tonoAlAzar(),
+      fase: Math.random() * Math.PI * 2,
     };
   }
 
@@ -258,11 +282,29 @@ export function mountFondoMotion(canvas, mark) {
         ctx.stroke();
       }
     }
+    const fiesta = temporada();
+    const t = performance.now() / 1000;
     for (const n of nodes) {
       if (n.luz > 0 && halo) {
         const m = n.r * 7;
         ctx.globalAlpha = Math.min(1, CFG.alpha.halo * n.luz * n.c);
         ctx.drawImage(halo, n.sx - m, n.sy - m, m * 2, m * 2);
+      }
+      if (fiesta && n.tono >= 0) {
+        // Luz de Navidad: más grande, con brillo suave y titilando (fija con «reducir movimiento»)
+        const titila = motion.matches ? 0.55 + 0.45 * Math.sin(t * 1.6 + n.fase) : 0.85;
+        const rr = n.r * 2.3 * (1 + 0.35 * n.luz);
+        ctx.fillStyle = luces[n.tono];
+        ctx.globalAlpha = Math.min(1, 0.28 * titila * Math.max(n.c, 0.5));
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, rr * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = Math.min(1, (0.5 + 0.5 * titila) * Math.max(n.c, 0.5));
+        ctx.beginPath();
+        ctx.arc(n.sx, n.sy, rr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = color;
+        continue;
       }
       ctx.globalAlpha = Math.min(1, CFG.alpha.dot * n.c * (1 + 1.4 * n.luz));
       ctx.beginPath();

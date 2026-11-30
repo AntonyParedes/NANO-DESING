@@ -89,3 +89,14 @@ El texto del mensaje nunca se envía al píxel y el botón funciona igual con el
 Verde pino como único acento en la web principal: `--accent` / `--on-accent` en `src/styles.css`
 (Día `#1d5c3f` con texto blanco; Noche `#7fc9a0` con texto negro). Solo en `.btn-primary`, casillas marcadas de
 «¿Qué quieres dar a conocer?», su resumen y los chips de rubro. Para volver al monocromo, iguala esos tokens a `--inverse-bg` / `--inverse-fg`.
+
+## Temporada de Navidad en la web principal
+
+Todo depende de `data-temporada="navidad"` en `<html>` (`index.html`); al borrarlo se retira sin tocar nada más:
+
+- Guirnalda de la portada y escena navideña del pie.
+- Constelación con luces doradas, rojas y verdes que titilan (`LUCES` en `src/fondo-motion.js`).
+- Nieve que cae y se acumula sobre los botones `[data-nieve]` (`src/nieve.js`); al tocarlos se sacude.
+- Botón regalo: cinta y lazo rojo en los botones `[data-regalo]` (`src/regalo.js`); al tocar, el lazo sale volando
+  y la acción (WhatsApp o formulario) ocurre al instante.
+- Estilos de estos efectos en `src/efectos-navidad.css`. Con «reducir movimiento», nieve fija y sin animaciones.

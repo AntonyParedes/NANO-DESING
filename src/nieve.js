@@ -3,11 +3,18 @@
    y apagado con «reducir movimiento» (ahí el botón muestra una capa de nieve fija).
    Al tocar o pasar el cursor por un botón, la nieve se sacude y vuelve a acumularse. */
 
+import './efectos-navidad.css';
+
 const MAX_CAPA = 1; // 1 = capa completa (≈12 px)
 const POR_COPO = 0.035; // cuánto suma cada copo que cae sobre un botón
 
 export function mountNieve(canvas, selector = '[data-nieve]') {
-  if (!canvas) return;
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.className = 'nieve';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.prepend(canvas);
+  }
   const botones = [...document.querySelectorAll(selector)];
   const capas = new Map();
   botones.forEach((b) => {

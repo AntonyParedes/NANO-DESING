@@ -19,12 +19,12 @@
   --granate: #9b2335;
   --granate-suave: rgba(155, 35, 53, 0.1);
   --pino-suave: rgba(29, 92, 63, 0.1);
-  /* Cierre: bloque pino con botón granate (texto blanco 7:1) */
+  /* Cierre: bloque pino con botón crema (texto pino 7:1) y lazo rojo */
   --cierre-bg: #1d5c3f;
   --cierre-fg: #faf3e3;
   --cierre-muted: #d7e6dc;
-  --cierre-btn: #a3263a;
-  --cierre-btn-fg: #ffffff;
+  --cierre-btn: #faf3e3;
+  --cierre-btn-fg: #1d5c3f;
   color-scheme: light;
 }
 
@@ -374,49 +374,8 @@
   border-image: repeating-linear-gradient(-45deg, var(--granate) 0 10px, var(--bg) 10px 14px, var(--accent) 14px 24px, var(--bg) 24px 28px) 6;
 }
 
-/* ---------- Nieve ---------- */
-.nieve {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 40;
-  pointer-events: none;
-}
-[data-nieve] {
-  position: relative;
-  overflow: visible;
-}
-/* Capa de nieve sobre el botón: un montículo blanco que crece con --nieve (0 a 1) */
-.nieve-capa {
-  --nieve: 0;
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  bottom: calc(100% - 5px);
-  height: calc(var(--nieve) * 14px + 2px);
-  opacity: min(1, calc(var(--nieve) * 5));
-  pointer-events: none;
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'><path d='M0 24V17C0 11 5 9 11 9c6-6 16-8 24-3 7-6 19-6 26 0 8-5 19-4 25 2 8-6 20-6 27 0 7-4 17-4 23 1 8-5 19-4 25 2 6-3 14-2 18 3 5 0 9 4 9 9v8z' fill='%23ffffff'/></svg>") center bottom / 100% 100% no-repeat;
-  filter: drop-shadow(0 1px 1px rgba(15, 36, 27, 0.28));
-  transition: height 0.4s ease-out;
-}
-/* Al tocar: la nieve se sacude con un pequeño temblor */
-.nieve-sacude {
-  animation: nieve-sacude 0.4s ease-out;
-}
-@keyframes nieve-sacude {
-  25% { transform: rotate(-1.2deg); }
-  60% { transform: rotate(1deg); }
-  100% { transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .nav-hero__estrellas i,
-  .nieve-sacude {
+  .nav-hero__estrellas i {
     animation: none;
-  }
-  .nieve-capa {
-    transition: none;
   }
 }

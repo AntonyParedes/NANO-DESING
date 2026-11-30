@@ -4,6 +4,8 @@ import { WHATSAPP_NUMBER, WHATSAPP_GREETING, HERO_VIDEO, VIDEOS, SOCIAL, SERVICE
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountMarcaPuntos } from './marca-puntos.js';
 import { renderMedia, esc } from './media.js';
+import { mountNieve } from './nieve.js';
+import { mountRegalos } from './regalo.js';
 
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -134,6 +136,12 @@ if (worksList && VIDEOS.length) {
   }
 }
 mountFondoMotion(document.getElementById('fondo'), document.getElementById('hero-marca'));
+
+/* Temporada de Navidad: nieve que se acumula y lazo rojo en los botones de acción */
+if (root.dataset.temporada === 'navidad') {
+  mountNieve();
+  mountRegalos();
+}
 
 /* ---------- Servicios y cotización ---------- */
 
