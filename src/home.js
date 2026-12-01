@@ -1,4 +1,4 @@
-/* Portada visual: pantalla de carga, videos en arco, marcas en movimiento, flyers en arco y cierre.
+/* Portada visual: videos en arco, marcas en movimiento, flyers en arco y cierre.
    Las secciones largas (cifras, formulario, Facebook Ads, servicios, cómo trabajamos) están en /servicios/. */
 import '@fontsource-variable/manrope';
 import './styles.css';
@@ -15,59 +15,6 @@ const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- WhatsApp ---------- */
 const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_GREETING)}`;
 document.querySelectorAll('[data-wa="greeting"]').forEach((a) => (a.href = waHref));
-
-/* ---------- Pantalla de carga (primera visita de la sesión) ---------- */
-const loader = document.getElementById('loader');
-const pct = document.getElementById('loader-pct');
-let yaVisto = false;
-try {
-  yaVisto = sessionStorage.getItem('nano-intro') === '1';
-  sessionStorage.setItem('nano-intro', '1');
-} catch (e) {
-  /* sin almacenamiento: se muestra igual */
-}
-
-function cerrarLoader() {
-  if (!loader || loader.dataset.estado === 'saliendo') return;
-  loader.dataset.estado = 'saliendo';
-  const fin = () => loader.remove();
-  if (reduce.matches) {
-    loader.style.opacity = '0';
-    setTimeout(fin, 300);
-  } else {
-    setTimeout(fin, 1300);
-  }
-}
-
-if (loader && yaVisto) loader.remove();
-else if (loader) {
-  loader.dataset.estado = 'cargando';
-  const inicio = performance.now();
-  let real = 0; // progreso real (0–1): portadas cercanas y tipografía
-  const pendientes = VIDEOS.slice(0, 3).map((v) => v.poster);
-  let listos = 0;
-  pendientes.forEach((src) => {
-    const im = new Image();
-    im.onload = im.onerror = () => {
-      listos += 1;
-      real = listos / (pendientes.length + 1);
-    };
-    im.src = src;
-  });
-  document.fonts?.ready.then(() => (real += 1 / (pendientes.length + 1)));
-  let mostrado = 0;
-  const tick = (t) => {
-    const transcurrido = t - inicio;
-    // El contador nunca pasa al progreso real, salvo al llegar al tope de 2,2 s
-    const meta = transcurrido > 2200 ? 1 : Math.min(real, transcurrido / 700);
-    mostrado += (meta - mostrado) * 0.12;
-    if (meta === 1 && 1 - mostrado < 0.01) mostrado = 1;
-    pct.textContent = `${Math.round(mostrado * 100)}%`;
-    if (mostrado >= 1) setTimeout(cerrarLoader, 150);
-    else requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
 
 /* ---------- Día / Noche: sigue al dispositivo; el botón cambia solo esta visita ---------- */
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');

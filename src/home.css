@@ -1,98 +1,5 @@
 /* Portada visual (index.html + src/home.js). Base, tokens y temas en styles.css. */
 
-/* ---------- Pantalla de carga ---------- */
-.loader {
-  display: none;
-}
-.js .loader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-  /* Seguro: si el script no responde, la pantalla se retira sola a los 4 s */
-  animation: loader-seguro 0.3s 4s forwards;
-}
-@keyframes loader-seguro {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-.loader__content {
-  display: grid;
-  justify-items: center;
-  gap: 18px;
-  transition: opacity 0.2s ease;
-}
-.loader__iso {
-  width: 64px;
-  aspect-ratio: 900 / 973;
-  background: url('/brand/isotipo-degradado-negro-160.png') center / contain no-repeat;
-  animation: loader-latido 1.4s ease-in-out infinite;
-}
-:root[data-theme='dark'] .loader__iso {
-  background-image: url('/brand/isotipo-degradado-blanco-160.png');
-}
-@keyframes loader-latido {
-  50% {
-    transform: scale(1.08);
-  }
-}
-.loader__pct {
-  font-size: 3.5rem;
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-/* Cortina: tres franjas que barren la pantalla de izquierda a derecha */
-.loader__cortina i {
-  position: absolute;
-  inset: 0;
-  transform: translateX(-101%);
-}
-.loader__cortina i:nth-child(1) {
-  background: var(--accent);
-}
-.loader__cortina i:nth-child(2) {
-  background: #9b2335;
-}
-.loader__cortina i:nth-child(3) {
-  background: #d8b25c;
-}
-.loader[data-estado='saliendo'] {
-  background: transparent;
-  transition: background-color 0s 0.5s;
-  pointer-events: none;
-}
-.loader[data-estado='saliendo'] .loader__content {
-  opacity: 0;
-}
-.loader[data-estado='saliendo'] .loader__cortina i {
-  animation: cortina 1.1s cubic-bezier(0.7, 0, 0.3, 1) forwards;
-}
-.loader[data-estado='saliendo'] .loader__cortina i:nth-child(2) {
-  animation-delay: 0.08s;
-}
-.loader[data-estado='saliendo'] .loader__cortina i:nth-child(3) {
-  animation-delay: 0.16s;
-}
-@keyframes cortina {
-  0% {
-    transform: translateX(-101%);
-  }
-  45%,
-  50% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(101%);
-  }
-}
-
 /* ---------- Cabecera: Día/Noche · logo centrado · Menú ---------- */
 .home-header__inner {
   display: grid;
@@ -465,8 +372,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .sello__texto,
-  .marcas__track,
-  .loader__iso {
+  .marcas__track {
     animation: none;
   }
   .marcas__viewport {

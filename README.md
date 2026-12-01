@@ -111,8 +111,7 @@ En `/navidad/` la base es verde pino profundo y «Qué incluye» va en una franj
 
 Técnica tomada de agrumeafarm.it (inspeccionada, sin copiar marca ni textos), hecha sin librerías:
 
-- `index.html` + `src/home.js` + `src/home.css`: pantalla de carga (isotipo y contador, cortina pino/granate/dorado;
-  solo en la primera visita de la sesión), videos en arco, «Videos y flyers que venden», sello «Coticemos» (WhatsApp),
+- `index.html` + `src/home.js` + `src/home.css`: videos en arco (sin pantalla de carga: la portada aparece de inmediato), «Videos y flyers que venden», sello «Coticemos» (WhatsApp),
   marcas en movimiento, flyers en arco y cierre.
 - `src/carrusel.js`: carrusel en arco. Cada pieza crece al acercarse al centro, se inclina y baja en arco; avanza solo,
   se arrastra con el dedo y respeta «reducir movimiento». Solo carga las imágenes cercanas.
