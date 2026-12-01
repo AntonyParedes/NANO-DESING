@@ -66,13 +66,17 @@
         <button class="home-menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="home-menu">Menú</button>
       </div>
       <nav class="home-menu" id="home-menu" aria-label="Principal" hidden>
-        <div class="container">
-          <a href="#inicio">Videos</a>
-          <a href="?panel=flyers" data-panel="flyers">Flyers</a>
+        <div class="container home-menu__grid">
+          <p class="home-menu__label">NANO DESIGN</p>
+          <a href="#inicio" data-ir-inicio>Inicio</a>
+          <a href="?panel=sobre-nosotros" data-panel="sobre-nosotros">Sobre nosotros<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="?panel=servicios" data-panel="servicios">Servicios<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="?panel=como-trabajamos" data-panel="como-trabajamos">Cómo trabajamos<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <p class="home-menu__label">Nuestro trabajo</p>
+          <a href="#arc-videos">Videos</a>
+          <a href="?panel=flyers" data-panel="flyers">Flyers<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="#anuncios">Anuncios</a>
-          <a href="?panel=servicios" data-panel="servicios">Servicios</a>
-          <a href="?panel=como-trabajamos" data-panel="como-trabajamos">Cómo trabajamos</a>
-          <a href="?panel=cotizar" data-panel="cotizar">Cotizar</a>
+          <a class="btn btn-primary btn-block home-menu__cta" href="?panel=cotizar" data-panel="cotizar">Cotizar mi proyecto</a>
         </div>
       </nav>
     </header>
@@ -235,6 +239,25 @@
     </a>
 
     <!-- Paneles del menú: se abren encima de la portada (src/paneles.js). «Atrás» los cierra. -->
+    <dialog class="panel" id="panel-sobre-nosotros" aria-labelledby="panel-sobre-nosotros-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panel-sobre-nosotros-title">Sobre nosotros</h2>
+        <button class="icon-btn panel__cerrar" type="button" data-panel-cerrar aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="panel__body nosotros">
+        <p class="nosotros__intro">NANO DESIGN crea videos, flyers y campañas en Facebook e Instagram para negocios e instituciones en Perú.</p>
+        <p class="panel__lead">Te acompañamos desde la idea y el texto hasta las piezas listas para publicar. Si también quieres pautar, configuramos y lanzamos tu campaña.</p>
+        <h3 class="nosotros__titulo">Sectores con los que trabajamos</h3>
+        <ul class="nosotros__sectores" role="list">
+          <li>Sector público</li><li>Comercio</li><li>Gastronomía</li><li>Telecomunicaciones</li><li>Minería</li><li>Bienestar</li>
+        </ul>
+        <h3 class="nosotros__titulo">Empresas e instituciones</h3>
+        <ul class="nosotros__logos" id="nosotros-logos" role="list"></ul>
+        <h3 class="nosotros__titulo">Síguenos</h3>
+        <ul class="site-footer__links nosotros__redes" id="nosotros-redes" role="list"></ul>
+      </div>
+      <div class="panel__foot"><a class="btn btn-primary btn-block" data-wa="greeting" href="https://wa.me/51931696786" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Coticemos por WhatsApp</a></div>
+    </dialog>
     <dialog class="panel" id="panel-como-trabajamos" aria-labelledby="panel-como-trabajamos-title">
       <div class="panel__head">
         <h2 class="panel__title" id="panel-como-trabajamos-title">Cómo trabajamos</h2>

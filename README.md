@@ -117,6 +117,9 @@ Técnica tomada de agrumeafarm.it (inspeccionada, sin copiar marca ni textos), h
   se arrastra con el dedo y respeta «reducir movimiento». Solo carga las imágenes cercanas.
 - Videos: el del centro reproduce sin sonido un clip de 6 s de `public/videos/clips/` (110–410 KB). Al tocarlo se abre el
   MP4 completo con sonido. Clips: `ffmpeg -ss 1 -t 6 -i video.mp4 -an -vf "scale=360:640:force_original_aspect_ratio=increase,crop=360:640,fps=24" -c:v libx264 -crf 31 -movflags +faststart clips/video.mp4`
+- Menú ordenado en dos grupos: «NANO DESIGN» (Inicio, Sobre nosotros, Servicios, Cómo trabajamos) y «Nuestro trabajo»
+  (Videos, Flyers, Anuncios), más el botón «Cotizar mi proyecto». «Sobre nosotros» muestra quiénes somos, sectores,
+  logos de clientes y redes (texto general, sin cifras ni datos sin confirmar).
 - Menú con paneles (`src/paneles.js`): Flyers (galería completa con filtro por rubro), Servicios, Cómo trabajamos,
   Cotizar (selector + negocio + rubro → WhatsApp) y Facebook Ads se abren encima de la portada, sin cambiar de página.
   La dirección pasa a `/?panel=nombre`: «Atrás» cierra el panel y el enlace abre el panel directo.

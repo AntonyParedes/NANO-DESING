@@ -43,6 +43,11 @@ function setMenu(open) {
 }
 menuBtn.addEventListener('click', () => setMenu(menu.hidden));
 menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+// «Inicio»: vuelve arriba de la portada
+document.querySelector('[data-ir-inicio]').addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+});
 document.addEventListener('keydown', (e) => e.key === 'Escape' && !menu.hidden && setMenu(false));
 
 /* ---------- Visor: video completo con sonido o flyer grande ---------- */

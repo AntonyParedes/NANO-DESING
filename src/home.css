@@ -37,17 +37,86 @@
   border-bottom: 1px solid var(--line);
   padding-block: 8px 16px;
 }
-.home-menu .container {
+.home-menu {
+  max-height: calc(100svh - var(--header-h));
+  overflow-y: auto;
+}
+.home-menu__grid {
   display: grid;
 }
-.home-menu a {
+.home-menu__label {
+  margin: 14px 0 2px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.home-menu__label:first-child {
+  margin-top: 4px;
+}
+.home-menu a:not(.btn) {
   display: flex;
   align-items: center;
-  min-height: 52px;
+  justify-content: space-between;
+  min-height: 50px;
   border-bottom: 1px solid var(--line);
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 400;
   text-decoration: none;
+}
+.home-menu a:not(.btn) .icon {
+  color: var(--muted);
+}
+.home-menu__cta {
+  margin-top: 18px;
+}
+
+/* Sobre nosotros */
+.nosotros__intro {
+  margin-bottom: 12px;
+  font-size: 1.375rem;
+  font-weight: 300;
+  line-height: 1.35;
+}
+.nosotros__titulo {
+  margin: 22px 0 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nosotros__sectores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nosotros__sectores li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+.nosotros__logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 12px;
+  align-items: center;
+  justify-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nosotros__logos .marcas__img {
+  height: 38px;
+  max-width: 100%;
+}
+.nosotros__redes {
+  justify-content: flex-start;
 }
 
 /* ---------- 1. Portada ---------- */

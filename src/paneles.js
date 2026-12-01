@@ -1,7 +1,7 @@
 /* Paneles del menú (Cómo trabajamos, Servicios, Cotizar, Facebook Ads y Flyers).
    Se abren encima de la portada sin cambiar de página; la dirección pasa a «?panel=nombre»
    para que «Atrás» los cierre y un enlace como /?panel=cotizar los abra directo. */
-import { SERVICE_GROUPS, FLYERS, RUBROS } from './config.js';
+import { SERVICE_GROUPS, FLYERS, RUBROS, CLIENTS, SOCIAL } from './config.js';
 
 const withPeriod = (s) => (/[.!?…]$/.test(s) ? s : `${s}.`);
 const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -105,6 +105,15 @@ export function mountPaneles({ waLink, abrirVisor }) {
         .join('')}
     </li>`,
   ).join('');
+
+  /* ---------- Sobre nosotros: logos de clientes y redes configuradas ---------- */
+  document.getElementById('nosotros-logos').innerHTML = CLIENTS.map(
+    (c) => `<li><img class="marcas__img marcas__img--dia" src="${c.logo}" alt="${c.name}" loading="lazy" decoding="async" /><img class="marcas__img marcas__img--noche" src="${c.logoDark || c.logo}" alt="" loading="lazy" decoding="async" /></li>`,
+  ).join('');
+  document.getElementById('nosotros-redes').innerHTML = Object.entries(SOCIAL)
+    .filter(([, url]) => url)
+    .map(([name, url]) => `<li><a class="social-link" href="${url}" target="_blank" rel="noopener" aria-label="${name}" title="${name}"><img class="social-icon" src="/brand/redes/${name.toLowerCase()}.webp" alt="" width="40" height="40" loading="lazy" decoding="async" /></a></li>`)
+    .join('');
 
   /* ---------- Cotizar: lo marcado + negocio + rubro → mensaje de WhatsApp ---------- */
   const form = document.getElementById('cotizar-form');
