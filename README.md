@@ -106,3 +106,17 @@ Todo depende de `data-temporada="navidad"` en `<html>` (`index.html`); al borrar
 Se mantiene el negro con texto blanco. Las tarjetas son gris `#1c1c1e` y las secciones Cifras, Servicios y
 Cotización van en una franja gris (`--band`, ≈ `#141414`) con tarjetas `#262628`, para que no todo sea oscuro.
 En `/navidad/` la base es verde pino profundo y «Qué incluye» va en una franja gris verdosa.
+
+## Portada visual (desde dic. 2026)
+
+Técnica tomada de agrumeafarm.it (inspeccionada, sin copiar marca ni textos), hecha sin librerías:
+
+- `index.html` + `src/home.js` + `src/home.css`: pantalla de carga (isotipo y contador, cortina pino/granate/dorado;
+  solo en la primera visita de la sesión), videos en arco, «Videos y flyers que venden», sello «Coticemos» (WhatsApp),
+  marcas en movimiento, flyers en arco y cierre.
+- `src/carrusel.js`: carrusel en arco. Cada pieza crece al acercarse al centro, se inclina y baja en arco; avanza solo,
+  se arrastra con el dedo y respeta «reducir movimiento». Solo carga las imágenes cercanas.
+- Videos: el del centro reproduce sin sonido un clip de 6 s de `public/videos/clips/` (110–410 KB). Al tocarlo se abre el
+  MP4 completo con sonido. Clips: `ffmpeg -ss 1 -t 6 -i video.mp4 -an -vf "scale=360:640:force_original_aspect_ratio=increase,crop=360:640,fps=24" -c:v libx264 -crf 31 -movflags +faststart clips/video.mp4`
+- `servicios/index.html`: todas las secciones anteriores (cifras, «¿Qué quieres dar a conocer?», videos, galería de flyers,
+  Facebook Ads, servicios, cómo trabajamos y cotización) con `src/main.js`.

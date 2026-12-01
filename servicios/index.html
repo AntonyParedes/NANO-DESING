@@ -1,0 +1,658 @@
+<!doctype html>
+<!-- Temporada: data-temporada="navidad" muestra la guirnalda de la portada, la escena navideña del pie,
+     las luces de colores en la constelación, la nieve que cae
+     y el lazo rojo de los botones [data-regalo]. Para retirarlo todo al terminar la temporada, borra este atributo. -->
+<html lang="es-PE" data-theme="light" data-temporada="navidad">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Servicios | NANO DESIGN</title>
+    <meta name="description" content="Videos y flyers para ofertas, aperturas y eventos. Si también quieres pautar, configuramos tu campaña en Facebook e Instagram. Para negocios e instituciones en Perú." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <!-- Vista previa al compartir (WhatsApp, Facebook, X). La imagen va en URL absoluta del dominio público. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NANO DESIGN" />
+    <meta property="og:url" content="https://nano-design-peru.vercel.app/servicios/" />
+    <link rel="canonical" href="https://nano-design-peru.vercel.app/servicios/" />
+    <meta property="og:title" content="Servicios | NANO DESIGN" />
+    <meta property="og:description" content="Videos y flyers para ofertas, aperturas y eventos. Si también quieres pautar, configuramos tu campaña en Facebook e Instagram. Para negocios e instituciones en Perú." />
+    <meta property="og:image" content="https://nano-design-peru.vercel.app/og-image.png" />
+    <meta property="og:image:secure_url" content="https://nano-design-peru.vercel.app/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo de NANO DESIGN" />
+    <meta property="og:locale" content="es_PE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Servicios | NANO DESIGN" />
+    <meta name="twitter:description" content="Videos y flyers para ofertas, aperturas y eventos. Si también quieres pautar, configuramos tu campaña en Facebook e Instagram. Para negocios e instituciones en Perú." />
+    <meta name="twitter:image" content="https://nano-design-peru.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Logotipo de NANO DESIGN" />
+    <script>
+      // Al recargar, la página vuelve al inicio (el navegador no restaura el scroll).
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      // Aplica el tema del dispositivo antes de pintar, para evitar parpadeos.
+      // Cada visita empieza con el modo del dispositivo; el botón solo cambia la visita actual.
+      (function () {
+        // Borra la elección que versiones anteriores guardaban para siempre.
+        try { localStorage.removeItem('nano-theme'); } catch (e) {}
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var r = document.documentElement;
+        r.classList.add('js');
+        r.setAttribute('data-theme', dark ? 'dark' : 'light');
+        r.setAttribute('data-theme-pref', 'system');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#000000' : '#ffffff');
+      })();
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <!-- Fondo de constelación en toda la página; responde al cursor (src/fondo-motion.js) -->
+    <canvas class="fondo" id="fondo" aria-hidden="true"></canvas>
+
+
+    <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand" href="/" aria-label="NANO DESIGN, ir a la portada">
+          <span class="logotipo" aria-hidden="true"></span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Principal">
+          <a href="#videos" data-spy="videos">Videos</a>
+          <a href="#flyers" data-spy="flyers">Flyers</a>
+          <a href="#facebook-ads" data-spy="facebook-ads">Facebook Ads</a>
+          <a href="#servicios" data-spy="servicios">Servicios</a>
+          <a href="#cotizacion" data-spy="cotizacion">Cotizar</a>
+        </nav>
+
+        <div class="header-actions">
+          <!-- Día / Noche: un solo botón de ícono. Por defecto sigue al sistema. -->
+          <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Cambiar a modo Noche">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+
+          <button
+            class="icon-btn menu-toggle"
+            type="button"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menú"
+          >
+            <svg class="icon icon-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <div class="container mobile-menu__inner">
+          <nav aria-label="Menú móvil">
+            <a href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="/brand/icons/navigation.svg#videos" /></svg><span>Videos</span></a>
+            <a href="#flyers" data-spy="flyers"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="/brand/icons/navigation.svg#flyers" /></svg><span>Flyers</span></a>
+            <a href="#facebook-ads" data-spy="facebook-ads"><img class="icon dock__logo" src="/brand/redes/meta.webp" alt="" width="22" height="22" decoding="async" /><span>Facebook Ads</span></a>
+            <a href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
+            <a href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="/brand/icons/navigation.svg#cotizacion" /></svg><span>Cotizar</span></a>
+          </nav>
+          <a class="btn btn-primary btn-block" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Cotizar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <!-- Inicio: oferta y WhatsApp primero, showreel después -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <!-- Navidad: guirnalda decorativa bajo la navegación (CSS; no recibe toques) -->
+        <div class="garland temporada-navidad" aria-hidden="true">
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <span class="garland__seg"><i class="garland__bulb"></i></span>
+          <!-- Adornos colgados de las uniones del cable (posición por tamaño de pantalla en styles.css) -->
+          <span class="garland__hang garland__hang--granate"><i class="garland__esfera"></i></span>
+          <span class="garland__hang garland__hang--ambar"><i class="garland__esfera"></i></span>
+          <span class="garland__hang garland__hang--estrella">
+            <svg class="garland__estrella" viewBox="-10 -10 20 20" focusable="false"><polygon points="0.00,-9.00 1.65,-3.97 6.36,-6.36 3.97,-1.65 9.00,0.00 3.97,1.65 6.36,6.36 1.65,3.97 0.00,9.00 -1.65,3.97 -6.36,6.36 -3.97,1.65 -9.00,0.00 -3.97,-1.65 -6.36,-6.36 -1.65,-3.97" /></svg>
+          </span>
+        </div>
+        <div class="container hero__grid">
+          <div class="hero__copy reveal">
+            <p class="eyebrow"><a href="/">Inicio</a> · Servicios</p>
+            <h1 id="hero-title">Servicios y cómo trabajamos</h1>
+            <p class="lead">Videos, flyers y campañas en Facebook e Instagram para negocios e instituciones.</p>
+            <div class="cta-row">
+              <a class="btn btn-primary" data-wa="greeting" data-regalo href="#cotizacion" target="_blank" rel="noopener">
+                Cotizar por WhatsApp
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="#proceso">
+                Cómo trabajamos
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Los logos de clientes están en la portada (franja en movimiento). -->
+
+      <!-- Cifras: visibles desde el inicio (sin animación de entrada). Referencia: Santa IA.
+           La cuadrícula se adapta sola a 3 o 4 tarjetas (src/styles.css, «Nuestro trabajo en cifras»). -->
+      <section class="section stats" id="cifras" aria-labelledby="cifras-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Resultados</p>
+            <h2 id="cifras-title">Nuestro trabajo en cifras</h2>
+          </header>
+          <ul class="stats__list" role="list">
+            <li class="stat">
+              <p class="stat__value"><span class="stat__unit">Más de</span> <span class="stat__num">600 mil</span> <span class="stat__unit">vistas</span></p>
+              <span class="stat__rule" aria-hidden="true"></span>
+              <p class="stat__text">En contenido publicado</p>
+            </li>
+            <li class="stat">
+              <p class="stat__value"><span class="stat__num">1 a 3</span> <span class="stat__unit">días</span></p>
+              <span class="stat__rule" aria-hidden="true"></span>
+              <p class="stat__text">Plazo habitual de entrega de piezas, según el alcance y previa coordinación</p>
+            </li>
+            <li class="stat">
+              <p class="stat__value"><span class="stat__num">10</span> <span class="stat__unit">marcas e instituciones</span></p>
+              <span class="stat__rule" aria-hidden="true"></span>
+              <p class="stat__text">Han confiado en nuestro trabajo</p>
+            </li>
+            <!-- PENDIENTE: activar solo con la moneda y la métrica de Meta Ads confirmadas.
+                 Texto según la métrica: «Por conversación iniciada en una campaña de Meta Ads»
+                 o «Por clic en una campaña de Meta Ads». Anteponer «hasta» solo si S/ 0.50 es
+                 un máximo comprobado en el conjunto citado.
+            <li class="stat">
+              <p class="stat__value"><span class="stat__num">S/ 0.50</span></p>
+              <span class="stat__rule" aria-hidden="true"></span>
+              <p class="stat__text">Por conversación iniciada en una campaña de Meta Ads</p>
+            </li>
+            -->
+          </ul>
+        </div>
+      </section>
+
+      <!-- Qué quiere dar a conocer: lo marcado viaja al resumen de #cotizacion y al mensaje de WhatsApp (src/main.js) -->
+      <section class="section goals" id="que-quieres" aria-labelledby="que-quieres-title">
+        <div class="container">
+          <form class="goals__form" id="goals-form">
+            <fieldset class="goals__fieldset">
+              <legend class="section-head">
+                <h2 id="que-quieres-title">¿Qué quieres dar a conocer?</h2>
+                <span class="lead goals__lead">Marca lo que tienes en mente. Tus opciones se incluirán en el mensaje de WhatsApp.</span>
+              </legend>
+              <ul class="goals__list" role="list">
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una oferta o un producto" data-phrase="promocionar una oferta o un producto" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una oferta o un producto</strong><span>Quiero mostrar qué vendo y cómo comprarlo.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una apertura o un evento" data-phrase="anunciar una apertura o un evento" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una apertura o un evento</strong><span>Quiero que la gente se entere y sepa dónde ir.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Mi negocio o mis servicios" data-phrase="dar a conocer nuestro negocio o nuestros servicios" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Mi negocio o mis servicios</strong><span>Quiero que más personas conozcan lo que hago.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una actividad o un comunicado" data-phrase="difundir una actividad o un comunicado" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una actividad o un comunicado</strong><span>Necesito difundir información para mi comunidad.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una campaña en Facebook e Instagram" data-phrase="lanzar o renovar una campaña en Facebook e Instagram" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una campaña en Facebook e Instagram</strong><span>Quiero lanzar anuncios o renovar los de mi campaña.</span></span>
+                  </label>
+                </li>
+              </ul>
+            </fieldset>
+            <!-- Abre una ventana superpuesta (no salta a #cotizacion) -->
+            <button class="btn btn-primary btn-block-mobile goals__submit" type="button" id="goals-toggle" data-regalo
+                    aria-haspopup="dialog" aria-expanded="false" aria-controls="goals-panel">
+              Cotizar mi proyecto
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+
+            <!-- Ventana superpuesta: hoja inferior en celular, centrada en escritorio. Esc o tocar fuera la cierra. -->
+            <dialog class="goals__sheet" id="goals-panel" aria-labelledby="goals-panel-title">
+             <div class="goals__panel">
+              <div class="goals__panel-head">
+                <h3 class="goals__panel-title" id="goals-panel-title">Cuéntanos de tu proyecto</h3>
+                <button class="icon-btn goals__close" type="button" id="goals-close" aria-label="Cerrar">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+              </div>
+              <div class="field">
+                <label for="goals-negocio">Nombre de tu negocio o institución <span aria-hidden="true">*</span></label>
+                <input id="goals-negocio" name="goals-negocio" type="text" autocomplete="organization" maxlength="80"
+                       required aria-describedby="goals-negocio-error" />
+                <p class="field__error" id="goals-negocio-error" hidden>Escribe el nombre de tu negocio o institución.</p>
+              </div>
+              <div class="field">
+                <label for="goals-rubro">¿A qué se dedica? <span aria-hidden="true">*</span></label>
+                <p class="field__help" id="goals-rubro-help">Cuéntanos en una frase.</p>
+                <input id="goals-rubro" name="goals-rubro" type="text" maxlength="140" required
+                       placeholder="Ej. Atención dental" aria-describedby="goals-rubro-help goals-rubro-error" />
+                <p class="field__error" id="goals-rubro-error" hidden>Cuéntanos en una frase a qué se dedica.</p>
+              </div>
+              <div class="goals__recap" aria-live="polite">
+                <p class="goals__recap-title">Lo que marcaste</p>
+                <p class="goals__recap-text" id="goals-recap"></p>
+              </div>
+              <a class="btn btn-primary btn-block-mobile" id="goals-wa" href="https://wa.me/51931696786" target="_blank" rel="noopener">
+                Continuar en WhatsApp
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <p class="form__hint"><span aria-hidden="true">*</span> Campos obligatorios. Revisas el mensaje y lo envías desde WhatsApp.</p>
+             </div>
+            </dialog>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="videos" aria-labelledby="videos-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Videos</p>
+            <h2 id="videos-title">Videos que nuestros clientes ya publicaron</h2>
+            <p class="lead">Piezas de SEMSAC, Plaza Móvil, la Municipalidad de La Mar y Tiendas Sosa. Míralas aquí o en la publicación original.</p>
+          </header>
+          <!-- Tarjetas generadas desde VIDEOS (src/config.js) -->
+          <div class="works" id="works-list"></div>
+          <button class="btn btn-secondary flyers__more" type="button" id="works-more" hidden>Ver todos los videos</button>
+        </div>
+      </section>
+
+      <section class="section" id="flyers" aria-labelledby="flyers-title" hidden>
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Flyers</p>
+            <h2 id="flyers-title">Flyers para ofertas, aperturas y eventos</h2>
+            <p class="lead">Cada uno muestra qué se ofrece, cuándo y cómo pedir. Elige un rubro y toca un flyer para verlo completo.</p>
+          </header>
+          <div class="chips" id="flyer-filters" role="group" aria-label="Filtrar flyers por rubro"></div>
+          <ul class="flyers" id="flyer-list" role="list"></ul>
+          <button class="btn btn-secondary flyers__more" type="button" id="flyer-more" hidden>Ver todos</button>
+          <!-- Cierre único del portafolio: vuelve al selector y a la cotización rápida -->
+          <div class="works__cta">
+            <p>¿Quieres algo así para tu negocio?</p>
+            <a class="btn btn-primary" href="#que-quieres" id="portfolio-cta">
+              Quiero una pieza así
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="lightbox" id="flyer-viewer" aria-label="Flyer en tamaño completo">
+        <button class="icon-btn lightbox__close" type="button" id="flyer-close" aria-label="Cerrar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <img id="flyer-big" alt="" />
+        <p class="lightbox__caption" id="flyer-caption"></p>
+      </dialog>
+
+      <!-- Facebook Ads: texto a la izquierda y montaje de tres capturas a la derecha; en celular, el montaje va debajo del título.
+           Capturas estáticas (sin enlaces ni visor), recortadas y sin datos de la cuenta ni montos gastados. -->
+      <section class="section fbads" id="facebook-ads" aria-labelledby="fbads-title">
+        <div class="container fbads__grid">
+          <header class="fbads__intro">
+            <p class="eyebrow fbads__eyebrow">
+              <img src="/brand/redes/meta.webp" alt="" width="18" height="18" loading="lazy" decoding="async" />
+              Facebook Ads
+            </p>
+            <h2 id="fbads-title">De tu oferta a un anuncio que invita a escribirte</h2>
+            <p class="lead">Tienes una promoción y quieres que llegue a más personas. Creamos el anuncio, configuramos la campaña en Facebook e Instagram y llevamos a los interesados a tu WhatsApp o a tu web.</p>
+          </header>
+
+          <!-- Montaje en diagonal ascendente (técnica de abanico: perspectiva + capas en 3D).
+               Atrás: Tiendas Sosa · En medio: resultados de SEMSAC · Adelante: anuncio de SEMSAC. -->
+          <div class="fbads__visual">
+            <div class="fbads__stage">
+              <div class="fbads__fan">
+                <figure class="fbads__layer fbads__layer--sosa">
+                  <figcaption class="fbads__tag">Otro caso</figcaption>
+                  <img src="/facebook-ads/resultados-sosa.webp" alt="Resultados de una campaña de Tiendas Sosa: 123 conversaciones y S/ 1,33 por conversación." width="438" height="215" loading="lazy" decoding="async" draggable="false" />
+                </figure>
+                <figure class="fbads__layer fbads__layer--semsac">
+                  <figcaption class="fbads__tag">Misma campaña</figcaption>
+                  <img src="/facebook-ads/resultados-semsac.webp" alt="Resultados de la campaña de SEMSAC: 479 conversaciones y S/ 0,34 por conversación." width="440" height="168" loading="lazy" decoding="async" draggable="false" />
+                </figure>
+                <figure class="fbads__layer fbads__layer--ad">
+                  <img src="/facebook-ads/anuncio-semsac.webp" alt="Anuncio de SEMSAC en Facebook: semilla de maíz INIA 619 con botón de WhatsApp." width="294" height="480" loading="lazy" decoding="async" draggable="false" />
+                </figure>
+              </div>
+            </div>
+            <p class="fbads__disclaimer">Datos de los últimos 30 días en el Administrador de anuncios de Meta. Cada campaña es distinta.</p>
+          </div>
+
+          <div class="fbads__details">
+            <ul class="fbads__list" role="list">
+              <li>
+                <h3>Producción del anuncio</h3>
+                <p>Hacemos el video o el flyer con un gancho para los primeros segundos y una llamada a la acción clara, como «Escríbenos por WhatsApp».</p>
+              </li>
+              <li>
+                <h3>Configuración de la campaña</h3>
+                <p>Definimos contigo el objetivo, el público, el presupuesto y el destino, por ejemplo tu WhatsApp, y armamos la campaña.</p>
+              </li>
+              <li>
+                <h3>Lanzamiento y seguimiento</h3>
+                <p>Revisamos el anuncio y el destino antes de publicar, y hacemos el seguimiento durante el periodo acordado.</p>
+              </li>
+            </ul>
+            <div class="fbads__cta">
+              <button class="btn btn-primary btn-block-mobile" type="button" data-quote-service="meta">
+                Cotizar mi campaña
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <p class="fbads__note">Nuestro precio cubre la producción del anuncio y la gestión de la campaña. El presupuesto de pauta, lo que se invierte en Meta para mostrar el anuncio, se define aparte.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="servicios" aria-labelledby="servicios-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Servicios</p>
+            <h2 id="servicios-title">Desde un flyer hasta una campaña completa</h2>
+          </header>
+          <ul class="services" id="services-list" role="list"></ul>
+        </div>
+      </section>
+
+      <!-- Cómo trabajamos: ancla del botón de la portada; va justo antes del formulario general -->
+      <section class="section process" id="proceso" aria-labelledby="proceso-title">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">Cómo trabajamos</p>
+            <h2 id="proceso-title">De tu idea a una pieza lista para publicar</h2>
+          </header>
+          <ol class="steps steps--process" role="list">
+            <li>
+              <h3>Nos cuentas qué quieres anunciar</h3>
+              <p>Una oferta, una apertura, un evento o una campaña. Si aún no tienes clara la idea, te ayudamos con el enfoque y el texto.</p>
+            </li>
+            <li>
+              <h3>Acordamos las piezas, el precio y la entrega</h3>
+              <p>Confirmamos qué vas a recibir, cuánto cuesta, qué materiales necesitamos y cuándo estará listo.</p>
+              <div class="pay">
+                <p class="pay__title">Pago en dos partes</p>
+                <p class="pay__text">Pagas el <strong class="pay__pct">50&nbsp;%</strong> para iniciar y el <strong class="pay__pct">50&nbsp;%</strong> restante al recibir tus piezas.</p>
+              </div>
+            </li>
+            <li>
+              <h3>Recibes los archivos listos para publicar</h3>
+              <p>Videos o diseños en los formatos acordados para feed, historias, reels o tus anuncios.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Cierre: texto y botón a la izquierda, radar decorativo a la derecha (en celular, el radar va al final).
+           «Cotizar mi proyecto» despliega aquí mismo el formulario general. -->
+      <section class="section quote" id="cotizacion" aria-labelledby="cotizacion-title">
+        <div class="container">
+          <div class="closing">
+            <div class="closing__copy">
+              <p class="eyebrow">Cotización</p>
+              <h2 id="cotizacion-title">¿Tienes una idea o una fecha en mente?</h2>
+              <p class="lead">Cuéntanos qué necesitas y para cuándo. Te decimos qué piezas conviene preparar.</p>
+              <button class="btn btn-primary btn-block-mobile closing__toggle" type="button" id="quote-toggle" data-regalo
+                      aria-expanded="false" aria-controls="quote-panel">
+                Cotizar mi proyecto
+                <svg class="icon icon--sm closing__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+
+          <div class="quote__card closing__panel" id="quote-panel" hidden>
+            <form class="form" id="quote-form" novalidate>
+              <!-- Resumen de «¿Qué quieres dar a conocer?»: se actualiza al marcar o desmarcar -->
+              <div class="goals-summary" id="goals-summary" hidden>
+                <p class="goals-summary__title" id="goals-summary-title">Te interesa</p>
+                <ul class="goals-summary__list" id="goals-summary-list" role="list" aria-labelledby="goals-summary-title" aria-live="polite"></ul>
+                <a class="goals-summary__change" href="#que-quieres">Cambiar lo que marqué</a>
+              </div>
+              <div class="field">
+                <label for="negocio">Negocio o marca <span aria-hidden="true">*</span></label>
+                <input id="negocio" name="negocio" type="text" autocomplete="organization" required maxlength="80" placeholder="Ej. Café Central" aria-describedby="negocio-error" />
+                <p class="field__error" id="negocio-error" hidden>Escribe el nombre de tu negocio.</p>
+              </div>
+              <div class="field">
+                <label for="servicio">Servicio <span aria-hidden="true">*</span></label>
+                <div class="select">
+                  <select id="servicio" name="servicio" required aria-describedby="servicio-error">
+                    <option value="">Selecciona un servicio</option>
+                  </select>
+                </div>
+                <p class="field__error" id="servicio-error" hidden>Elige un servicio.</p>
+              </div>
+              <div class="field">
+                <label for="promocion">¿Qué quieres promocionar? <span aria-hidden="true">*</span></label>
+                <textarea id="promocion" name="promocion" rows="3" required maxlength="400" placeholder="Ej. Promo 2x1 en nuestras 4 sedes de Lima, del 10 al 20 de diciembre" aria-describedby="promocion-error"></textarea>
+                <p class="field__error" id="promocion-error" hidden>Cuéntanos brevemente qué quieres anunciar.</p>
+              </div>
+              <div class="field">
+                <label for="locales">Número de sedes <span class="optional">(opcional)</span></label>
+                <input id="locales" name="locales" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="Ej. 3" aria-describedby="locales-error" />
+                <p class="field__error" id="locales-error" hidden>Escribe un número entre 1 y 999.</p>
+              </div>
+              <p class="form__hint"><span aria-hidden="true">*</span> Campos obligatorios</p>
+              <button class="btn btn-primary btn-block-mobile" type="submit">Preparar mensaje para WhatsApp</button>
+            </form>
+
+            <div class="wa-preview" id="wa-preview" hidden tabindex="-1" aria-labelledby="wa-preview-title">
+              <h3 id="wa-preview-title">Tu mensaje está listo</h3>
+              <p class="muted">Puedes editarlo antes de enviarlo.</p>
+              <label class="visually-hidden" for="wa-message">Mensaje para WhatsApp</label>
+              <textarea id="wa-message" rows="6"></textarea>
+              <div class="cta-row">
+                <a class="btn btn-primary" id="wa-send" href="#" target="_blank" rel="noopener">
+                  Abrir en WhatsApp
+                  <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <button class="btn btn-secondary" type="button" id="wa-edit">Editar datos</button>
+              </div>
+              <p class="pending-note" data-pending="whatsapp" hidden>
+                Número comercial pendiente: WhatsApp te pedirá elegir el chat de destino.
+              </p>
+            </div>
+          </div>
+            </div>
+
+            <!-- Radar propio de NANO DESIGN (decorativo). SVG + CSS, sin dependencias. -->
+            <div class="radar" aria-hidden="true">
+              <svg class="radar__svg" viewBox="0 0 400 400" focusable="false">
+                <defs>
+                  <linearGradient id="radar-beam" gradientUnits="userSpaceOnUse" x1="200" y1="40" x2="70" y2="125">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.38" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                  <radialGradient id="radar-glow" cx="200" cy="200" r="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.14" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="200" cy="200" r="120" fill="url(#radar-glow)" />
+                <g class="radar__grid" fill="none" stroke="currentColor">
+                  <circle cx="200" cy="200" r="190" />
+                  <circle cx="200" cy="200" r="146" />
+                  <circle cx="200" cy="200" r="102" />
+                  <circle cx="200" cy="200" r="60" />
+                  <path d="M200 10v380M10 200h380" />
+                  <path class="radar__ticks" d="M200 10v10M200 380v10M10 200h10M380 200h10" />
+                </g>
+                <circle class="radar__pulse" cx="200" cy="200" r="190" fill="none" stroke="currentColor" />
+                <g class="radar__sweep">
+                  <path d="M200 200 L200 10 A190 190 0 0 0 54.4 77.9 Z" fill="url(#radar-beam)" />
+                  <path d="M200 200 L200 10" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" />
+                </g>
+                <g class="radar__dots" fill="currentColor">
+                  <circle class="radar__dot" cx="128" cy="96" r="4" />
+                  <circle class="radar__dot" cx="300" cy="140" r="3" />
+                  <circle class="radar__dot" cx="270" cy="300" r="4" />
+                  <circle class="radar__dot" cx="96" cy="262" r="3" />
+                  <circle class="radar__dot" cx="214" cy="352" r="2.5" />
+                </g>
+              </svg>
+              <span class="radar__core">
+                <img class="radar__iso radar__iso--day" src="/brand/isotipo-degradado-negro-160.png" alt="" width="160" height="167" loading="lazy" decoding="async" />
+                <img class="radar__iso radar__iso--night" src="/brand/isotipo-degradado-blanco-160.png" alt="" width="160" height="167" loading="lazy" decoding="async" />
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="dock" id="dock" aria-label="Accesos rápidos" data-visible="false">
+      <a class="dock__item" href="#videos" data-spy="videos"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="/brand/icons/navigation.svg#videos" /></svg><span>Videos</span></a>
+      <a class="dock__item" href="#flyers" data-spy="flyers"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="/brand/icons/navigation.svg#flyers" /></svg><span>Flyers</span></a>
+      <a class="dock__item dock__item--fb" href="#facebook-ads" data-spy="facebook-ads"><img class="icon dock__logo" src="/brand/redes/meta.webp" alt="" width="22" height="22" decoding="async" /><span>Facebook Ads</span></a>
+      <a class="dock__item" href="#servicios" data-spy="servicios"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Servicios</span></a>
+      <a class="dock__item" href="#cotizacion" data-spy="cotizacion"><svg class="icon" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><use href="/brand/icons/navigation.svg#cotizacion" /></svg><span>Cotizar</span></a>
+    </nav>
+
+    <!-- WhatsApp flotante: solo el logo. Aparece con el dock (src/main.js). -->
+    <a class="wa-float" id="wa-float" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener"
+       aria-label="Escribir por WhatsApp" title="WhatsApp" data-visible="false">
+      <img src="/brand/redes/whatsapp.webp" alt="" width="56" height="56" decoding="async" />
+    </a>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__brand">
+          <button class="signature" type="button" id="signature" aria-label="NANO DESIGN. Repetir la animación del logo">
+            <span class="marca-puntos signature__lockup" id="pie-marca" aria-hidden="true"></span>
+          </button>
+          <p class="muted">Videos, flyers y campañas para negocios e instituciones en Perú.</p>
+        </div>
+        <ul class="site-footer__links" id="footer-links" role="list">
+          <li>
+            <a class="social-link" data-wa="greeting" href="#cotizacion" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+              <img class="social-icon" src="/brand/redes/whatsapp.webp" alt="" width="40" height="40" loading="lazy" decoding="async" />
+            </a>
+          </li>
+        </ul>
+        <p class="muted site-footer__legal">© <span id="year">2026</span> NANO DESIGN. Todos los derechos reservados.</p>
+      </div>
+        <!-- Navidad: escena original en SVG, último elemento del pie (decorativa).
+             Las lomas se estiran de borde a borde; los objetos se escalan sin deformarse. -->
+        <div class="navidad-scene temporada-navidad" aria-hidden="true">
+          <div class="navidad-scene__stage">
+          <svg class="navidad-scene__hills" viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+            <path class="loma loma--fondo" d="M0 46C240 16 480 70 720 40S1200 12 1440 34V100H0Z" />
+            <path class="loma loma--frente" d="M0 70C260 52 520 86 780 66S1260 50 1440 62V100H0Z" />
+            <path class="loma-cresta" d="M0 46C240 16 480 70 720 40S1200 12 1440 34" />
+            <path class="loma-cresta" d="M0 70C260 52 520 86 780 66S1260 50 1440 62" />
+          </svg>
+          <svg class="navidad-scene__objects" viewBox="0 0 780 130" focusable="false">
+            <!-- Casita izquierda con flores -->
+            <g transform="translate(52 118)">
+              <path class="ink" d="M-14 0V-34" fill="none" />
+              <g fill="#b3305a" class="ink"><circle cx="-18" cy="-40" r="5" /><circle cx="-8" cy="-48" r="5" /><circle cx="-20" cy="-54" r="5" /></g>
+              <rect class="ink" x="0" y="-50" width="84" height="50" fill="#f4ead6" />
+              <rect class="ink" x="0" y="-14" width="84" height="14" fill="#c94c3c" />
+              <polygon class="ink" points="-8,-48 12,-72 72,-72 92,-48" fill="#cc6a3c" />
+              <rect class="ink" x="36" y="-30" width="14" height="30" fill="#3f6b4a" />
+              <rect class="ink" x="10" y="-40" width="14" height="12" fill="#e6b84a" />
+              <rect class="ink" x="60" y="-40" width="14" height="12" fill="#e6b84a" />
+            </g>
+            <!-- Mototaxi -->
+            <g transform="translate(176 118)">
+              <path class="ink" d="M0 -14Q0 -58 36 -58H70Q92 -58 94 -36V-14Z" fill="#c8463c" />
+              <path class="ink" d="M18 -48H44V-24H12Q12 -44 18 -48Z" fill="#f4ead6" />
+              <rect class="ink" x="22" y="-24" width="24" height="12" fill="#7a4a32" />
+              <path class="ink" d="M54 -50H70Q82 -50 85 -34V-30H54Z" fill="#f4ead6" />
+              <circle class="ink" cx="88" cy="-24" r="5" fill="#e6b84a" />
+              <circle class="ink" cx="18" cy="-8" r="10" fill="#3b3b3b" /><circle cx="18" cy="-8" r="3.5" fill="#c9c9c9" />
+              <circle class="ink" cx="76" cy="-8" r="10" fill="#3b3b3b" /><circle cx="76" cy="-8" r="3.5" fill="#c9c9c9" />
+            </g>
+            <!-- Árbol de Navidad -->
+            <g transform="translate(320 118)">
+              <rect class="ink" x="-6" y="-14" width="12" height="14" fill="#7a4a32" />
+              <polygon class="ink" points="-32,-14 32,-14 0,-58" fill="#3f6b4a" />
+              <polygon class="ink" points="-26,-40 26,-40 0,-80" fill="#3f6b4a" />
+              <polygon class="ink" points="-18,-62 18,-62 0,-96" fill="#3f6b4a" />
+              <g><circle cx="-14" cy="-22" r="3.5" fill="#e6b84a" /><circle cx="12" cy="-28" r="3.5" fill="#c8463c" /><circle cx="-8" cy="-50" r="3.5" fill="#c8463c" /><circle cx="10" cy="-52" r="3.5" fill="#e6b84a" /><circle cx="-2" cy="-74" r="3" fill="#e6b84a" /></g>
+              <polygon class="ink" points="0,-112 3.5,-104 12,-103 5.5,-97.5 7.5,-89 0,-93.5 -7.5,-89 -5.5,-97.5 -12,-103 -3.5,-104" fill="#e6b84a" />
+            </g>
+            <!-- Panetón con tajada -->
+            <g transform="translate(446 118)">
+              <path class="ink" d="M-32 -38Q-34 -76 0 -76Q34 -76 32 -38Z" fill="#e9c45a" />
+              <rect class="ink" x="-30" y="-38" width="60" height="38" fill="#c8463c" />
+              <path d="M-24 -14h8v-7h8v7h8v-7h8v7h8v-7h8v7" fill="none" stroke="#f4ead6" stroke-width="2.5" stroke-linejoin="round" />
+              <g><circle cx="-16" cy="-56" r="3" fill="#3f6b4a" /><circle cx="2" cy="-64" r="3" fill="#c8463c" /><circle cx="16" cy="-52" r="3" fill="#3f6b4a" /><circle cx="-4" cy="-46" r="3" fill="#c8463c" /></g>
+              <polygon class="ink" points="28,0 60,0 52,-30" fill="#f0d97c" />
+              <circle cx="46" cy="-9" r="2.5" fill="#c8463c" /><circle cx="52" cy="-17" r="2.5" fill="#3f6b4a" />
+            </g>
+            <!-- Vaso de chocolatada -->
+            <g transform="translate(566 118)">
+              <path d="M-2 -56q7 -6 0 -12t0 -12" fill="none" stroke="#3a2e28" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />
+              <path d="M20 -38Q38 -36 35 -22Q32 -12 18 -14" fill="none" stroke="#3a2e28" stroke-width="7" stroke-linecap="round" />
+              <path d="M20 -38Q38 -36 35 -22Q32 -12 18 -14" fill="none" stroke="#f4ead6" stroke-width="3" stroke-linecap="round" />
+              <path class="ink" d="M-21 -46H21L17 -4Q16 0 12 0H-12Q-16 0 -17 -4Z" fill="#f4ead6" />
+              <path d="M-18 -36H18L15.5 -7H-15.5Z" fill="#7a4a32" />
+            </g>
+            <!-- Casita derecha con maceta -->
+            <g transform="translate(650 118)">
+              <rect class="ink" x="0" y="-50" width="80" height="50" fill="#e6b84a" />
+              <rect class="ink" x="0" y="-13" width="80" height="13" fill="#3f6b4a" />
+              <polygon class="ink" points="-8,-48 12,-72 68,-72 88,-48" fill="#cc6a3c" />
+              <rect class="ink" x="33" y="-30" width="14" height="30" fill="#3f6b4a" />
+              <rect class="ink" x="9" y="-40" width="14" height="12" fill="#f4ead6" />
+              <rect class="ink" x="57" y="-40" width="14" height="12" fill="#f4ead6" />
+              <g fill="#3f6b4a" class="ink"><ellipse cx="98" cy="-30" rx="4" ry="11" transform="rotate(-25 98 -30)" /><ellipse cx="108" cy="-32" rx="4" ry="11" transform="rotate(22 108 -32)" /></g>
+              <path class="ink" d="M93 -18H113L110 0H96Z" fill="#cc6a3c" />
+            </g>
+          </svg>
+          </div>
+          <div class="navidad-scene__ground"></div>
+        </div>
+    </footer>
+  </body>
+</html>

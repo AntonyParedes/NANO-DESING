@@ -478,8 +478,9 @@ if (!WHATSAPP_NUMBER) {
 
 /* ---------- Empresas e instituciones con las que trabajamos (solo logos autorizados) ---------- */
 
-if (CLIENTS.length) {
-  const list = document.getElementById('proof-logos');
+const proofList = document.getElementById('proof-logos');
+if (CLIENTS.length && proofList) {
+  const list = proofList;
   const logoImg = (src, name, variant) => {
     const img = document.createElement('img');
     img.src = src;
