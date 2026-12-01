@@ -8,13 +8,16 @@ import { mountFondoMotion } from './fondo-motion.js';
 import { mountArc } from './carrusel.js';
 import { mountNieve } from './nieve.js';
 import { mountRegalos } from './regalo.js';
+import { mountPaneles } from './paneles.js';
+import { mountMarcaPuntos } from './marca-puntos.js';
 
 const root = document.documentElement;
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- WhatsApp ---------- */
-const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_GREETING)}`;
-document.querySelectorAll('[data-wa="greeting"]').forEach((a) => (a.href = waHref));
+const waLink = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+document.querySelectorAll('[data-wa="greeting"]').forEach((a) => (a.href = waLink(WHATSAPP_GREETING)));
+document.querySelectorAll('[data-wa="ads"]').forEach((a) => (a.href = waLink(WHATSAPP_ADS)));
 
 /* ---------- Día / Noche: sigue al dispositivo; el botón cambia solo esta visita ---------- */
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -151,7 +154,7 @@ mountArc(
 );
 
 /* ---------- 4. Anuncios: capturas reales en arco; la del centro se abre en grande ---------- */
-document.getElementById('ads-wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_ADS)}`;
+document.getElementById('ads-wa').href = waLink(WHATSAPP_ADS);
 const adsCaption = document.getElementById('ads-caption');
 mountArc(
   document.getElementById('arc-ads'),
@@ -200,3 +203,22 @@ Object.entries(SOCIAL).forEach(([name, url]) => {
   footerLinks.append(li);
 });
 document.getElementById('year').textContent = String(new Date().getFullYear());
+
+/* ---------- Marca en puntillismo del pie: se arma al llegar; al tocarla se repite ---------- */
+const pieMarca = mountMarcaPuntos(document.getElementById('pie-marca'), { autoplay: false, duration: 1400 });
+const signature = document.getElementById('signature');
+if (pieMarca) {
+  new IntersectionObserver(
+    ([e], obs) => {
+      if (e.isIntersecting) {
+        pieMarca.play();
+        obs.disconnect();
+      }
+    },
+    { threshold: 0.5 },
+  ).observe(signature);
+  signature.addEventListener('click', () => pieMarca.play());
+}
+
+/* ---------- Paneles del menú ---------- */
+mountPaneles({ waLink, abrirVisor });

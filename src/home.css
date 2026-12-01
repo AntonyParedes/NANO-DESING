@@ -466,3 +466,127 @@
   max-height: none;
   -webkit-touch-callout: none;
 }
+
+/* ---------- Paneles del menú: pantalla completa en celular, ventana centrada en escritorio ---------- */
+.panel {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+.panel[open] {
+  display: flex;
+  flex-direction: column;
+  animation: panel-entra 0.28s var(--ease);
+}
+@keyframes panel-entra {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.panel::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 8px 10px var(--margin);
+  border-bottom: 1px solid var(--line);
+}
+.panel__title {
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.panel__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px var(--margin) 24px;
+}
+.panel__foot {
+  padding: 12px var(--margin) calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.panel__foot .btn {
+  gap: 10px;
+}
+.panel__lead {
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.panel .steps {
+  margin: 0;
+}
+.panel-servicios {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.panel-servicios .link-btn {
+  text-decoration: underline;
+}
+.panel-cotizar .field {
+  margin-top: 16px;
+}
+.panel .fbads__list {
+  margin-top: 8px;
+}
+.panel .fbads__note {
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.panel .chips {
+  margin-inline: calc(-1 * var(--margin));
+}
+.panel-flyers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .panel {
+    width: min(720px, 92vw);
+    height: min(88svh, 900px);
+    margin: auto;
+    border-radius: 14px;
+  }
+  .panel-flyers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel[open] {
+    animation: none;
+  }
+}
+
+/* ---------- Cierre con radar y pie con la marca en puntillismo ---------- */
+.home-cierre .radar {
+  width: min(78vw, 300px);
+  margin-bottom: 8px;
+}
+.home-footer .signature {
+  justify-self: center;
+  margin-bottom: 12px;
+}
+.home-footer {
+  overflow-x: clip;
+}
+/* La portada no tiene dock: el suelo navideño solo deja lugar al WhatsApp flotante */
+@media (max-width: 1023px) {
+  :root[data-temporada='navidad'] .home .navidad-scene {
+    --ground-h: calc(84px + env(safe-area-inset-bottom));
+  }
+}

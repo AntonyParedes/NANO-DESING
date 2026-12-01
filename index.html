@@ -68,11 +68,11 @@
       <nav class="home-menu" id="home-menu" aria-label="Principal" hidden>
         <div class="container">
           <a href="#inicio">Videos</a>
-          <a href="#flyers">Flyers</a>
+          <a href="?panel=flyers" data-panel="flyers">Flyers</a>
           <a href="#anuncios">Anuncios</a>
-          <a href="/servicios/#servicios">Servicios</a>
-          <a href="/servicios/#proceso">Cómo trabajamos</a>
-          <a href="/servicios/#cotizacion">Cotizar</a>
+          <a href="?panel=servicios" data-panel="servicios">Servicios</a>
+          <a href="?panel=como-trabajamos" data-panel="como-trabajamos">Cómo trabajamos</a>
+          <a href="?panel=cotizar" data-panel="cotizar">Cotizar</a>
         </div>
       </nav>
     </header>
@@ -146,7 +146,7 @@
       <section class="home-flyers" id="flyers" aria-labelledby="flyers-title">
         <div class="container home-flyers__head">
           <h2 id="flyers-title">Flyers</h2>
-          <a class="home-link" href="/servicios/#flyers" id="flyers-all">Ver todos</a>
+          <a class="home-link" href="?panel=flyers" data-panel="flyers" id="flyers-all">Ver todos</a>
         </div>
         <div class="arc arc--flyers" id="arc-flyers" role="region" aria-roledescription="carrusel" aria-label="Flyers realizados">
           <div class="arc__track"></div>
@@ -166,13 +166,53 @@
         </div>
         <div class="container home-ads__cta">
           <a class="btn btn-primary" id="ads-wa" href="https://wa.me/51931696786" target="_blank" rel="noopener">Cotizar mi campaña</a>
-          <a class="home-link" href="/servicios/#facebook-ads">Cómo lo hacemos</a>
+          <a class="home-link" href="?panel=facebook-ads" data-panel="facebook-ads">Cómo lo hacemos</a>
         </div>
       </section>
 
       <!-- 5. Cierre -->
       <section class="home-cierre" aria-labelledby="cierre-title">
         <div class="container">
+          <!-- Radar propio de NANO DESIGN (decorativo) -->
+          <div class="radar" aria-hidden="true">
+              <svg class="radar__svg" viewBox="0 0 400 400" focusable="false">
+                <defs>
+                  <linearGradient id="radar-beam" gradientUnits="userSpaceOnUse" x1="200" y1="40" x2="70" y2="125">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.38" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </linearGradient>
+                  <radialGradient id="radar-glow" cx="200" cy="200" r="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="currentColor" stop-opacity="0.14" />
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <circle cx="200" cy="200" r="120" fill="url(#radar-glow)" />
+                <g class="radar__grid" fill="none" stroke="currentColor">
+                  <circle cx="200" cy="200" r="190" />
+                  <circle cx="200" cy="200" r="146" />
+                  <circle cx="200" cy="200" r="102" />
+                  <circle cx="200" cy="200" r="60" />
+                  <path d="M200 10v380M10 200h380" />
+                  <path class="radar__ticks" d="M200 10v10M200 380v10M10 200h10M380 200h10" />
+                </g>
+                <circle class="radar__pulse" cx="200" cy="200" r="190" fill="none" stroke="currentColor" />
+                <g class="radar__sweep">
+                  <path d="M200 200 L200 10 A190 190 0 0 0 54.4 77.9 Z" fill="url(#radar-beam)" />
+                  <path d="M200 200 L200 10" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" />
+                </g>
+                <g class="radar__dots" fill="currentColor">
+                  <circle class="radar__dot" cx="128" cy="96" r="4" />
+                  <circle class="radar__dot" cx="300" cy="140" r="3" />
+                  <circle class="radar__dot" cx="270" cy="300" r="4" />
+                  <circle class="radar__dot" cx="96" cy="262" r="3" />
+                  <circle class="radar__dot" cx="214" cy="352" r="2.5" />
+                </g>
+              </svg>
+              <span class="radar__core">
+                <img class="radar__iso radar__iso--day" src="/brand/isotipo-degradado-negro-160.png" alt="" width="160" height="167" loading="lazy" decoding="async" />
+                <img class="radar__iso radar__iso--night" src="/brand/isotipo-degradado-blanco-160.png" alt="" width="160" height="167" loading="lazy" decoding="async" />
+              </span>
+            </div>
           <h2 id="cierre-title">¿Tienes una promo en mente?</h2>
           <ul class="home-datos" role="list">
             <li>Te ayudamos con la idea</li>
@@ -183,7 +223,7 @@
             Coticemos por WhatsApp
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a class="home-link" href="/servicios/">Servicios y cómo trabajamos</a>
+          <a class="home-link" href="?panel=cotizar" data-panel="cotizar">Armar mi mensaje paso a paso</a>
         </div>
       </section>
     </main>
@@ -193,6 +233,142 @@
        aria-label="Escribir por WhatsApp" title="WhatsApp" data-visible="false">
       <img src="/brand/redes/whatsapp.webp" alt="" width="56" height="56" decoding="async" />
     </a>
+
+    <!-- Paneles del menú: se abren encima de la portada (src/paneles.js). «Atrás» los cierra. -->
+    <dialog class="panel" id="panel-como-trabajamos" aria-labelledby="panel-como-trabajamos-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panel-como-trabajamos-title">Cómo trabajamos</h2>
+        <button class="icon-btn panel__cerrar" type="button" data-panel-cerrar aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="panel__body">
+        <ol class="steps steps--process" role="list">
+            <li>
+              <h3>Nos cuentas qué quieres anunciar</h3>
+              <p>Una oferta, una apertura, un evento o una campaña. Si aún no tienes clara la idea, te ayudamos con el enfoque y el texto.</p>
+            </li>
+            <li>
+              <h3>Acordamos las piezas, el precio y la entrega</h3>
+              <p>Confirmamos qué vas a recibir, cuánto cuesta, qué materiales necesitamos y cuándo estará listo.</p>
+              <div class="pay">
+                <p class="pay__title">Pago en dos partes</p>
+                <p class="pay__text">Pagas el <strong class="pay__pct">50&nbsp;%</strong> para iniciar y el <strong class="pay__pct">50&nbsp;%</strong> restante al recibir tus piezas.</p>
+              </div>
+            </li>
+            <li>
+              <h3>Recibes los archivos listos para publicar</h3>
+              <p>Videos o diseños en los formatos acordados para feed, historias, reels o tus anuncios.</p>
+            </li>
+          </ol>
+      </div>
+      <div class="panel__foot"><a class="btn btn-primary btn-block" data-wa="greeting" href="https://wa.me/51931696786" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Coticemos por WhatsApp</a></div>
+    </dialog>
+    <dialog class="panel" id="panel-servicios" aria-labelledby="panel-servicios-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panel-servicios-title">Servicios</h2>
+        <button class="icon-btn panel__cerrar" type="button" data-panel-cerrar aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="panel__body">
+        <ul class="panel-servicios" id="panel-servicios-lista" role="list"></ul>
+      </div>
+      <div class="panel__foot"><a class="btn btn-primary btn-block" data-wa="greeting" href="https://wa.me/51931696786" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Coticemos por WhatsApp</a></div>
+    </dialog>
+    <dialog class="panel" id="panel-cotizar" aria-labelledby="panel-cotizar-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panel-cotizar-title">Cotizar</h2>
+        <button class="icon-btn panel__cerrar" type="button" data-panel-cerrar aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="panel__body">
+        <form class="panel-cotizar" id="cotizar-form" novalidate>
+          <fieldset class="goals__fieldset">
+            <legend class="panel__lead">¿Qué quieres dar a conocer? Marca lo que tienes en mente.</legend>
+            <ul class="goals__list" role="list">
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una oferta o un producto" data-phrase="promocionar una oferta o un producto" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una oferta o un producto</strong><span>Quiero mostrar qué vendo y cómo comprarlo.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una apertura o un evento" data-phrase="anunciar una apertura o un evento" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una apertura o un evento</strong><span>Quiero que la gente se entere y sepa dónde ir.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Mi negocio o mis servicios" data-phrase="dar a conocer nuestro negocio o nuestros servicios" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Mi negocio o mis servicios</strong><span>Quiero que más personas conozcan lo que hago.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una actividad o un comunicado" data-phrase="difundir una actividad o un comunicado" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una actividad o un comunicado</strong><span>Necesito difundir información para mi comunidad.</span></span>
+                  </label>
+                </li>
+                <li>
+                  <label class="goal">
+                    <input class="goal__input" type="checkbox" name="goal" value="Una campaña en Facebook e Instagram" data-phrase="lanzar o renovar una campaña en Facebook e Instagram" />
+                    <span class="goal__box" aria-hidden="true"></span>
+                    <span class="goal__text"><strong>Una campaña en Facebook e Instagram</strong><span>Quiero lanzar anuncios o renovar los de mi campaña.</span></span>
+                  </label>
+                </li>
+              </ul>
+          </fieldset>
+          <div class="field">
+            <label for="cotizar-negocio">Nombre de tu negocio o institución <span aria-hidden="true">*</span></label>
+            <input id="cotizar-negocio" name="negocio" type="text" autocomplete="organization" maxlength="80" required aria-describedby="cotizar-negocio-error" />
+            <p class="field__error" id="cotizar-negocio-error" hidden>Escribe el nombre de tu negocio o institución.</p>
+          </div>
+          <div class="field">
+            <label for="cotizar-rubro">¿A qué se dedica? <span aria-hidden="true">*</span></label>
+            <input id="cotizar-rubro" name="rubro" type="text" maxlength="120" placeholder="Ej.: venta de celulares, restaurante, municipalidad" required aria-describedby="cotizar-rubro-error" />
+            <p class="field__error" id="cotizar-rubro-error" hidden>Cuéntanos en pocas palabras a qué se dedica.</p>
+          </div>
+        </form>
+      </div>
+      <div class="panel__foot"><a class="btn btn-primary btn-block" id="cotizar-wa" href="https://wa.me/51931696786" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Enviar por WhatsApp</a></div>
+    </dialog>
+    <dialog class="panel" id="panel-facebook-ads" aria-labelledby="panel-facebook-ads-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panel-facebook-ads-title">Facebook e Instagram Ads</h2>
+        <button class="icon-btn panel__cerrar" type="button" data-panel-cerrar aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="panel__body">
+        <p class="panel__lead">Tienes una promoción y quieres que llegue a más personas. Creamos el anuncio, configuramos la campaña en Facebook e Instagram y llevamos a los interesados a tu WhatsApp o a tu web.</p>
+        <ul class="fbads__list" role="list">
+              <li>
+                <h3>Producción del anuncio</h3>
+                <p>Hacemos el video o el flyer con un gancho para los primeros segundos y una llamada a la acción clara, como «Escríbenos por WhatsApp».</p>
+              </li>
+              <li>
+                <h3>Configuración de la campaña</h3>
+                <p>Definimos contigo el objetivo, el público, el presupuesto y el destino, por ejemplo tu WhatsApp, y armamos la campaña.</p>
+              </li>
+              <li>
+                <h3>Lanzamiento y seguimiento</h3>
+                <p>Revisamos el anuncio y el destino antes de publicar, y hacemos el seguimiento durante el periodo acordado.</p>
+              </li>
+            </ul>
+        <p class="fbads__note">Nuestro precio cubre la producción del anuncio y la gestión de la campaña. El presupuesto de pauta, lo que se invierte en Meta para mostrar el anuncio, se define aparte.</p>
+      </div>
+      <div class="panel__foot"><a class="btn btn-primary btn-block" data-wa="ads" href="https://wa.me/51931696786" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8a8.2 8.2 0 0 0-7.1 12.3L4 20l4-.9A8.2 8.2 0 1 0 12 3.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 10.5h6M9 13.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Cotizar mi campaña</a></div>
+    </dialog>
+    <dialog class="panel" id="panel-flyers" aria-labelledby="panel-flyers-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="panel-flyers-title">Flyers</h2>
+        <button class="icon-btn panel__cerrar" type="button" data-panel-cerrar aria-label="Cerrar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="panel__body">
+        <div class="chips" id="flyer-filters" role="group" aria-label="Filtrar flyers por rubro"></div>
+        <ul class="flyers panel-flyers" id="flyer-list" role="list"></ul>
+      </div>
+      <div class="panel__foot"><a class="btn btn-primary btn-block" href="?panel=cotizar" data-panel="cotizar">Quiero una pieza así</a></div>
+    </dialog>
 
     <!-- Visor: video completo con sonido, o flyer en grande -->
     <dialog class="visor" id="visor" aria-label="Vista ampliada">
@@ -205,6 +381,10 @@
 
     <footer class="site-footer home-footer">
       <div class="container home-footer__inner">
+        <!-- Marca en puntillismo: se arma al llegar al pie; al tocarla se repite (src/marca-puntos.js) -->
+        <button class="signature" type="button" id="signature" aria-label="NANO DESIGN. Repetir la animación del logo">
+          <span class="marca-puntos signature__lockup" id="pie-marca" aria-hidden="true"></span>
+        </button>
         <ul class="site-footer__links" id="footer-links" role="list">
           <li>
             <a class="social-link" data-wa="greeting" href="https://wa.me/51931696786" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">

@@ -117,8 +117,12 @@ Técnica tomada de agrumeafarm.it (inspeccionada, sin copiar marca ni textos), h
   se arrastra con el dedo y respeta «reducir movimiento». Solo carga las imágenes cercanas.
 - Videos: el del centro reproduce sin sonido un clip de 6 s de `public/videos/clips/` (110–410 KB). Al tocarlo se abre el
   MP4 completo con sonido. Clips: `ffmpeg -ss 1 -t 6 -i video.mp4 -an -vf "scale=360:640:force_original_aspect_ratio=increase,crop=360:640,fps=24" -c:v libx264 -crf 31 -movflags +faststart clips/video.mp4`
-- `servicios/index.html`: todas las secciones anteriores (cifras, «¿Qué quieres dar a conocer?», videos, galería de flyers,
-  Facebook Ads, servicios, cómo trabajamos y cotización) con `src/main.js`.
+- Menú con paneles (`src/paneles.js`): Flyers (galería completa con filtro por rubro), Servicios, Cómo trabajamos,
+  Cotizar (selector + negocio + rubro → WhatsApp) y Facebook Ads se abren encima de la portada, sin cambiar de página.
+  La dirección pasa a `/?panel=nombre`: «Atrás» cierra el panel y el enlace abre el panel directo.
+- `servicios/index.html` solo redirige: `/servicios/` → `/?panel=servicios`, `#proceso` → `como-trabajamos`,
+  `#cotizacion` → `cotizar`, `#facebook-ads` y `#flyers` a sus paneles. Las cifras quedaron fuera (600 mil sin origen confirmado).
+- Al final: radar con el isotipo en el cierre y la marca en puntillismo en el pie (se arma al llegar; al tocarla se repite).
 - Sección «Anuncios que traen mensajes» (`#anuncios`): capturas enteras del Administrador de anuncios en el mismo arco
   (`ADS_RESULTS` en `src/config.js`; archivos `public/facebook-ads/captura-*.webp` y miniaturas `-360.webp`).
   A pedido del cliente se publican enteras (con gasto y presupuesto); solo se quitó la barra de estado del celular.
