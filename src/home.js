@@ -33,22 +33,34 @@ applyTheme(darkQuery.matches);
 darkQuery.addEventListener('change', (e) => applyTheme(e.matches));
 themeToggle.addEventListener('click', () => applyTheme(root.dataset.theme !== 'dark'));
 
-/* ---------- Menú ---------- */
+/* ---------- Menú: tarjeta pequeña bajo el botón (celular); enlaces en la cabecera (escritorio) ---------- */
 const menuBtn = document.getElementById('menu-toggle');
 const menu = document.getElementById('home-menu');
+let scrollAlAbrir = 0;
 function setMenu(open) {
   menu.hidden = !open;
   menuBtn.setAttribute('aria-expanded', String(open));
-  menuBtn.textContent = open ? 'Cerrar' : 'Menú';
+  menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  scrollAlAbrir = window.scrollY;
 }
 menuBtn.addEventListener('click', () => setMenu(menu.hidden));
 menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+// Se cierra al tocar fuera, con Esc o al desplazarse
+document.addEventListener('click', (e) => {
+  if (!menu.hidden && !menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+});
+window.addEventListener('scroll', () => !menu.hidden && Math.abs(window.scrollY - scrollAlAbrir) > 40 && setMenu(false), { passive: true });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !menu.hidden) {
+    setMenu(false);
+    menuBtn.focus();
+  }
+});
 // «Inicio»: vuelve arriba de la portada
 document.querySelector('[data-ir-inicio]').addEventListener('click', (e) => {
   e.preventDefault();
   window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
 });
-document.addEventListener('keydown', (e) => e.key === 'Escape' && !menu.hidden && setMenu(false));
 
 /* ---------- Visor: video completo con sonido o flyer grande ---------- */
 const visor = document.getElementById('visor');

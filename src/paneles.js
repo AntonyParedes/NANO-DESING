@@ -80,7 +80,7 @@ export function mountPaneles({ waLink, abrirVisor }) {
     const menuBtn = document.getElementById('menu-toggle');
     if (menuBtn) {
       menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.textContent = 'Menú';
+      menuBtn.setAttribute('aria-label', 'Abrir menú');
     }
     // Desde otro panel se reemplaza la entrada, para que «Atrás» vuelva directo a la portada.
     if (history.state?.panel) {

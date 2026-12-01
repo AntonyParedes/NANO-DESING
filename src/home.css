@@ -13,63 +13,148 @@
 .home-header .theme-toggle {
   justify-self: start;
 }
-.home-menu-btn {
+.home-header__right {
   justify-self: end;
-  min-height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--fg);
+  display: flex;
+  align-items: center;
+}
+/* Botón «Menú»: píldora fina; abierto muestra una X */
+.home-menu-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
+  transition: border-color 0.2s var(--ease);
 }
+.home-menu-btn:hover {
+  border-color: var(--fg);
+}
+.home-menu-btn > * {
+  grid-area: 1 / 1;
+}
+.home-menu-btn__x {
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+}
+.home-menu-btn[aria-expanded='true'] .home-menu-btn__txt {
+  opacity: 0;
+}
+.home-menu-btn[aria-expanded='true'] .home-menu-btn__x {
+  opacity: 1;
+}
+
+/* Tarjeta del menú: pequeña, alineada al botón, fondo de vidrio */
 .home-menu {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  padding-block: 8px 16px;
-}
-.home-menu {
-  max-height: calc(100svh - var(--header-h));
-  overflow-y: auto;
-}
-.home-menu__grid {
+  top: calc(100% + 6px);
+  right: var(--margin);
+  width: min(248px, calc(100vw - 2 * var(--margin)));
   display: grid;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+  transform-origin: top right;
+  animation: menu-entra 0.18s var(--ease);
 }
-.home-menu__label {
-  margin: 14px 0 2px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
+:root[data-theme='dark'] .home-menu {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 }
-.home-menu__label:first-child {
-  margin-top: 4px;
+@keyframes menu-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
 }
-.home-menu a:not(.btn) {
+.home-menu a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 50px;
-  border-bottom: 1px solid var(--line);
-  font-size: 1.1875rem;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.9375rem;
   font-weight: 400;
   text-decoration: none;
+  color: var(--fg);
 }
-.home-menu a:not(.btn) .icon {
+.home-menu a:hover,
+.home-menu a:focus-visible {
+  background: var(--surface);
+}
+.icon--xs {
+  width: 14px;
+  height: 14px;
   color: var(--muted);
 }
-.home-menu__cta {
-  margin-top: 18px;
+.home-menu__sep {
+  margin: 4px 12px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.home-menu a.home-menu__cta {
+  justify-content: center;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.home-menu a.home-menu__cta:hover {
+  background: var(--accent);
+  opacity: 0.9;
+}
+
+/* Escritorio: enlaces en línea; sin botón ni tarjeta */
+.home-nav {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .home-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .home-nav a {
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+  .home-nav a:hover {
+    color: var(--fg);
+  }
+  .home-nav a.home-nav__cta {
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+  }
+  .home-menu-btn,
+  .home-menu {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-menu {
+    animation: none;
+  }
 }
 
 /* Sobre nosotros */
@@ -657,5 +742,34 @@
 @media (max-width: 1023px) {
   :root[data-temporada='navidad'] .home .navidad-scene {
     --ground-h: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Abierto: el botón se vuelve un círculo con la X */
+.home-menu-btn[aria-expanded='true'] {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.home-menu-btn[aria-expanded='true'] .home-menu-btn__txt {
+  display: none;
+}
+
+/* Escritorio: logo a la izquierda, enlaces a la derecha y Día/Noche al final */
+@media (min-width: 1024px) {
+  .home-header__inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 24px;
+  }
+  .home-brand {
+    order: -1;
+    justify-self: start;
+  }
+  .home-header__right {
+    order: 1;
+  }
+  .home-header .theme-toggle {
+    order: 2;
+    justify-self: end;
   }
 }

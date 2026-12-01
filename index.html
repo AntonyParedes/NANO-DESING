@@ -63,21 +63,33 @@
         <a class="brand home-brand" href="/" aria-label="NANO DESIGN, inicio">
           <span class="logotipo" aria-hidden="true"></span>
         </a>
-        <button class="home-menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="home-menu">Menú</button>
-      </div>
-      <nav class="home-menu" id="home-menu" aria-label="Principal" hidden>
-        <div class="container home-menu__grid">
-          <p class="home-menu__label">NANO DESIGN</p>
-          <a href="#inicio" data-ir-inicio>Inicio</a>
-          <a href="?panel=sobre-nosotros" data-panel="sobre-nosotros">Sobre nosotros<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a href="?panel=servicios" data-panel="servicios">Servicios<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a href="?panel=como-trabajamos" data-panel="como-trabajamos">Cómo trabajamos<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <p class="home-menu__label">Nuestro trabajo</p>
-          <a href="#arc-videos">Videos</a>
-          <a href="?panel=flyers" data-panel="flyers">Flyers<svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a href="#anuncios">Anuncios</a>
-          <a class="btn btn-primary btn-block home-menu__cta" href="?panel=cotizar" data-panel="cotizar">Cotizar mi proyecto</a>
+        <div class="home-header__right">
+          <!-- Escritorio: enlaces en línea en la cabecera -->
+          <nav class="home-nav" aria-label="Principal">
+            <a href="?panel=sobre-nosotros" data-panel="sobre-nosotros">Nosotros</a>
+            <a href="?panel=servicios" data-panel="servicios">Servicios</a>
+            <a href="?panel=flyers" data-panel="flyers">Flyers</a>
+            <a href="#anuncios">Anuncios</a>
+            <a href="?panel=como-trabajamos" data-panel="como-trabajamos">Cómo trabajamos</a>
+            <a class="home-nav__cta" href="?panel=cotizar" data-panel="cotizar">Cotizar</a>
+          </nav>
+          <!-- Celular: botón que abre una tarjeta pequeña bajo él -->
+          <button class="home-menu-btn" type="button" id="menu-toggle" aria-expanded="false" aria-controls="home-menu" aria-label="Abrir menú">
+            <span class="home-menu-btn__txt">Menú</span>
+            <svg class="home-menu-btn__x" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
         </div>
+      </div>
+      <nav class="home-menu" id="home-menu" aria-label="Menú" hidden>
+        <a href="#inicio" data-ir-inicio>Inicio</a>
+        <a href="?panel=sobre-nosotros" data-panel="sobre-nosotros">Sobre nosotros<svg class="icon icon--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="?panel=servicios" data-panel="servicios">Servicios<svg class="icon icon--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="?panel=como-trabajamos" data-panel="como-trabajamos">Cómo trabajamos<svg class="icon icon--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <hr class="home-menu__sep" />
+        <a href="#arc-videos">Videos</a>
+        <a href="?panel=flyers" data-panel="flyers">Flyers<svg class="icon icon--xs" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#anuncios">Anuncios</a>
+        <a class="home-menu__cta" href="?panel=cotizar" data-panel="cotizar">Cotizar</a>
       </nav>
     </header>
 
