@@ -174,6 +174,7 @@ export const CLIENTS = [
   client('Moomba Wings', 'moomba-wings'),
   client('SEMSAC', 'semsac'),
   client('Granja Barrientos', 'granja-barrientos'),
+  client('Qiao Xing, Gran Chifa Pollería Oriental', 'qiao-xing'),
   client('Marlo Logistic', 'marlo-logistic'),
   client('Templo del Masaje y Quiropraxia', 'templo-del-masaje'),
   client('Municipalidad Distrital de Quichuay', 'quichuay'),

@@ -41,6 +41,8 @@ export function mountPaneles({ waLink, abrirVisor }) {
     if (abierto && abierto !== d) abierto.close();
     abierto = d;
     if (!d.open) d.showModal();
+    // El foco va al título (no a la X), así no aparece el recuadro de foco al abrir
+    d.querySelector('.panel__title')?.focus({ preventScroll: true });
     d.querySelector('.panel__body').scrollTop = 0;
     root.classList.add('has-sheet');
     if (push) history.pushState({ panel: nombre }, '', `?panel=${nombre}`);

@@ -801,3 +801,18 @@
     animation: none;
   }
 }
+
+/* Paneles: los pasos siempre en una columna (también en escritorio) y título sin recuadro de foco */
+.panel .steps--process {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.panel__title:focus {
+  outline: none;
+}
+.panel__cerrar {
+  border-radius: 50%;
+}
+.panel__cerrar:hover {
+  background: var(--surface);
+}
