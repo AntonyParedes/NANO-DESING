@@ -69,8 +69,8 @@
         <div class="container">
           <a href="#inicio">Videos</a>
           <a href="#flyers">Flyers</a>
+          <a href="#anuncios">Anuncios</a>
           <a href="/servicios/#servicios">Servicios</a>
-          <a href="/servicios/#facebook-ads">Facebook Ads</a>
           <a href="/servicios/#proceso">Cómo trabajamos</a>
           <a href="/servicios/#cotizacion">Cotizar</a>
         </div>
@@ -154,10 +154,31 @@
         </div>
       </section>
 
-      <!-- 4. Cierre -->
+      <!-- 4. Anuncios: capturas reales en el mismo arco (estáticas, sin visor) -->
+      <section class="home-ads" id="anuncios" aria-labelledby="anuncios-title">
+        <div class="container home-ads__head">
+          <p class="home-ads__eyebrow">Facebook e Instagram Ads</p>
+          <h2 id="anuncios-title">Anuncios que traen mensajes</h2>
+        </div>
+        <div class="arc arc--ads" id="arc-ads" role="region" aria-roledescription="carrusel" aria-label="Resultados reales de anuncios">
+          <div class="arc__track"></div>
+          <p class="arc__caption" id="ads-caption" aria-live="polite"></p>
+        </div>
+        <div class="container home-ads__cta">
+          <a class="btn btn-primary" id="ads-wa" href="https://wa.me/51931696786" target="_blank" rel="noopener">Cotizar mi campaña</a>
+          <a class="home-link" href="/servicios/#facebook-ads">Cómo lo hacemos</a>
+        </div>
+      </section>
+
+      <!-- 5. Cierre -->
       <section class="home-cierre" aria-labelledby="cierre-title">
         <div class="container">
           <h2 id="cierre-title">¿Tienes una promo en mente?</h2>
+          <ul class="home-datos" role="list">
+            <li>Te ayudamos con la idea</li>
+            <li>Pago 50 % / 50 %</li>
+            <li>Para feed, historias y reels</li>
+          </ul>
           <a class="btn btn-primary" data-wa="greeting" data-regalo href="https://wa.me/51931696786" target="_blank" rel="noopener">
             Coticemos por WhatsApp
             <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -166,6 +187,12 @@
         </div>
       </section>
     </main>
+
+    <!-- WhatsApp flotante: aparece al pasar la portada (src/home.js) -->
+    <a class="wa-float home-wa" id="wa-float" data-wa="greeting" href="https://wa.me/51931696786" target="_blank" rel="noopener"
+       aria-label="Escribir por WhatsApp" title="WhatsApp" data-visible="false">
+      <img src="/brand/redes/whatsapp.webp" alt="" width="56" height="56" decoding="async" />
+    </a>
 
     <!-- Visor: video completo con sonido, o flyer en grande -->
     <dialog class="visor" id="visor" aria-label="Vista ampliada">

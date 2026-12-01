@@ -272,3 +272,23 @@ export const META_PIXEL = {
   id: String(import.meta.env.VITE_META_PIXEL_ID || '').replace(/\D/g, ''),
   consent: import.meta.env.VITE_META_PIXEL_CONSENT === 'granted',
 };
+
+/**
+ * Resultados de anuncios en la portada (sección #anuncios, carrusel en arco).
+ * Capturas enteras del Administrador de anuncios (a pedido del cliente), sin la barra de estado del celular.
+ * En /public/facebook-ads: «captura-<nombre>.webp» (720 px, se abre al tocar) y «-360.webp» (miniatura).
+ */
+const ad = (file, label, alt, w = 720, h = 1487, thumb = `/facebook-ads/${file}-360.webp`) => ({
+  file: `/facebook-ads/${file}.webp`, thumb, label, alt, w, h,
+});
+export const ADS_RESULTS = [
+  ad('anuncio-semsac', 'SEMSAC · el anuncio', 'Anuncio de SEMSAC en Facebook: semilla de maíz INIA 619 con botón de WhatsApp.', 294, 480, '/facebook-ads/anuncio-semsac.webp'),
+  ad('captura-semsac-noviembre', 'SEMSAC · campaña de noviembre', 'Campaña de noviembre de SEMSAC: 307 conversaciones iniciadas, S/ 0,37 por conversación, 20.762 de alcance y 30.385 impresiones.'),
+  ad('captura-sosa-trio', 'Tiendas Sosa · Trío de la Salud', 'Conjunto de anuncios del Trío de la Salud: 214 conversaciones iniciadas, S/ 1,10 por conversación, 17.944 de alcance y 36.302 impresiones.'),
+  ad('captura-sosa-trio-anuncios', 'Tiendas Sosa · resultados por anuncio', 'Resultados por anuncio del Trío de la Salud: 148, 55 y 6 conversaciones iniciadas.'),
+  ad('captura-video-octubre', 'Video de octubre · resultados por edad', 'Video de octubre: 18.837 personas alcanzadas y 271 conversaciones, con el detalle por edad.'),
+  ad('captura-campana-ventas', 'Campaña de ventas por WhatsApp', 'Campaña de ventas: 128 conversaciones iniciadas, S/ 1,32 por conversación, 6.683 de alcance y 15.137 impresiones.'),
+];
+
+/** Mensaje del botón «Cotizar mi campaña» de la portada. */
+export const WHATSAPP_ADS = 'Hola NANO DESIGN, quiero cotizar una campaña en Facebook e Instagram.';

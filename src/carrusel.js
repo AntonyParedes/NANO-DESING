@@ -23,9 +23,11 @@ export function mountArc(el, items, opts = {}) {
     card.type = 'button';
     card.className = 'arc__card';
     card.style.setProperty('--ar', `${item.w} / ${item.h}`);
+    card.style.setProperty('--rw', (item.w / item.h).toFixed(4));
+    if (item.alt) card.dataset.alt = item.alt;
     card.setAttribute('aria-label', item.label);
     const img = document.createElement('img');
-    img.alt = '';
+    img.alt = item.alt || '';
     img.decoding = 'async';
     img.width = item.w;
     img.height = item.h;

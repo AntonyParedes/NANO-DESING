@@ -384,3 +384,85 @@
 .home main {
   overflow-x: clip;
 }
+
+/* ---------- 4. Anuncios ---------- */
+.home-ads {
+  padding-block: 28px 12px;
+}
+.home-ads__eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.home-ads__head h2 {
+  font-size: 1.75rem;
+  font-weight: 300;
+}
+.arc--ads {
+  min-height: 520px;
+}
+/* Capturas enteras: alto fijo, ancho según su proporción */
+.arc--ads .arc__card {
+  width: calc(min(108vw, 470px) * var(--rw));
+  border-radius: 10px;
+  background: #fff;
+  -webkit-touch-callout: none;
+}
+.arc--ads .arc__card img {
+  object-fit: contain;
+}
+.arc--ads .arc__card.is-centro::after {
+  content: 'Ampliar';
+}
+.home-ads__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+/* Cierre: tres datos en una línea */
+.home-datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.home-datos li {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* WhatsApp flotante (la portada no tiene dock) */
+.home-wa {
+  bottom: calc(16px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .arc--ads {
+    min-height: 600px;
+  }
+  .arc--ads .arc__card {
+    width: calc(520px * var(--rw));
+  }
+  .home-ads__head h2 {
+    font-size: 2.25rem;
+  }
+}
+
+/* Captura entera en el visor: a todo el ancho y se desplaza para leerla completa */
+.visor:has(.visor__captura) {
+  overflow-y: auto;
+}
+.visor__cuerpo .visor__captura {
+  max-height: none;
+  -webkit-touch-callout: none;
+}

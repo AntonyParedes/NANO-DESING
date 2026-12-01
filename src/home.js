@@ -3,7 +3,7 @@
 import '@fontsource-variable/manrope';
 import './styles.css';
 import './home.css';
-import { WHATSAPP_NUMBER, WHATSAPP_GREETING, VIDEOS, SOCIAL, CLIENTS, FLYERS } from './config.js';
+import { WHATSAPP_NUMBER, WHATSAPP_GREETING, WHATSAPP_ADS, VIDEOS, SOCIAL, CLIENTS, FLYERS, ADS_RESULTS } from './config.js';
 import { mountFondoMotion } from './fondo-motion.js';
 import { mountArc } from './carrusel.js';
 import { mountNieve } from './nieve.js';
@@ -149,6 +149,40 @@ mountArc(
     },
   },
 );
+
+/* ---------- 4. Anuncios: capturas reales en arco; la del centro se abre en grande ---------- */
+document.getElementById('ads-wa').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_ADS)}`;
+const adsCaption = document.getElementById('ads-caption');
+mountArc(
+  document.getElementById('arc-ads'),
+  ADS_RESULTS.map((r) => ({ thumb: r.thumb, w: r.w, h: r.h, label: `${r.alt} Ampliar`, alt: r.alt })),
+  {
+    spacing: 0.32,
+    dwell: 3200,
+    renderCenter(card, item, i) {
+      adsCaption.textContent = ADS_RESULTS[i].label;
+    },
+    onOpen(item, i) {
+      const r = ADS_RESULTS[i];
+      const img = document.createElement('img');
+      img.src = r.file;
+      img.alt = r.alt;
+      img.width = r.w;
+      img.height = r.h;
+      img.draggable = false;
+      img.className = 'visor__captura';
+      abrirVisor(img, r.label);
+    },
+  },
+);
+
+/* ---------- WhatsApp flotante: aparece cuando el sello «Coticemos» sale de la vista ---------- */
+const waFloat = document.getElementById('wa-float');
+new IntersectionObserver(([e]) => {
+  const show = !e.isIntersecting;
+  waFloat.dataset.visible = String(show);
+  waFloat.inert = !show;
+}).observe(document.querySelector('.sello'));
 
 /* ---------- Fondo, temporada y pie ---------- */
 mountFondoMotion(document.getElementById('fondo'), null);

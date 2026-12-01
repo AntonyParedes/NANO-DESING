@@ -119,3 +119,9 @@ Técnica tomada de agrumeafarm.it (inspeccionada, sin copiar marca ni textos), h
   MP4 completo con sonido. Clips: `ffmpeg -ss 1 -t 6 -i video.mp4 -an -vf "scale=360:640:force_original_aspect_ratio=increase,crop=360:640,fps=24" -c:v libx264 -crf 31 -movflags +faststart clips/video.mp4`
 - `servicios/index.html`: todas las secciones anteriores (cifras, «¿Qué quieres dar a conocer?», videos, galería de flyers,
   Facebook Ads, servicios, cómo trabajamos y cotización) con `src/main.js`.
+- Sección «Anuncios que traen mensajes» (`#anuncios`): capturas enteras del Administrador de anuncios en el mismo arco
+  (`ADS_RESULTS` en `src/config.js`; archivos `public/facebook-ads/captura-*.webp` y miniaturas `-360.webp`).
+  A pedido del cliente se publican enteras (con gasto y presupuesto); solo se quitó la barra de estado del celular.
+  La del centro se abre en grande al tocarla. Botón «Cotizar mi campaña» con mensaje propio (`WHATSAPP_ADS`).
+- WhatsApp flotante en la portada: aparece cuando el sello «Coticemos» sale de la vista.
+- Pendiente: captura de Plaza Móvil (rifa navideña, visitas y mascota). Subirla como `public/facebook-ads/captura-plaza-movil.webp`.
