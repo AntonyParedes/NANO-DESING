@@ -11,6 +11,10 @@
    - opts.dwell: ms de pausa en cada pieza; opts.spacing: separación en fracción del ancho */
 
 const TILTS = [-9, 7, -5, 11, -12, 6, -7, 10, -4, 8, -10, 5];
+
+// Curvas: arranque y frenado suaves al avanzar; al soltar el dedo, solo frenado (ya viene en movimiento).
+const suave = (t) => -(Math.cos(Math.PI * t) - 1) / 2; // ease-in-out (seno)
+const frena = (t) => 1 - Math.pow(1 - t, 3); // ease-out (cúbica)
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 export function mountArc(el, items, opts = {}) {
@@ -45,6 +49,7 @@ export function mountArc(el, items, opts = {}) {
 
   let pos = 0; // posición continua (índice de la pieza al centro)
   let objetivo = 0;
+  let anim = null; // { desde, hasta, t0, dur, curva }
   let activo = -1;
   let ultimoCambio = performance.now();
   let raf = 0;
@@ -76,38 +81,61 @@ export function mountArc(el, items, opts = {}) {
       const y = d * d * 22;
       card.style.transform = `translate(-50%, -50%) translate(${(d * sp).toFixed(1)}px, ${y.toFixed(1)}px) rotate(${giro.toFixed(2)}deg) scale(${escala.toFixed(3)})`;
       card.style.zIndex = String(100 - Math.round(ad * 10));
-      card.style.setProperty('--sombra', (1 - Math.min(ad, 1) * 0.35).toFixed(2));
-      card.style.filter = ad > 0.15 ? `brightness(${(1 - Math.min(ad, 2) * 0.12).toFixed(2)})` : 'none';
+      // Las piezas lejanas se atenúan con un velo (opacidad), más liviano que un filtro sobre el video
+      card.style.setProperty('--velo', (Math.min(ad, 2) * 0.11).toFixed(3));
       card.tabIndex = ad < 0.5 ? 0 : -1;
     });
+    // La pieza del centro suelta su clip apenas empieza a moverse (no al final), y la nueva lo toma al llegar.
+    if (activo >= 0 && cards[activo].classList.contains('is-centro') && Math.abs(wrap(activo - pos)) > 0.3) {
+      cards[activo].classList.remove('is-centro');
+      opts.leaveCenter?.(cards[activo], items[activo]);
+    }
     const nuevo = ((Math.round(pos) % n) + n) % n;
-    if (nuevo !== activo && Math.abs(wrap(nuevo - pos)) < 0.12) {
-      if (activo >= 0) {
+    if ((nuevo !== activo || !cards[nuevo].classList.contains('is-centro')) && Math.abs(wrap(nuevo - pos)) < 0.06) {
+      if (activo >= 0 && activo !== nuevo && cards[activo].classList.contains('is-centro')) {
         cards[activo].classList.remove('is-centro');
         opts.leaveCenter?.(cards[activo], items[activo]);
       }
       activo = nuevo;
       cards[activo].classList.add('is-centro');
       opts.renderCenter?.(cards[activo], items[activo], activo);
+      const cap = el.querySelector('.arc__caption');
+      if (cap && !reduce.matches) cap.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
     }
   }
 
-  function irA(i) {
-    objetivo = pos + wrap(i - pos);
+  // Anima de la posición actual a «hasta». La duración crece poco con la distancia.
+  function animarA(hasta, curva = suave, base = 820) {
+    objetivo = hasta;
+    const dist = Math.abs(hasta - pos);
+    if (reduce.matches || dist < 0.001) {
+      pos = hasta;
+      anim = null;
+    } else {
+      anim = { desde: pos, hasta, t0: performance.now(), dur: Math.min(base + (dist - 1) * 220, 1400), curva };
+    }
     ultimoCambio = performance.now();
     arrancar();
+  }
+
+  function irA(i) {
+    animarA(pos + wrap(i - pos));
   }
 
   function cuadro(t) {
     raf = 0;
     if (!arrastre) {
-      if (!reduce.matches && visible && t - ultimoCambio > dwell && Math.abs(objetivo - pos) < 0.01) {
-        objetivo = Math.round(pos) + 1;
-        ultimoCambio = t;
+      if (anim) {
+        const k = Math.min(1, (t - anim.t0) / anim.dur);
+        pos = anim.desde + (anim.hasta - anim.desde) * anim.curva(k);
+        if (k >= 1) {
+          pos = anim.hasta;
+          anim = null;
+          ultimoCambio = t;
+        }
+      } else if (!reduce.matches && visible && t - ultimoCambio > dwell) {
+        animarA(Math.round(pos) + 1);
       }
-      const k = reduce.matches ? 1 : 0.085;
-      pos += (objetivo - pos) * k;
-      if (Math.abs(objetivo - pos) < 0.001) pos = objetivo;
     }
     pintar();
     if (visible && !document.hidden) raf = requestAnimationFrame(cuadro);
@@ -118,6 +146,7 @@ export function mountArc(el, items, opts = {}) {
 
   // Arrastre con dedo o mouse
   el.addEventListener('pointerdown', (e) => {
+    anim = null; // el dedo toma la pieza donde está, sin saltos
     arrastre = { x: e.clientX, y: e.clientY, pos, t: performance.now(), v: 0, lx: e.clientX, lt: performance.now(), capt: false };
     moved = false;
   });
@@ -141,10 +170,15 @@ export function mountArc(el, items, opts = {}) {
   const soltar = () => {
     if (!arrastre) return;
     const { sp } = medidas();
-    if (arrastre.capt) objetivo = Math.round(pos - (arrastre.v * 180) / sp);
+    const capt = arrastre.capt;
+    const v = arrastre.v;
     arrastre = null;
-    ultimoCambio = performance.now();
-    arrancar();
+    if (capt) animarA(Math.round(pos - (v * 180) / sp), frena, 520);
+    else if (Math.abs(pos - Math.round(pos)) > 0.001) animarA(Math.round(pos), frena, 420);
+    else {
+      ultimoCambio = performance.now();
+      arrancar();
+    }
     setTimeout(() => (moved = false), 0);
   };
   el.addEventListener('pointerup', soltar);

@@ -241,7 +241,7 @@
   border-radius: 14px;
   overflow: hidden;
   background: var(--media-bg);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, calc(0.28 * var(--sombra, 1)));
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
   cursor: pointer;
   will-change: transform;
   -webkit-tap-highlight-color: transparent;
@@ -771,5 +771,33 @@
   .home-header .theme-toggle {
     order: 2;
     justify-self: end;
+  }
+}
+
+/* Velo de las piezas lejanas (opacidad, sin filtros) y aparición suave de «Ver con sonido» */
+.arc__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #000;
+  opacity: var(--velo, 0);
+  pointer-events: none;
+}
+.arc__card::after {
+  z-index: 2;
+}
+.arc__card.is-centro::after {
+  animation: pildora-entra 0.35s ease-out;
+}
+@keyframes pildora-entra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc__card.is-centro::after {
+    animation: none;
   }
 }

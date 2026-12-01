@@ -104,8 +104,10 @@ mountArc(
       clip.play().catch(() => {});
     },
     leaveCenter(card) {
+      // El clip se desvanece (0,4 s) y luego se quita; la portada queda debajo, sin parpadeo
+      const clip = card.querySelector('.arc__clip');
       card.classList.remove('is-playing');
-      card.querySelector('.arc__clip')?.remove();
+      if (clip) setTimeout(() => clip.remove(), 420);
     },
     onOpen(item, i) {
       const v = VIDEOS[i];
